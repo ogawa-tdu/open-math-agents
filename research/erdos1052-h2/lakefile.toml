@@ -79,4 +79,5 @@ roots = [
   "H2DoubleCut",
   "H2RunPeriod",
   "H2SeedVisitsNodup",
+  "H2BinaryPathValuation",
 ]
