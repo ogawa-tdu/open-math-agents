@@ -1780,8 +1780,8 @@ theorem possible_of_large_prime {p : ℕ} (hp : p.Prime) (h : 2223 ≤ p) :
     possible p = true := by
   have hn : ¬ (p = 528601 ∨ p = 135319423) := by
     rintro (rfl | rfl)
-    · exact (by decide +kernel : ¬ Nat.Prime 528601) hp
-    · exact (by decide +kernel : ¬ Nat.Prime 135319423) hp
+    · rcases (Nat.dvd_prime hp).mp (by decide : 569 ∣ 528601) with h | h <;> omega
+    · rcases (Nat.dvd_prime hp).mp (by decide : 29 ∣ 135319423) with h | h <;> omega
   rw [possible, if_neg hn]
   apply List.all_eq_true.mpr
   intro b hb
@@ -5626,7 +5626,7 @@ def screen (q : ℕ) : Bool :=
 theorem screen_prime {q : ℕ} (hp : q.Prime) (hq : 2223≤q) : screen q = true := by
   have hn : q ≠ 528607 := by
     rintro rfl
-    exact (by decide +kernel : ¬ Nat.Prime 528607) hp
+    rcases (Nat.dvd_prime hp).mp (by decide : 331 ∣ 528607) with h | h <;> omega
   rw [screen, if_neg hn]
   apply List.all_eq_true.mpr
   intro b hb

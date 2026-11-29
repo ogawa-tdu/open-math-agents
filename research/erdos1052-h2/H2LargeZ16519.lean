@@ -57,7 +57,10 @@ theorem excluded_of_divisors {n z : ℕ} {S : Finset ℕ}
   have gap (q : ℕ) (hq : q ∈ S) (hn : q ≠ 3967) : 7756 ≤ q := by
     rw [hs] at hq
     simp only [Finset.mem_insert, Finset.mem_singleton] at hq
-    omega
+    rcases hq with h | h | h
+    · exact (hn h).elim
+    · exact h ▸ (by decide : 7756 ≤ 16519)
+    · exact h ▸ le_trans (by decide : 7756 ≤ 2097153) hz
   exact excluded perf hS (simple_graph_inputs_of_h2 perf hS h3 h5 h7 h19 h31 h223 h607
     hx gap h31source) hs hz zm hb
 
@@ -76,15 +79,14 @@ theorem excluded_moving {n z : ℕ} {S : Finset ℕ}
     intro he
     have small : z ∣ 2 := by simpa [he] using seed
     have upper := Nat.le_of_dvd (by decide : 0 < 2) small
-    omega
+    exact (by decide : ¬ 2097153 ≤ 2) (hz.trans upper)
   have lower : 32 ≤ padicValNat 2 n := by
-    obtain ⟨t, ht⟩ := ha
-    omega
+    exact (by decide : 32 ≤ 64).trans (Nat.le_of_dvd (Nat.pos_of_ne_zero nonzero) ha)
   have hs' : S = {3967,16519,z} := by
     rw [hs]
     ext q
     simp only [Finset.mem_insert, Finset.mem_singleton]
-    tauto
+    exact or_congr Iff.rfl or_comm
   exact excluded_of_divisors perf hS hs' hz zm lower h3 h5 h7 h19 h31 h223 h607 h31source
 
 end Erdos1052LargeZ16519

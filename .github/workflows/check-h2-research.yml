@@ -49,7 +49,7 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean --stdin <<'LEAN'
@@ -60,6 +60,13 @@ jobs:
           import H2BinaryPathValuation
           import H2FermatBoundaryGap
           import H2LargeZ16519
+          import H2ForestExponentGap
+          #print axioms Erdos1052ExponentGap.gap_bound
+          #print axioms Erdos1052ExponentGap.span_bound
+          #print axioms Erdos1052ExponentGap.marked_span_bound
+          #print axioms Erdos1052SeedForest.Forest.marked_power_bound
+          #print axioms Erdos1052SeedRecursion.roots_power_bound
+          #print axioms Erdos1052SeedRecursion.roots_valuation_bound
           #print axioms Erdos1052LargeZ16519.excluded_moving
           #print axioms Erdos1052BinaryPath.trace_half_bound
           #print axioms Erdos1052BinaryPath.trace_cumulative_bound
@@ -100,6 +107,12 @@ jobs:
                          ``Erdos1052FermatBoundary.dyadic_gap,
                          ``Erdos1052FermatBoundary.Cut.least_lt_twice,
                          ``Erdos1052FermatBoundary.Cut.least_donor_unit,
+                         ``Erdos1052ExponentGap.gap_bound,
+                         ``Erdos1052ExponentGap.span_bound,
+                         ``Erdos1052ExponentGap.marked_span_bound,
+                         ``Erdos1052SeedForest.Forest.marked_power_bound,
+                         ``Erdos1052SeedRecursion.roots_power_bound,
+                         ``Erdos1052SeedRecursion.roots_valuation_bound,
                          ``Erdos1052LargeZ16519.excluded_moving] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do

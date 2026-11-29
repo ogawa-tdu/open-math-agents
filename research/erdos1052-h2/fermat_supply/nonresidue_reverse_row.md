@@ -1,6 +1,6 @@
 # In the quadratic-nonresidue case a single simple row must return a large power of w
 
-**結果の要約。** 正則な直接供給の枝で、$w$ が法 $z$ の平方非剰余なら、$a$ が無界になるには原始層の部分木から $3967$ に渡る指数の総量 $I$ が $a$ より速く増えなければならない。逆方向では、$3967$ の木に $v_w(q+1)/a$ が無限大に向かう単純素数 $q$ が一つ必要になる。$e=v_{3967}(n)\le C a$ である部分族は排除できる。以下は紙上証明である。
+**結果の要約。** 正則な直接供給の枝で、$w$ が法 $z$ の平方非剰余なら、$a$ が無界になるには原始層の部分木から $3967$ に渡る指数の総量 $I$ が $a$ より速く増えなければならない。逆方向では、$3967$ の木に $v_w(q+1)/a$ が無限大に向かう単純素数 $q$ が一つ必要になる。$e=v_{3967}(n)\le C a$ である部分族は排除できる。主定理 (1) とその漸近的帰結は紙上証明である。素因数の木から得る整数不等式は以下の Lean 定理で検証した。
 
 Work under the classified large regular Fermat hypotheses for H2. Write $R=3967$, $e=v_R(n)$ odd, $w$ in the finite moving-base list, $f=v_w(n)$, $z=2^a+1$ prime, and $g=v_z(n)\ge a$. All remaining odd primes dividing $n$ are simple. We assume exterior seed supply $H=2$ and direct supply $z\mid w^f+1$. Let $D=2^{v_2(f)}$. The [direct-layer argument](fermat_direct_donor_layer.md) gives $w^D+1=2zQ$ with $Q$ a product of distinct simple roots of the $w$ forest. Denote by $\mathcal P$ the entire forest below these roots, including the roots themselves. Put
 $$
@@ -30,6 +30,13 @@ $$
  D\log_2 w\le 2^k(3a+5+I\log_2 R). \tag{2}
 $$
 This step is also valid when $w$ is a quadratic residue.
+
+The [Lean theorem `roots_valuation_bound`](../H2ForestExponentGap.lean) proves the integer estimate
+$w^D\le (1+2z\,2^{m+B}R^I)^{2^k}$ from the displayed row factorizations, decreasing child labels, and $2z\prod_{p\in\mathcal Q}p=w^D+1$.
+All four counts $m,B,I,k$ use the same list of visited rows. A repeated visit counts again. The theorem does not assume squarefreeness, primality or a residue class.
+Identifying these occurrence counts with distinct primes and bounding their totals for the H2 candidate are separate arithmetic steps in the paper proof.
+The [signed polynomial lemma](../H2ExponentGap.lean) also allows the right side of the evaluation identity to have an odd multiplier $M$.
+
 
 ### The same binary units cannot pay for all three forests
 

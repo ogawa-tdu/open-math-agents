@@ -82,4 +82,6 @@ roots = [
   "H2BinaryPathValuation",
   "H2FermatBoundaryGap",
   "H2LargeZ16519",
+  "H2ExponentGap",
+  "H2ForestExponentGap",
 ]
