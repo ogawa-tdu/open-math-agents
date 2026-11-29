@@ -43,4 +43,12 @@ roots = [
   "H2SquarefreeShift",
   "H2WTerminal",
   "H2WTerminalGap",
+  "H2ExceptionalPath",
+  "H2ExceptionalShift",
+  "H2ExteriorLeaves",
+  "H2LargeCofactor",
+  "H2TerminalNorm",
+  "H2TerminalQuartic",
+  "H2TerminalAlternatives",
+  "TerminalAudit",
 ]

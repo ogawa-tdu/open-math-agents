@@ -1,0 +1,27 @@
+import H2TerminalAlternatives
+import H2ExceptionalPath
+import H2ExceptionalShift
+import H2ExteriorLeaves
+import H2LargeCofactor
+import H2TerminalNorm
+import H2TerminalQuartic
+
+/-! Actual terminal constraints and primitive factors of the squarefree shift. -/
+#print axioms Erdos1052H2Path.ActualCoefficients.R_full_gap
+#print axioms Erdos1052H2Path.ActualCoefficients.R_residual_binary_budget
+#print axioms Erdos1052H2Path.ActualCoefficients.R_cyclotomic_squarefree
+#print axioms Erdos1052H2Path.ActualCoefficients.exceptional_endpoint
+#print axioms Erdos1052H2Path.ActualCoefficients.top_even_iff_empty
+#print axioms Erdos1052H2Path.ActualCoefficients.exceptional_R_cross_gap
+#print axioms Erdos1052H2Path.ActualCoefficients.R_terminal_norm
+#print axioms Erdos1052H2Path.ActualCoefficients.direct_3968_quartic
+#print axioms Erdos1052H2Path.exceptional_R_index_count
+#print axioms Erdos1052H2Leaves.odd_part_primitive_roots
+#print axioms Erdos1052H2Leaves.primitive_product_lower
+#print axioms Erdos1052H2Leaves.shallow_divisor_budget
+#print axioms Erdos1052H2Path.ActualCoefficients.R_large_binary_cross
+#print axioms Erdos1052H2Path.ActualCoefficients.R_large_binary_alternatives
+#print axioms Erdos1052H2Path.mixed_R_squarefree_of_not_dvd
+#print axioms Erdos1052H2Path.mixed_R_squarefree_below
+#print axioms Erdos1052H2Path.screened_mixed_R_iff
+#print axioms Erdos1052H2Path.mixed_R_squarefree_iff
