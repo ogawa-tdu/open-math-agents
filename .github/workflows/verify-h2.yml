@@ -1,0 +1,81 @@
+name: Verify H2 boundary and moving seed
+
+on:
+  push:
+    branches: [verify/h2-kernel-16519]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-h2-boundary-moving-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    if: github.repository == 'ogawa-tdu/open-math-agents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/erdos1052-h2
+    env:
+      LEAN_NUM_THREADS: '1'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: research/erdos1052-h2
+          persist-credentials: false
+      - name: Install elan and resolve the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$RUNNER_TEMP/elan.tar.gz"
+          echo "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Restore pinned Mathlib artifacts
+        id: artifacts
+        run: |
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+      - name: Build and audit Fermat boundary
+        run: |
+          lake build +H2FermatBoundaryGap:olean
+          lake env lean --stdin <<'LEAN'
+          import H2FermatBoundaryGap
+          #print axioms Erdos1052FermatBoundary.Cut.balance
+          #print axioms Erdos1052FermatBoundary.Cut.dyadic_cost
+          #print axioms Erdos1052FermatBoundary.dyadic_gap
+          #print axioms Erdos1052FermatBoundary.Cut.least_lt_twice
+          #print axioms Erdos1052FermatBoundary.Cut.least_donor_unit
+          open Lean in
+          run_cmd do
+            let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+            for decl in [``Erdos1052FermatBoundary.Cut.balance, ``Erdos1052FermatBoundary.Cut.dyadic_cost, ``Erdos1052FermatBoundary.dyadic_gap, ``Erdos1052FermatBoundary.Cut.least_lt_twice, ``Erdos1052FermatBoundary.Cut.least_donor_unit] do
+              for ax in (← Lean.collectAxioms decl) do
+                unless allowed.contains ax do
+                  throwError "unexpected axiom {ax} in {decl}"
+          LEAN
+      - name: Build and audit moving seed 16519
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' }}
+        run: |
+          lake build +H2LargeZ16519:olean
+          lake env lean --stdin <<'LEAN'
+          import H2LargeZ16519
+          #print axioms Erdos1052LargeZ16519.charge
+          #print axioms Erdos1052LargeZ16519.excluded_of_divisors
+          #print axioms Erdos1052LargeZ16519.excluded_moving
+          open Lean in
+          run_cmd do
+            let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+            for decl in [``Erdos1052LargeZ16519.charge, ``Erdos1052LargeZ16519.excluded_of_divisors, ``Erdos1052LargeZ16519.excluded_moving] do
+              for ax in (← Lean.collectAxioms decl) do
+                unless allowed.contains ax do
+                  throwError "unexpected axiom {ax} in {decl}"
+          LEAN
