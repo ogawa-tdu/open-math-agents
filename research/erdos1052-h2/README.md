@@ -1,0 +1,61 @@
+# Erdős 1052 · Actual prime paths in the H2 branch of PR #55857
+
+The child H2 asks for a uniform upper bound on the exponent of 2 in every candidate. This directory proves necessary conditions on a path of prime divisors in one branch. The uniform bound and the exclusion of exterior weight two remain open in this work. [Parent reduction and H2 statement](https://github.com/lefttosolve2/open-math-agents/pull/55857)
+
+## Main result
+
+Write $v_p(n)$ for the exponent of $p$ in $n$. Assume that $n$ is an H2 candidate, that its repeated odd prime factors form the set $\{3967,w,z\}$, that $z\equiv2\pmod 3$, that $z=2^{v_2(n)}+1$, and that $z\nmid 1+w^{v_w(n)}$. A simple prime has exponent one in $n$. The proof extracts a path of simple primes $q=x_0,\ldots,x_h=r$ and a terminal base $b\in\{3967,w\}$. Each edge satisfies $x_{i-1}\mid x_i+1$.
+
+The initial coefficient $c_0=(q+1)/z$, the edge quotients $c_i=(x_i+1)/x_{i-1}$, and the terminal quotient $d=(b^{v_b(n)}+1)/r$ come from that same path. Put $P_0=c_0$, $D_0=1$, $P_i=c_iP_{i-1}$, $D_i=c_iD_{i-1}+1$, $A=dP_h$ and $J=dD_h$. The checked conclusions include
+
+$$
+b^{v_b(n)}+1+J=Az,\qquad
+\gcd(A,J)=\gcd(A,b^{v_b(n)}+1)=d,\qquad
+\frac{1}{c_0}\leq\frac{J}{A}<\frac{2}{c_0}.
+$$
+
+The exterior weight $H$ is the sum of $v_z(1+p^{v_p(n)})$ over prime divisors $p$ outside the simple-prime tree rooted at the shift of $z$. If $H=2$, the same path satisfies $v_z(q+1)=1$, $z\nmid A$, and $z\nmid J$. If the terminal base is $w$, $w\equiv1\pmod3$, and $v_w(n)$ is even, then $q\equiv3\pmod4$ and $r\equiv1\pmod4$, so the path contains at least one edge.
+
+| Entry point | What it checks |
+|---|---|
+| [H2PathArithmetic.lean](H2PathArithmetic.lean) | The path recurrence, additive and subtractive forms, and bounds on the normalized correction. |
+| [H2ActualPath.lean](H2ActualPath.lean) | Extraction from an H2 candidate, the gcd identities, terminal nondivisibility, and the separate direct-divisibility case with $J=0$. |
+| [H2ExteriorBudget.lean](H2ExteriorBudget.lean) | At exterior weight two, neither coefficient is divisible by $z$. |
+| [H2EndpointShape.lean](H2EndpointShape.lean) | The distinct endpoint residues for an even exponent at terminal base $w$. |
+
+## A conditional route to a uniform bound (paper proof)
+
+In the non-direct branch above, consider a family in which the terminal base $b$ ranges over a fixed finite set. Either of the following additional hypotheses suffices for $a=v_2(n)$ to be bounded over the family.
+
+1. The prime divisors of $AJ$ all belong to one fixed finite set.
+2. The prime divisors of $A$ all belong to one fixed finite set and the path length $h$ is bounded.
+
+For (1), enlarge the finite prime set $S$ to include 2 and the prime divisors of the allowed bases. Then $A2^a$, $A$, $b^{v_b(n)}$, and $J$ are positive rational $S$-units (their numerator and denominator have prime factors only in $S$). They satisfy
+
+$$
+A2^a + A - b^{v_b(n)} - J = 1.
+$$
+
+By the checked path bounds, $c_0\ge4$, $d\ge2$, $A\ge8$, and $J<A/2$. Thus $J+1<A$. In the zero sum obtained by moving 1 to the left, a nonempty vanishing part that omits $-b^{v_b(n)}$ would have to contain a positive term of size at least $A$. Its negative terms have total absolute value at most $J+1$. A proper vanishing part containing $-b^{v_b(n)}$ would have a nonempty vanishing complement omitting it. This proves nondegeneracy. The finite-rank unit-equation theorem gives finitely many solution tuples, hence finitely many ratios $(A2^a)/A=2^a$. [Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), 807–836](https://annals.math.princeton.edu/2002/155-3/p04)
+
+For (2), expand $J=\sum_{i=0}^{h} A/P_i$. Each summand is a positive divisor of $A$, hence an $S$-unit. The same estimate $J+1<A$ proves nondegeneracy for the expanded equation. Apply the theorem at each of the finitely many allowed lengths. Both arguments give existence of a bound. Establishing either hypothesis for the H2 candidates is open here. The Lean audit covers the path identities and inequalities used as input. The unit-equation argument is a paper proof.
+
+## Reproduce
+
+From this directory, with Lean available through elan, run
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The toolchain is Lean 4.33.1. The manifest pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The package includes the fifteen preceding local modules these four files import. The audit prints the types and axiom dependencies of the five main declarations. The direct-divisibility result uses only `propext`. The other four use `propext`, `Classical.choice`, and `Quot.sound`. No external numerical certificate is needed for these statements. [Audit.lean](Audit.lean)
+
+## Sources
+
+The definitions of proper unitary divisors and unitary perfect numbers are from The Formal Conjectures Authors, copyright 2025. Their Apache 2.0 license accompanies the definitions. [Original statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66/FormalConjectures/ErdosProblems/1052.lean) · [License](LICENSE-FormalConjectures)
+
+Adam Carter's first reduction supplies the unitary product formula and bounded-support lemmas used by the standalone candidate formalization. The finiteness argument draws on Subbarao and Warren (1966), Theorem 4. [First reduction](https://github.com/ogawa-tdu/open-math-agents/blob/414c4e3059fca924155d9146f7f0910b4590ba02/reductions/Erdos1052.erdos_1052.R1.lean) · [Classical paper](https://doi.org/10.4153/CMB-1966-018-4)
+
+The H2 statement is from the reduction by @ogawa-tdu in PR #55857, Git blob `35cceafd0ef87c0661d046d7bfcba111d52ee0d6`. [Reduction at the submitted revision](https://github.com/ogawa-tdu/open-math-agents/blob/414c4e3059fca924155d9146f7f0910b4590ba02/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.H1.R1.lean)

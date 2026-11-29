@@ -1,0 +1,13 @@
+import H2EndpointShape
+
+#check Erdos1052H2Path.candidate_actual_coefficients
+#check Erdos1052H2Path.direct_actual_coefficients
+#check Erdos1052H2Path.ActualCoefficients.avoids_terminal
+#check Erdos1052H2Exterior.candidate_weight_two_coefficients
+#check Erdos1052H2Exterior.w_terminal_shape
+
+#print axioms Erdos1052H2Path.candidate_actual_coefficients
+#print axioms Erdos1052H2Path.direct_actual_coefficients
+#print axioms Erdos1052H2Path.ActualCoefficients.avoids_terminal
+#print axioms Erdos1052H2Exterior.candidate_weight_two_coefficients
+#print axioms Erdos1052H2Exterior.w_terminal_shape

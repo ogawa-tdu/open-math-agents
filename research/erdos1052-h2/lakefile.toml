@@ -1,0 +1,33 @@
+name = "erdos1052finite"
+version = "0.1.0"
+defaultTargets = ["H2PathAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "H2PathAudit"
+roots = [
+  "Erdos1052_H2_Finite",
+  "Erdos1052_H2_FiniteStatement",
+  "H2CompletionStandalone",
+  "SeedForestContraction",
+  "SeedForestRecursion",
+  "Erdos1052_H2_Pair21031",
+  "PairModThree",
+  "SeedForestFactors",
+  "SeedForestActual",
+  "SeedForestOwnership",
+  "FermatPrimeSeedGrowth",
+  "FermatShallowLedger",
+  "H2SeedForest",
+  "SeedForestReceiver",
+  "H2SeedReceiver",
+  "H2PathArithmetic",
+  "H2ActualPath",
+  "H2ExteriorBudget",
+  "H2EndpointShape",
+  "Audit",
+]
