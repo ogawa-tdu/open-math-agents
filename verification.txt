@@ -1,0 +1,82 @@
+Lower bound: 82 sets, all 3321 pairs checked.
+Upper bounds with designated common element 1,...,13: [79, 79, 80, 80, 81, 81, 82, 81, 81, 80, 80, 79, 79]
+Compiling verify_pairs.cpp
+orbit 0 pair 3 excluded; nodes 42845
+orbit 1 pair 5 excluded; nodes 47367
+orbit 2 pair 6 excluded; nodes 36653
+orbit 3 pair 9 excluded; nodes 52904
+orbit 4 pair 10 excluded; nodes 49820
+orbit 5 pair 12 excluded; nodes 76669
+orbit 6 pair 17 excluded; nodes 74007
+orbit 7 pair 18 excluded; nodes 66192
+orbit 8 pair 20 excluded; nodes 91658
+orbit 9 pair 24 excluded; nodes 111491
+orbit 10 pair 33 excluded; nodes 115702
+orbit 11 pair 34 excluded; nodes 72592
+orbit 12 pair 36 excluded; nodes 105057
+orbit 13 pair 40 excluded; nodes 158009
+orbit 14 pair 48 excluded; nodes 196638
+orbit 15 pair 65 excluded; nodes 111058
+orbit 16 pair 66 excluded; nodes 181825
+orbit 17 pair 68 excluded; nodes 176945
+orbit 18 pair 72 excluded; nodes 150975
+orbit 19 pair 80 excluded; nodes 291798
+orbit 20 pair 96 excluded; nodes 251540
+orbit 21 pair 129 excluded; nodes 175708
+orbit 22 pair 130 excluded; nodes 85317
+orbit 23 pair 132 excluded; nodes 164768
+orbit 24 pair 136 excluded; nodes 134430
+orbit 25 pair 144 excluded; nodes 200191
+orbit 26 pair 160 excluded; nodes 351119
+orbit 27 pair 257 excluded; nodes 127324
+orbit 28 pair 258 excluded; nodes 176598
+orbit 29 pair 260 excluded; nodes 142259
+orbit 30 pair 264 excluded; nodes 282476
+orbit 31 pair 272 excluded; nodes 193173
+orbit 32 pair 513 excluded; nodes 104346
+orbit 33 pair 514 excluded; nodes 91395
+orbit 34 pair 516 excluded; nodes 186770
+orbit 35 pair 520 excluded; nodes 129612
+orbit 36 pair 1025 excluded; nodes 83036
+orbit 37 pair 1026 excluded; nodes 91187
+orbit 38 pair 1028 excluded; nodes 123538
+orbit 39 pair 2049 excluded; nodes 79543
+orbit 40 pair 2050 excluded; nodes 57771
+orbit 41 pair 4097 excluded; nodes 47758
+Finished 42 pair orbits; total nodes 5490064
+Compiling few_negatives.cpp
+Excluded exactly 0 negative members. 53 cores, 53 cases, 214 coloring nodes.
+Excluded exactly 1 negative members. 1133 cores, 4765 cases, 12420 coloring nodes.
+Excluded exactly 2 negative members. 4870 cores, 76954 cases, 201955 coloring nodes.
+k=3 root 200 cases 16889
+k=3 root 400 cases 35900
+k=3 root 600 cases 71270
+k=3 root 800 cases 106398
+k=3 root 1000 cases 130063
+k=3 root 1200 cases 160729
+k=3 root 1400 cases 166062
+k=3 root 1600 cases 181073
+k=3 root 1800 cases 189461
+Excluded exactly 3 negative members. 1983 cores, 205438 cases, 1933810 coloring nodes.
+Elapsed 607.404 seconds.
+Compiling verify_four_negatives.cpp
+minimum=3 domain=8100 negatives=31
+pairs=450 excluded=332 pair_nodes=834692
+solved_directly=50 quartet_nodes=543079
+solved_directly=100 quartet_nodes=821342
+solved_directly=150 quartet_nodes=874447
+solved_directly=200 quartet_nodes=916890
+solved_directly=250 quartet_nodes=1476542
+solved_directly=300 quartet_nodes=1839500
+solved_directly=350 quartet_nodes=2027729
+solved_directly=400 quartet_nodes=2088146
+solved_directly=450 quartet_nodes=2201668
+solved_directly=500 quartet_nodes=2924948
+solved_directly=550 quartet_nodes=3284393
+solved_directly=600 quartet_nodes=3444728
+solved_directly=650 quartet_nodes=3637742
+solved_directly=700 quartet_nodes=4448212
+solved_directly=750 quartet_nodes=4675624
+solved_directly=800 quartet_nodes=5775881
+NO CLIQUE. quartets=26831 inherited=26026 solved_directly=805 quartet_nodes=5960712
+All checks passed: t(13) = 82.

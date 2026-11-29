@@ -1,0 +1,136 @@
+Arithmetic-progression intersections on thirteen points
+
+Let t(13) be the maximum number of distinct subsets of [13] such that
+every two distinct members meet in a nonempty arithmetic progression.
+A singleton and every two-element set count as progressions.
+We encode a subset A by the integer sum of 2^(i-1) over i in A.
+Bitwise intersection gives set intersection. The empty set can belong
+only to a family of size at most one. The property passes to subfamilies,
+so an upper bound of 82 is equivalent to excluding exactly 83 members.
+
+The construction
+
+Start with all subsets of size at most three containing 7. These are
+1+12+66=79 sets. For each d in {1,2,3}, write a,b,c,e,f for the five
+terms 7-2d,7-d,7,7+d,7+2d. Remove the two triples {a,c,e} and {b,c,f}.
+Add {a,b,c,e,f}, {a,b,c,e} and {b,c,e,f}. The resulting 82 sets have
+3,321 unordered pairs. verify_boundaries.py verifies every intersection.
+This is the N=13 instance of Szabo's lower bound.
+
+Families through one point
+
+Fix x. If a non-progression A of size at least four contains x, the
+finite check finds a three-element subset T of A containing x such that
+no progression inside A contains T. No other member can contain T,
+since its intersection with A would be such a progression. In a
+minimum-total-cardinality maximum family through x, replacing A by T
+therefore preserves the number of members. Each new intersection
+contains x and has size at most two. This contradicts minimality.
+Thus a maximum can be taken among the singletons, pairs and triples
+through x and the larger progressions through x. In this list a matching
+of incompatible pairs costs one member per matched pair. The independent
+checker tests every proposed match and every private-triple condition.
+For x from 1 to 13 the resulting bounds are
+79,79,80,80,81,81,82,81,81,80,80,79,79. A singleton forces a common point.
+
+If a two-element member occurs
+
+Fix its mask D. All other members meet D, and singleton families were
+just handled. Form the graph with all subsets of size at least two
+compatible with D, omitting D itself. Two distinct vertices are joined
+when their intersection is a nonempty progression. Each of the 78 pairs
+is represented up to the reflection i -> 14-i, leaving 42 fixed-pair
+instances. The verifier chooses one further member and searches for 81
+more. If a selected member and all other selected and eligible members
+share a point, the preceding bound applies.
+
+The finite clique check partitions the remaining candidates into
+independent color classes in a deterministic order. A clique requiring
+k vertices has a vertex in color k or later. For each possible vertex
+in that suffix, in reverse order, delete it from the candidate list and
+recurse on its remaining neighbors with requirement k-1. This tests
+the branch in which it is the last selected candidate in that suffix.
+Every feasible clique meets exactly one of these branches. An empty
+suffix closes the branch. A zero requirement would exhibit a clique.
+
+An inertia bound for families with minimum member size at least three
+
+For each mask A form the real vector of membership indicators
+v(A)_Q = 1 if Q is contained in A, and zero otherwise. Take one positive
+coordinate for the empty set and for each two-element set. Take one
+negative coordinate for each singleton and each progression of length
+3,4,6. The signed inner product B(v(A),v(D)) is f(A intersect D), where
+
+  f(S) = (|S|-1)(|S|-2)/2
+         - number of progressions of lengths 3,4,6 contained in S.
+
+There are 79 positive coordinates. Checking all progressions of length
+at most six gives f=0 on each of them. Among masks of size at least three
+there are exactly 31 with f<0 and 91 with f=0. The 91 indicator vectors
+at the zeros are independent over the field with two elements, by
+binary Gaussian elimination. A nonzero minor modulo two is also
+nonzero over the reals.
+
+Consider members whose f-values are all nonnegative and whose pairwise
+intersections all have length at most six. Their vectors are pairwise
+orthogonal for B. Their positive-norm vectors are independent of one
+another and of the zero-norm vectors, by taking inner products. The
+zero-norm vectors are independent by the minor check. Their span has
+nonnegative quadratic form. Projection of this span onto the positive
+coordinates is injective: a vector in the kernel would have quadratic
+form minus the squared norm of its negative coordinates, and hence all
+its coordinates would vanish. This proves that at most 79 such members
+are possible.
+
+Consequently, in any prospective family of 83, put F0 equal to the
+subfamily of members with nonnegative f. Join two members of F0 by a
+marked edge when their intersection has at least seven terms. If the
+number of negative members is d, deleting the negative members and
+a vertex cover of the marked edges leaves at most 79 members. Thus
+d plus the size of a minimum vertex cover of the marked edges is at
+least four. All endpoints of marked edges contain a seven-term
+progression. There are only 269 such masks with f nonnegative.
+
+Finishing the cases with minimum member size at least three
+
+If d=0,1,2, or 3, a set of at most 3-d vertices cannot cover the
+marked edges. The verifier builds a mutually compatible selection C
+from the 269 possible endpoints. For each such selection it computes
+whether its marked edges have a cover of size at most 3-d. To test
+this predicate, choose a marked edge and try each of its two endpoints
+as a vertex of the cover, recursively discarding the edges it covers.
+An empty graph admits the empty cover. A graph containing an edge
+cannot have a zero-size cover.
+
+For d=0,1,2 enumerate the mutually compatible selections in increasing
+mask order until the cover predicate fails. Every prospective family
+has a selection where it fails, because all of its marked edges have
+both endpoints in this list. At its first failure, try all d-tuples
+of distinct compatible negative members compatible with C. A direct
+clique search tests all remaining nonnegative masks compatible with the
+selected members. For d=3 it suffices to choose one marked edge. For
+each endpoint the verifier tries every possible partner of larger
+vertex index, dropping the partners it tried earlier for that endpoint.
+An actual clique is covered by the branch for its first such partner.
+
+If d is at least four, any four negative members in the family are
+mutually compatible. The second verifier generates every compatible
+four-element subfamily of the 31 negative masks. As a shortcut it
+first tries all compatible negative pairs with a fixed search budget.
+It omits a quartet only when a complete search has excluded one of
+its pairs. Every other quartet is tested with an unlimited search on
+its common neighbors, looking for 79 more members. This completes the
+upper bound, since the previous stages covered the remaining possible
+minimum member sizes.
+
+Theorem
+
+The construction and exhaustion together give t(13)=82.
+
+References
+
+Zhanfu Yang, Exact values and exact upper bounds for families of
+integers with arithmetic progression intersections (Erdos Problem #272),
+arXiv:2607.23004, 2026. https://arxiv.org/abs/2607.23004
+Problem statement: https://www.erdosproblems.com/272
+Sequence of finite values: https://oeis.org/A401861
