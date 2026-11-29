@@ -205,6 +205,8 @@ theorem divisor_carries {z g k h U V : ℕ} {s : ℤ}
   refine ⟨⟨A,B,C,f,T,sum,prod,rfl,le_min ap bp,cp,?_,k3g,carry,?_,tn,cunit⟩,ue,hb⟩
   · have fa : f ≤ A := min_le_left _ _
     have fb : f ≤ B := min_le_right _ _
+    change 2*f ≤ C*x
+    rw [← sum]
     omega
   · dsimp [T,y]
     ring
