@@ -2,9 +2,13 @@
 
 The child H2 asks for a uniform upper bound on the exponent of 2 in every candidate. This directory proves necessary conditions on a path of prime divisors in one branch. The uniform bound and the exclusion of exterior weight two remain open in this work. [Parent reduction and H2 statement](https://github.com/lefttosolve2/open-math-agents/pull/55857)
 
+## The first retained cofactors and the actual seed product
+
+For a cut with exactly two minimum contributions in the large regular Fermat branch at exterior supply two, the two actual stopping primes determine a precision threshold. If it is below $a+2$, a third stopping prime must occur by the computed depth. The cut expansion on the actual trees is a paper proof. The normalized digit and forcing lemmas passed Lean. For the six surviving bases, when the seed has exactly two direct primes $u,v$, their shared shift factor satisfies $\gcd(u+1,v+1)\le 2w^2(1+\log_2 a)$ by the actual root product, a finite period certificate and lifting the exponent. The corresponding uniform bound on $a$ remains open. [日本語の到達点](H2FirstDefects_ja.md) · [Digits at the cut](FirstDefectDigits.md) · [Full forest](FullDefectExpansion.md) · [Supply and congruence limits](FirstDefectMass.md) · [Two direct roots](TwoDirectOwners.md)
+
 ## Dyadic restrictions on the actual exterior path
 
-For every classified mixed candidate, $16\mid v_w(n)$. On the six bases retained by the handoff’s external nonexceptional screen, $256\mid v_w(n)$. At an actual $w$ terminal in those six cases, $r\equiv1\pmod{512}$ and $d=\gcd(A,J)\equiv2\pmod{1024}$. For exterior supply two, $A/d\ge516$, and every path of at most seven edges requires an increase of more than one in the binary valuation of $x_i-1$ at some edge. The new finite certificates run in standard-library Python. [日本語の概要](H2RootSupply_ja.md) · [All 125 bases](MixedExponentSixteen.md) · [Finite shortlists and actual paths](WRowDyadic.md)
+For every classified mixed candidate, $16\mid v_w(n)$. On the six bases retained by the handoff’s external nonexceptional screen, $256\mid v_w(n)$. At an actual $w$ terminal in those six cases, $r\equiv1\pmod{512}$ and $d=\gcd(A,J)\equiv2\pmod{1024}$. For exterior supply two, $A/d\ge516$, and every path of at most seven edges requires an increase of more than one in the binary valuation of $x_i-1$ at some edge. The $16\mid v_w(n)$ theorem for all 125 bases and $\gcd(A,J)\equiv2\pmod{64}$ at an actual $w$ terminal passed Lean 4.33.1. The stronger six-base results use external finite certificates in standard-library Python. [Lean build and transitive axiom audit](https://github.com/ogawa-tdu/open-math-agents/actions/runs/46271997932/job/141374762143) · [日本語の概要](H2RootSupply_ja.md) · [All 125 bases](MixedExponentSixteen.md) · [Finite shortlists and actual paths](WRowDyadic.md)
 
 ## Direct factors and supply in the seed forest
 

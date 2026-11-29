@@ -4,7 +4,7 @@ In the mixed H2 family let the repeated odd primes be $3967,w,z$, where $w\equiv
 $$
 16\mid f .
 $$
-The proof uses the [Lean-checked result $8\mid f$](H2MixedExponentEight.lean), a congruence valid for every dyadic component of level at least two, and an independently replayable finite certificate. The new 125-case verification is external to Lean. All assumptions are those of the classified mixed family; the Fermat equality $z=2^a+1$, the external supply $H$, and the existence of a selected path are unnecessary.
+The proof uses the [Lean-checked result $8\mid f$](H2MixedExponentEight.lean), a congruence valid for every dyadic component of level at least two, and an independently replayable finite certificate. The [theorem for all 125 cases](H2MixedExponentSixteen.lean), its [integer certificates](H2SixteenCertificates.lean), and the resulting [restriction on the actual terminal cofactor](H2WTerminalSixteen.lean) passed Lean 4.33.1 at commit `4c2b0bb7`. A separate standard-library Python checker replays the finite calculation. [Build and axiom audit](https://github.com/ogawa-tdu/open-math-agents/actions/runs/46271997932/job/141374762143) All assumptions are those of the classified mixed family; the Fermat equality $z=2^a+1$, the external supply $H$, and the existence of a selected path are unnecessary.
 
 ## A congruence for every component
 
