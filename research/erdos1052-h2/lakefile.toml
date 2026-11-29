@@ -68,4 +68,7 @@ roots = [
   "H2MixedExponentEight",
   "H2WTerminalResidue",
   "PathGrowthAudit",
+  "H2DoubleCut",
+  "H2RunPeriod",
+  "H2SeedVisitsNodup",
 ]

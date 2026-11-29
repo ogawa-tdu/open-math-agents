@@ -4,6 +4,10 @@ The child H2 asks for a uniform upper bound on the exponent of 2 in every candid
 
 ## Latest checkpoint
 
+In the large regular Fermat branch at exterior supply two, some uppermost donor returns exactly one copy of the seed prime. The direct root above it supplies none and is at least $8z-3$. Simultaneous substitution of all uppermost donors retains a nonzero first-order term modulo the seed. The full branch exclusion is a paper result. [日本語の証明と検証範囲](H2ReturnCheckpoint_ja.md) · [Topmost unit donor proof](SeedAntichainParity.md) · [Two-vertex Lean calculation](H2DoubleCut.lean)
+
+## Previous checkpoint
+
 Across the entire classified mixed family, Lean proves $8\mid v_w(n)$ and that every odd prime in the $w$ row is $1\bmod16$. [Exponent theorem and certificates](MixedExponent.md)
 
 At the minimal terminal cofactor $d=3968$ with no simple-to-simple edge, every fixed bound $e/a\le C$ gives a bounded $a$, where $e=v_{3967}(n)$. In a hypothetical unbounded family the exact supply equation then forces unbounded multiplicity at a single exterior prime. At every regular path length there is a large prime outside both the selected path and the seed tree. The checkpoint lists the hypotheses and the evidence for each result. [研究メモ（日本語）](H2Checkpoint_ja.md) · [Terminal exponent bound](MovingCorrection.md) · [Exterior suppliers](SupplierSeparation.md) · [Exact forest budget](ForestBalance.md)
