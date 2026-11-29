@@ -1,0 +1,20 @@
+import H2JointForestBudget
+import H2RTerminalGap
+import H2WTerminalGap
+
+/-! Distinguished candidate-level results for the cofactor investigation. -/
+#print axioms Erdos1052H2Path.ActualCoefficients.row_packing
+#print axioms Erdos1052H2Path.ActualCoefficients.exterior_simple_owners
+#print axioms Erdos1052H2Path.ActualCoefficients.weight_two_simple_cofactor
+#print axioms Erdos1052H2Path.ActualCoefficients.simple_descendants_separate
+#print axioms Erdos1052H2Path.ActualCoefficients.weight_two_descendant_zero
+#print axioms Erdos1052H2Path.ActualCoefficients.descendant_binary_budget
+#print axioms Erdos1052H2Path.ActualCoefficients.joint_forest_binary_budget
+#print axioms Erdos1052H2Path.ActualCoefficients.shallow_joint_forest_budget
+#print axioms Erdos1052H2Path.ActualCoefficients.candidate_shallow_joint_forest_budget
+#print axioms Erdos1052H2Sieve.concrete_conflicts
+#print axioms Erdos1052H2Sieve.simple_below
+#print axioms Erdos1052H2Path.ActualCoefficients.R_terminal_quotient_gap
+#print axioms Erdos1052H2WTerminal.row_squarefree
+#print axioms Erdos1052H2WTerminal.gcd_exponent
+#print axioms Erdos1052H2Path.ActualCoefficients.terminal_multiplier_gap

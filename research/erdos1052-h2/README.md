@@ -2,6 +2,10 @@
 
 The child H2 asks for a uniform upper bound on the exponent of 2 in every candidate. This directory proves necessary conditions on a path of prime divisors in one branch. The uniform bound and the exclusion of exterior weight two remain open in this work. [Parent reduction and H2 statement](https://github.com/lefttosolve2/open-math-agents/pull/55857)
 
+## Current results on the cofactor
+
+The prime factors of $A$ supply further rows in the unitary product. Their simple-prime subtrees are pairwise disjoint, and their total binary cost can be counted together with $v_2(A)$. The terminal base also imposes restrictions on $d=\gcd(A,J)$. [Cofactor and forest bounds](Cofactors.md) · [Terminal exponent alternatives](TerminalExponents.md) · [Finite first-cofactor certificate](FirstCofactor.md)
+
 ## Main result
 
 Write $v_p(n)$ for the exponent of $p$ in $n$. Assume that $n$ is an H2 candidate, that its repeated odd prime factors form the set $\{3967,w,z\}$, that $z\equiv2\pmod 3$, that $z=2^{v_2(n)}+1$, and that $z\nmid 1+w^{v_w(n)}$. A simple prime has exponent one in $n$. The proof extracts a path of simple primes $q=x_0,\ldots,x_h=r$ and a terminal base $b\in\{3967,w\}$. Each edge satisfies $x_{i-1}\mid x_i+1$.
@@ -48,9 +52,11 @@ From this directory, with Lean available through elan, run
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean CofactorAudit.lean
+python3 check_first_cofactor.py
 ```
 
-The toolchain is Lean 4.33.1. The manifest pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The package includes the fifteen preceding local modules these four files import. The audit prints the types and axiom dependencies of the five main declarations. The direct-divisibility result uses only `propext`. The other four use `propext`, `Classical.choice`, and `Quot.sound`. No external numerical certificate is needed for these statements. [Audit.lean](Audit.lean)
+The toolchain is Lean 4.33.1. The manifest pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The package includes the fifteen earlier local dependencies. The original path audit prints the types and axiom dependencies of its five main declarations. The cofactor audit lists the subsequent results. The direct-divisibility result uses only `propext`. The other four use `propext`, `Classical.choice`, and `Quot.sound`. No external numerical certificate is needed for these statements. [Audit.lean](Audit.lean)
 
 ## Sources
 
