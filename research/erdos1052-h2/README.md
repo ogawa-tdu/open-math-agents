@@ -2,6 +2,10 @@
 
 The child H2 asks for a uniform upper bound on the exponent of 2 in every candidate. This directory proves necessary conditions on a path of prime divisors in one branch. The uniform bound and the exclusion of exterior weight two remain open in this work. [Parent reduction and H2 statement](https://github.com/lefttosolve2/open-math-agents/pull/55857)
 
+## Dyadic restrictions on the actual exterior path
+
+For every classified mixed candidate, $16\mid v_w(n)$. On the six bases retained by the handoff’s external nonexceptional screen, $256\mid v_w(n)$. At an actual $w$ terminal in those six cases, $r\equiv1\pmod{512}$ and $d=\gcd(A,J)\equiv2\pmod{1024}$. For exterior supply two, $A/d\ge516$, and every path of at most seven edges requires an increase of more than one in the binary valuation of $x_i-1$ at some edge. The new finite certificates run in standard-library Python. [日本語の概要](H2RootSupply_ja.md) · [All 125 bases](MixedExponentSixteen.md) · [Finite shortlists and actual paths](WRowDyadic.md)
+
 ## Direct factors and supply in the seed forest
 
 In the large regular Fermat case at $H=2$, at least $g/2$ units come from root trees with a retained cofactor exceeding two. One direct prime $P>(g/16)^{g/2}$ has an odd supply label strictly below it. A uniform bound on the number of retained cofactors greater than two at seed-tree vertices below $\exp(\sqrt a)$ suffices for a uniform bound on $a$ in this subfamily. These are paper proofs. [日本語の証明概要](H2RootSupply_ja.md) · [Root size and supply](SeedRootSupply.md) · [Small prime rows](SeedSmallDefects.md) · [Exceptional direct leaves](ExceptionalSeedLeaves.md) · [Fixed trees](FixedSeedRoot.md) · [Unit-donor paths](UnitDonorPathCosts.md)
