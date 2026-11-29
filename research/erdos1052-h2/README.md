@@ -4,7 +4,7 @@ The child H2 asks for a uniform upper bound on the exponent of 2 in every candid
 
 ## Latest checkpoint
 
-In the large regular Fermat branch at exterior supply two, some uppermost donor returns exactly one copy of the seed prime. The direct root above it supplies none and is at least $8z-3$. Simultaneous substitution of all uppermost donors retains a nonzero first-order term modulo the seed. The full branch exclusion is a paper result. [日本語の証明と検証範囲](H2ReturnCheckpoint_ja.md) · [Topmost unit donor proof](SeedAntichainParity.md) · [Two-vertex Lean calculation](H2DoubleCut.lean)
+In the large regular Fermat branch at exterior supply two, some uppermost donor returns exactly one copy of the seed prime. The seed exponent $g$ must be a power of two. The direct root above the unit donor supplies none and is at least $(2g+4)z-3$. More generally $H\ge2\tau(u)$ for the odd part $u$ of $g$ under the seed-forest compatibility hypotheses. [Cyclotomic deficit proof](SeedCyclotomicDeficit.md) Simultaneous substitution of all uppermost donors retains a nonzero first-order term modulo the seed. The full branch exclusion is a paper result. [日本語の証明と検証範囲](H2ReturnCheckpoint_ja.md) · [Topmost unit donor proof](SeedAntichainParity.md) · [Two-vertex Lean calculation](H2DoubleCut.lean)
 
 ## Previous checkpoint
 

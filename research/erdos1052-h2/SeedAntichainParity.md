@@ -73,4 +73,4 @@ Finally choose a topmost unit donor $Q$, and let $P$ be the actual root above it
 $$
  P\mid z^g+1,\qquad z\nmid P+1,\qquad P\ge8z-3=8\cdot2^a+5.
 $$
-This concerns the complete seed row. The particular dyadic component containing $P$ is unspecified. These last deductions are paper results.
+This concerns the complete seed row. By the [odd-part bound](SeedExponentOddPart.md) the full odd row here equals its first dyadic component. Combining the resulting order $2g$ with the path identity sharpens the bound to $P\ge(2g+4)z-3$ as shown in the [checkpoint](H2ReturnCheckpoint_ja.md). These last deductions are paper results.
