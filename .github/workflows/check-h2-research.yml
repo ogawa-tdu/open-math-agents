@@ -49,13 +49,16 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean --stdin <<'LEAN'
           import H2WTerminalSixteen
           import H2FirstDefectDigits
           import H2TwoDirectOwners
+          import H2SignedCarryBound
+          #print axioms Erdos1052SignedCarryBound.signed_divisor_eleven
+          #print axioms Erdos1052SignedCarryBound.donor_eleven
           #print axioms Erdos1052TwoDirectOwners.two_direct_roots_common_odd_prime
           #print axioms Erdos1052H2Sieve.candidate_sixteen_dvd_w_exponent
           #print axioms Erdos1052H2Sieve.candidate_w_row_progression_thirtytwo
@@ -73,7 +76,10 @@ jobs:
                          ``Erdos1052FirstDefect.forced_next_source,
                          ``Erdos1052SeedOrder3967.fermat_dyadic_ne_one_mod_3967,
                          ``Erdos1052TwoDirectOwners.common_dvd_seed_sub_one,
-                         ``Erdos1052TwoDirectOwners.two_direct_roots_common_odd_prime] do
+                         ``Erdos1052TwoDirectOwners.two_direct_roots_common_odd_prime,
+                         ``Erdos1052SignedCarryBound.signed_divisor_seven,
+                         ``Erdos1052SignedCarryBound.signed_divisor_eleven,
+                         ``Erdos1052SignedCarryBound.donor_eleven] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do
                   throwError "unexpected axiom {ax} in {decl}"

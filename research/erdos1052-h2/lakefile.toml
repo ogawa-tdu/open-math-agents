@@ -73,6 +73,8 @@ roots = [
   "H2FirstDefectDigits",
   "H2SeedOrder3967",
   "H2TwoDirectOwners",
+  "H2SignedDivisorCarry",
+  "H2SignedCarryBound",
   "PathGrowthAudit",
   "H2DoubleCut",
   "H2RunPeriod",
