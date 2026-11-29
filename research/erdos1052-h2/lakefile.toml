@@ -80,4 +80,5 @@ roots = [
   "H2RunPeriod",
   "H2SeedVisitsNodup",
   "H2BinaryPathValuation",
+  "H2FermatBoundaryGap",
 ]
