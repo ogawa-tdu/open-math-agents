@@ -92,3 +92,34 @@ for w in (15391, 15619, 16651, 17029, 17839, 18121):
 ```
 
 The initial multiple $2^{16}$ vanishes modulo the power-of-two part of each $w-1$, and doubling permutes the residues modulo its odd part. Thus the loop returns to its starting residue and checks a whole period. This table is an external finite computation; the theorem does not rely on the table.
+
+
+### An effective upper bound for a single forward row
+
+In the same nonresidue branch take $a\ge128$, $2^{13}<w<2^{15}$, and any primitive-forest vertex $p$. Put $L=e-v_R(p+1)$. Then
+$$
+ L>8a,\qquad L>17a\ \text{if }w\nmid R^e+1 .
+$$
+This is elementary. It gives an upper bound on what one forward row can consume even when $e$ is arbitrarily large.
+
+In the primitive-forest polynomial mark the entire $R^{v_R(p+1)}$ at this one vertex by a second variable $Y$. Keep every $w$ power as a power of $X$. Unique ownership yields $F(X,Y)=A(X)Y+C(X)$, with $\|A\|_1+\|C\|_1\le 2z\,2^{m+B}R^{I'}$, where $I'=I-v_R(p+1)$. All coefficients of $A,C$ are even. In the disjoint $R$ forest represent $R^e+1=G(w)$ by retaining the $w$ powers, including any $w$ power in the initial row. Let $B_R=s_{R2}$ and $I_R=s_{RR}$. Then $\|G\|_1\le 2^{m_R+B_R}R^{I_R}$. The two sets of shifted rows are disjoint, and $I'+I_R\le L$, $m+m_R\le a+1$, $B+B_R\le a+1$.
+
+Clear the single denominator $R^L$ and substitute the actual reverse forest. The polynomial
+$$
+ H(X)=A(X)(G(X)-1)+R^L C(X)
+$$
+has only even coefficients and satisfies $H(w)=R^L(w^D+1)$. The preceding norms give
+$$
+ \log_2(R^L+\|H\|_1)\le 3a+8+2L\log_2 R.
+$$
+Indeed $\|H\|_1\le(\|A\|_1+\|C\|_1)\max(1+\|G\|_1,R^L)$, and one may bound the maximum by twice the product of $R^L$ and the bound for $\|G\|_1$.
+
+Let $k'$ count simple $w$-supplying vertices of the $R$ forest, and let $\delta$ be one if $w\mid R^e+1$ and zero otherwise. The possible degrees of $H$ are included in the subset sums of at most $k+k'+\delta$ exponents. The initial $R$ row is the reason for the extra $\delta$. For each degree gap $u<v\le D$, the odd integer $R^L-H_{\le u}(w)$ is nonzero and divisible by $w^v$. As before,
+$$
+ D\log_2w\le 2^{k+k'+\delta}(3a+8+2L\log_2R).
+$$
+Now $k+k'+d+7\le a+1$. With $D=2^{a-1}$ and $2^d\ge g-1$ this gives
+$$
+ 3a+8+2L\log_2R\ge 2^{5-\delta}(g-1)\log_2w .
+$$
+Use $g\ge a$, $\log_2w>13$, $\log_2R<12$. For $a\ge128$, $16\cdot13(a-1)-3a-8>192a$ and $32\cdot13(a-1)-3a-8>408a$. Division gives the two stated bounds. No finite search or unit-equation theorem is needed for this single-row exclusion.
