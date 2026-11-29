@@ -66,7 +66,7 @@ theorem not_dvd_sub_one {a z g : ℕ} (_ha : 0 < a) (hz : z = 2^a+1)
   obtain ⟨h,rfl⟩ := hg
   subst z
   rintro ⟨k,hk⟩
-  have hp : 0 < (2^a+1)^(2^h) := pow_pos (by omega) _
+  have hp : 0 < ((2 : ℕ)^a+1)^(2^h) := pow_pos (Nat.succ_pos _) _
   apply fermat_dyadic_ne_one_mod_3967 a h
   omega
 
