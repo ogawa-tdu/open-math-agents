@@ -60,7 +60,7 @@ theorem two_direct_roots_common_odd_prime {n w z a u v p : ℕ}
     simpa only [Finset.mem_insert,Finset.mem_singleton,not_or] using
       And.intro notR (And.intro notw notz)
   have ps := simple_of_dvd perf.2.ne' hs pp p2 pdn out
-  exact ne (unique_owner perf ps (mem_simple us).1 (mem_simple vs).1 ur vr)
+  exact ne (Erdos1052SeedFactors.unique_owner perf ps (mem_simple us).1 (mem_simple vs).1 ur vr)
 
 #print axioms two_direct_roots_common_odd_prime
 end Erdos1052TwoDirectOwners
