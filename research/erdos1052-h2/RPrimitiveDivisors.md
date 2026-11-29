@@ -1,6 +1,6 @@
 # Distinct simple primes forced by the divisors of the R exponent
 
-**Paper proof.** Work under the mixed H2 Fermat-seed and actual exterior-path hypotheses. Write $R=3967$, $e=v_R(n)$, $R^e+1=dr$, with $r$ the simple terminal, $3968\mid d\mid A$, and $z=2^a+1$ prime. Here $e>3$ is odd and coprime to $3\cdot31$. The only repeated odd primes are $R,w,z$, with $w\le44089$ in the verified survivor list. Every odd prime factor of the actual $R$-row divides $n$, and each simple prime factor of $n$ greater than 5 is 1 modulo 3. The row and support statements below combine the [Lean support and valuation results](H2LargeCofactor.lean) with a paper proof of the primitive-divisor step.
+**Proof and formalization.** Work under the mixed H2 Fermat-seed and actual exterior-path hypotheses. Write $R=3967$, $e=v_R(n)$, $R^e+1=dr$, with $r$ the simple terminal, $3968\mid d\mid A$, and $z=2^a+1$ prime. Here $e>3$ is odd and coprime to $3\cdot31$. The only repeated odd primes are $R,w,z$, with $w\le44089$ in the verified survivor list. Every odd prime factor of the actual $R$-row divides $n$, and each simple prime factor of $n$ greater than 5 is 1 modulo 3. The row and support statements below combine the [Lean support and valuation results](H2LargeCofactor.lean) with the [Lean primitive-divisor and counting lemmas](H2RPrimitive.lean). The cyclotomic estimates are also explained below.
 
 **Proposition.** For every $t>1$ dividing $e$, one can select a simple prime $p_t$ of $n$ such that
 $$

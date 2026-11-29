@@ -2,6 +2,12 @@
 
 The child H2 asks for a uniform upper bound on the exponent of 2 in every candidate. This directory proves necessary conditions on a path of prime divisors in one branch. The uniform bound and the exclusion of exterior weight two remain open in this work. [Parent reduction and H2 statement](https://github.com/lefttosolve2/open-math-agents/pull/55857)
 
+## Latest checkpoint
+
+Across the entire classified mixed family, Lean proves $8\mid v_w(n)$ and that every odd prime in the $w$ row is $1\bmod16$. [Exponent theorem and certificates](MixedExponent.md)
+
+At the minimal terminal cofactor $d=3968$ with no simple-to-simple edge, every fixed bound $e/a\le C$ gives a bounded $a$, where $e=v_{3967}(n)$. In a hypothetical unbounded family the exact supply equation then forces unbounded multiplicity at a single exterior prime. At every regular path length there is a large prime outside both the selected path and the seed tree. The checkpoint lists the hypotheses and the evidence for each result. [研究メモ（日本語）](H2Checkpoint_ja.md) · [Terminal exponent bound](MovingCorrection.md) · [Exterior suppliers](SupplierSeparation.md) · [Exact forest budget](ForestBalance.md)
+
 ## Terminal constraints and growth of the odd cofactor
 
 The actual terminal at 3967 satisfies a gap for $d$. At the smallest value $d=3968$, a zero-edge path requires $3967^{(z-1)/4}=-1$ modulo $z$. The table and proofs distinguish the Lean statements, the reciprocity argument, and the finite count. The even-exponent terminal at $w$ has a separate bound from primitive prime factors. [Terminal results and verification status](TerminalBranches.md) · [Quartic condition and finite certificate](QuarticTerminal.md)
@@ -60,8 +66,10 @@ lake build
 lake env lean Audit.lean
 lake env lean CofactorAudit.lean
 lake env lean TerminalAudit.lean
+lake env lean PathGrowthAudit.lean
 python3 check_first_cofactor.py
 python3 check_quartic.py
+python3 check_mixed_exponent.py
 ```
 
 The toolchain is Lean 4.33.1. The manifest pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The package includes the fifteen earlier local dependencies. The original path audit prints the types and axiom dependencies of its five main declarations. The cofactor audit lists the subsequent results. The direct-divisibility result uses only `propext`. The other four use `propext`, `Classical.choice`, and `Quot.sound`. No external numerical certificate is needed for these statements. [Audit.lean](Audit.lean)

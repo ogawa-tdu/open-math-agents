@@ -35,7 +35,8 @@ theorem screened_R_prime {p e : ℕ} (pp : p.Prime) (pe : e.Prime) (large : 3 < 
     if_true, decide_eq_true_eq] at ok
   exact ok
 
-private theorem R_data {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
+/-- Exponent, seed size, and repeated-base classification for the mixed R row. -/
+theorem mixed_R_parameters {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
     (hs : ∀ p, p ∈ ({3967,w,z} : Finset ℕ) ↔ p.Prime ∧ p≠2 ∧ p^2∣n)
     (zm : z%3=2) : Odd (n.factorization 3967) ∧ 3<n.factorization 3967 ∧
     ¬31 ∣ n.factorization 3967 ∧ ¬3 ∣ n.factorization 3967 ∧
@@ -91,7 +92,7 @@ theorem ActualCoefficients.R_residual_prime {n w z q r L c₀ d A J s p : ℕ} {
     ((p=w ∧ w=28219 ∧ n.factorization 3967=4703) ∨
       (p ∈ simpleCofactors n A ∧ 30582 ≤ p ∧ ¬p^2 ∣ s)) := by
   obtain ⟨perf,sevenS,_⟩ := candidate_data cand
-  obtain ⟨ho,large,no31,no3,zl,wlist⟩ := R_data cand hs zm
+  obtain ⟨ho,large,no31,no3,zl,wlist⟩ := mixed_R_parameters cand hs zm
   have row := cert.terminal_eq
   rw [ds] at row
   have away := residual_away ho no31 row pp ps
@@ -281,7 +282,7 @@ theorem ActualCoefficients.R_full_gap {n w z q r c₀ d A J : ℕ} {cs : List �
   · rcases cert.R_sharp_gap cand hs wm zm hz ep with h|h
     · exact Or.inl ⟨h,ep⟩
     · exact Or.inr h
-  obtain ⟨ho,large,_⟩ := R_data cand hs zm
+  obtain ⟨ho,large,_⟩ := mixed_R_parameters cand hs zm
   change 3<e at large
   let m := e.minFac
   let t := e/m
@@ -418,7 +419,7 @@ theorem mixed_R_repeated_prime {n w z p : ℕ}
     (pp : p.Prime) (sq : p^2 ∣ (3967^(n.factorization 3967)+1)/3968) :
     p=w ∧ p ∣ n.factorization 3967 ∧
       ∃ pr ∈ mixedROrders, pr.1=p ∧ pr.2∣n.factorization 3967 := by
-  obtain ⟨ho,_,no31,no3,zl,wm⟩ := R_data cand hs zm
+  obtain ⟨ho,_,no31,no3,zl,wm⟩ := mixed_R_parameters cand hs zm
   obtain ⟨N,eq,hm⟩ := R_geometric_cofactor ho
   rw [eq,Nat.mul_div_cancel_left _ (by decide : 0<3968)] at sq
   have pn := (dvd_pow_self p (by decide : 2≠0)).trans sq
@@ -492,7 +493,7 @@ theorem mixed_R_squarefree_below {n w z : ℕ}
   intro p pp sq
   obtain ⟨_,m,_,dv,le⟩ := mixed_R_square_exponent_multiple cand hs zm hz pp
     (by simpa only [pow_two] using sq)
-  exact (el.not_ge (le.trans (Nat.le_of_dvd (R_data cand hs zm).1.pos dv)))
+  exact (el.not_ge (le.trans (Nat.le_of_dvd (mixed_R_parameters cand hs zm).1.pos dv)))
 
 #print axioms mixed_R_square_exponent_multiple
 #print axioms mixed_R_squarefree_below
@@ -528,7 +529,7 @@ theorem mixed_R_squarefree_iff {n w z : ℕ}
       ∀ m, (w,m) ∈ mixedROrders → ¬w*m∣n.factorization 3967 := by
   constructor
   · intro sf m mem both
-    have ho := (R_data cand hs zm).1
+    have ho := (mixed_R_parameters cand hs zm).1
     obtain ⟨wp,w2,_⟩ := (hs w).mp (by simp)
     have we := (dvd_mul_right w m).trans both
     obtain ⟨k,hk⟩ := (dvd_mul_left m w).trans both

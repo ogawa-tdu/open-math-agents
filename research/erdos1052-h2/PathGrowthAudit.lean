@@ -1,0 +1,31 @@
+import H2ReversePath
+import H2UnusedRowTable
+import H2ForestBalance
+import H2RPrimitive
+import H2SeedNondonor
+import H2TerminalSuppliers
+import H2OffPathSupply
+import H2MixedExponentParity
+import H2SupplierResidues
+import H2ExponentCertificates
+import H2MixedExponentEight
+import H2WTerminalResidue
+
+#print axioms Erdos1052H2Path.ActualCoefficients.reverse_prefix
+#print axioms Erdos1052H2Path.regular_row_table
+#print axioms Erdos1052H2Path.ActualCoefficients.unused_row_exterior
+#print axioms Erdos1052H2Path.ActualCoefficients.forest_cover
+#print axioms Erdos1052H2Path.ActualCoefficients.binary_forest_identity
+#print axioms Erdos1052H2RPrimitive.candidate_R_primitive_family
+#print axioms Erdos1052H2RPrimitive.R_side_primes
+#print axioms Erdos1052H2RPrimitive.shallow_R_divisor_budget
+#print axioms Erdos1052H2SeedNondonor.candidate_fermat_nondonor
+#print axioms Erdos1052H2Path.ActualCoefficients.large_R_supplier
+#print axioms Erdos1052H2Sieve.candidate_w_exponent_even
+#print axioms Erdos1052H2SupplierResidues.unbounded_supplier_primes
+#print axioms Erdos1052H2ExponentCert.label_prime
+#print axioms Erdos1052H2Sieve.candidate_eight_dvd_w_exponent
+#print axioms Erdos1052H2Sieve.candidate_w_row_progression
+#print axioms Erdos1052H2Path.ActualCoefficients.w_terminal_residues
+#print axioms Erdos1052H2Path.ActualCoefficients.R_supplier_off_path
+#print axioms Erdos1052H2Path.ActualCoefficients.R_outside_deficit
