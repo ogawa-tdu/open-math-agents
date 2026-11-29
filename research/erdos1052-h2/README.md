@@ -2,7 +2,11 @@
 
 The child H2 asks for a uniform upper bound on the exponent of 2 in every candidate. This directory proves necessary conditions on a path of prime divisors in one branch. The uniform bound and the exclusion of exterior weight two remain open in this work. [Parent reduction and H2 statement](https://github.com/lefttosolve2/open-math-agents/pull/55857)
 
-## Latest checkpoint
+## Direct factors and supply in the seed forest
+
+In the large regular Fermat case at $H=2$, at least $g/2$ units come from root trees with a retained cofactor exceeding two. One direct prime $P>(g/16)^{g/2}$ has an odd supply label strictly below it. A uniform bound on the number of retained cofactors greater than two at seed-tree vertices below $\exp(\sqrt a)$ suffices for a uniform bound on $a$ in this subfamily. These are paper proofs. [日本語の証明概要](H2RootSupply_ja.md) · [Root size and supply](SeedRootSupply.md) · [Small prime rows](SeedSmallDefects.md) · [Exceptional direct leaves](ExceptionalSeedLeaves.md) · [Fixed trees](FixedSeedRoot.md) · [Unit-donor paths](UnitDonorPathCosts.md)
+
+## Unit donors and the dyadic seed exponent
 
 In the large regular Fermat branch at exterior supply two, some uppermost donor returns exactly one copy of the seed prime. The seed exponent $g$ must be a power of two. The direct root above the unit donor supplies none and is at least $(2g+4)z-3$. More generally $H\ge2\tau(u)$ for the odd part $u$ of $g$ under the seed-forest compatibility hypotheses. [Cyclotomic deficit proof](SeedCyclotomicDeficit.md) Simultaneous substitution of all uppermost donors retains a nonzero first-order term modulo the seed. The full branch exclusion is a paper result. [日本語の証明と検証範囲](H2ReturnCheckpoint_ja.md) · [Topmost unit donor proof](SeedAntichainParity.md) · [Two-vertex Lean calculation](H2DoubleCut.lean)
 
