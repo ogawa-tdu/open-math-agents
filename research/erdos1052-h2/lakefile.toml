@@ -71,6 +71,8 @@ roots = [
   "H2MixedExponentSixteen",
   "H2WTerminalSixteen",
   "H2FirstDefectDigits",
+  "H2SeedOrder3967",
+  "H2TwoDirectOwners",
   "PathGrowthAudit",
   "H2DoubleCut",
   "H2RunPeriod",
