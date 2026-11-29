@@ -82,7 +82,8 @@ theorem cumulative_bound {a j h P p A b d J : ℕ}
     simpa only [Nat.mul_one] using Nat.mul_le_mul_left A (show 1 ≤ d by omega)
   have hbA : b ≤ A := by
     rw [hA]
-    simpa only [Nat.one_mul] using Nat.mul_le_mul_right b (show 1 ≤ (2:ℕ)^j by positivity)
+    have hpos : 0 < (2 : ℕ) ^ j := by positivity
+    simpa only [Nat.one_mul] using Nat.mul_le_mul_right b (show 1 ≤ (2 : ℕ) ^ j by omega)
   have hlt := power_bound (Nat.mul_pos hb hd) (Nat.mul_le_mul_right d hbA)
     (show A + J < 2 * (A * d) by omega) hrow hdiv
   have hx := exponent_bound (Or.inl (show 0 < a - (h + j) by omega)) hlt
