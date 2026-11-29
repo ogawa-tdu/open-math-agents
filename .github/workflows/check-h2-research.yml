@@ -60,6 +60,7 @@ jobs:
           import H2BinaryPathValuation
           #print axioms Erdos1052BinaryPath.trace_half_bound
           #print axioms Erdos1052BinaryPath.trace_cumulative_bound
+          #print axioms Erdos1052BinaryPath.trace_complement_cost
           #print axioms Erdos1052SignedCarryBound.signed_divisor_eleven
           #print axioms Erdos1052SignedCarryBound.donor_eleven
           #print axioms Erdos1052TwoDirectOwners.two_direct_roots_common_odd_prime
@@ -84,7 +85,8 @@ jobs:
                          ``Erdos1052SignedCarryBound.signed_divisor_eleven,
                          ``Erdos1052SignedCarryBound.donor_eleven,
                          ``Erdos1052BinaryPath.trace_half_bound,
-                         ``Erdos1052BinaryPath.trace_cumulative_bound] do
+                         ``Erdos1052BinaryPath.trace_cumulative_bound,
+                         ``Erdos1052BinaryPath.trace_complement_cost] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do
                   throwError "unexpected axiom {ax} in {decl}"

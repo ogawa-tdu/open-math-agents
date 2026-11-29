@@ -148,4 +148,49 @@ theorem trace_cumulative_bound {edge : ℕ → ℕ → Prop} {p P a h j b d : �
 #print axioms trace_half_bound
 #print axioms trace_cumulative_bound
 
+/-- A complementary binary cofactor controls the dyadic contribution of an
+actual vertex through the odd part of its ancestor multiplier. -/
+theorem trace_complement_cost {edge : ℕ → ℕ → Prop} {p P a h j b d D₀ : ℕ}
+    {cs : List ℕ} (path : Erdos1052H2Path.Trace edge p P cs)
+    (edges : ∀ x y, edge x y → y + 1 = ((y + 1) / x) * x ∧ 2 ≤ (y + 1) / x)
+    (hroot : 2 ^ a + 1 = D₀ * P) (hcost : h + j ≤ a)
+    (hA : Erdos1052H2Path.prodCoeff 1 cs = 2 ^ j * b)
+    (hshift : p + 1 = 2 ^ h * d) : 2 ^ h ≤ 2 * D₀ * b := by
+  let A := Erdos1052H2Path.prodCoeff 1 cs
+  let J := Erdos1052H2Path.defect cs - A
+  obtain ⟨row, small⟩ := trace_affine path edges
+  have hrow := path_row row hshift
+  change P + (A + J) = 2 ^ h * (A * d) at hrow
+  change J < A at small
+  change A = 2 ^ j * b at hA
+  have hD : 1 ≤ D₀ := by
+    by_contra! hz
+    have hzero : D₀ = 0 := by omega
+    simp [hzero] at hroot
+  have hsum : 2 ^ (h + j) ∣ (1 + D₀ * (A + J)) + 2 ^ a := by
+    refine ⟨D₀ * b * d, ?_⟩
+    calc
+      _ = (2 ^ a + 1) + D₀ * (A + J) := by omega
+      _ = D₀ * (P + (A + J)) := by rw [hroot]; ring
+      _ = _ := by rw [hrow, hA, pow_add]; ring
+  have hpow : (2 : ℕ) ^ (h + j) ∣ 2 ^ a := by
+    refine ⟨2 ^ (a - (h + j)), ?_⟩
+    rw [← pow_add]
+    congr 1
+    omega
+  have hdiv : 2 ^ (h + j) ∣ 1 + D₀ * (A + J) := by
+    simpa using Nat.dvd_sub hsum hpow
+  have bound : (2 : ℕ) ^ h * 2 ^ j ≤ (2 * D₀ * b) * 2 ^ j := by
+    calc
+      _ = 2 ^ (h + j) := (pow_add (2 : ℕ) h j).symm
+      _ ≤ 1 + D₀ * (A + J) := Nat.le_of_dvd (by omega) hdiv
+      _ ≤ D₀ + D₀ * (A + J) := Nat.add_le_add_right hD _
+      _ = D₀ * ((A + J) + 1) := by ring
+      _ ≤ D₀ * (2 * A) := Nat.mul_le_mul_left D₀ (by omega)
+      _ = _ := by rw [hA]; ring
+  by_contra! hbad
+  exact (Nat.not_lt_of_ge bound) (Nat.mul_lt_mul_of_pos_right hbad (by positivity))
+
+#print axioms trace_complement_cost
+
 end Erdos1052BinaryPath
