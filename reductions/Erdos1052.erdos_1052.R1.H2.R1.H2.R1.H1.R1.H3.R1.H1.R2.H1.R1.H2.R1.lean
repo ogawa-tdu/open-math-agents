@@ -96,7 +96,7 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1
     hclass n hn S hS hadm hcap h3 h5 h7 h19 h31 h223 h607 hN h16 h64 hsmall
       h991 hx hl hu hgap h31source
   have hfin : w ∈ W.toFinset := List.mem_toFinset.mpr hw
-  refine Nat.le_trans (b := bounds w) ?_ (Finset.le_sup (f := bounds) hfin)
+  refine Nat.le_trans (m := bounds w) ?_ (Finset.le_sup (f := bounds) hfin)
   change padicValNat 2 n ≤ (if h : w ∈ W then max (hF w h).choose (hOther w h).choose else 0)
   rw [dif_pos (show w ∈ W from hw)]
   by_cases hz : z = 65537
