@@ -1,0 +1,69 @@
+name: Check H2 exponent proof
+
+on:
+  push:
+    branches: [research/erdos1052-55857-h2]
+    paths:
+      - .github/workflows/check-h2-research.yml
+      - research/erdos1052-h2/*.lean
+      - research/erdos1052-h2/lean-toolchain
+      - research/erdos1052-h2/lakefile.toml
+      - research/erdos1052-h2/lake-manifest.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-h2-exponent-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    if: github.repository == 'ogawa-tdu/open-math-agents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/erdos1052-h2
+    env:
+      LEAN_NUM_THREADS: '1'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: research/erdos1052-h2
+          persist-credentials: false
+      - name: Install elan and resolve the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$RUNNER_TEMP/elan.tar.gz"
+          echo "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Restore pinned Mathlib artifacts and build the theorem
+        run: |
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+          lake build +H2WTerminalSixteen:olean
+      - name: Verify theorem names and transitive axiom dependencies
+        run: |
+          lake env lean --stdin <<'LEAN'
+          import H2WTerminalSixteen
+          #print axioms Erdos1052H2Sieve.candidate_sixteen_dvd_w_exponent
+          #print axioms Erdos1052H2Sieve.candidate_w_row_progression_thirtytwo
+          #print axioms Erdos1052H2Path.ActualCoefficients.w_terminal_sixteen
+          open Lean in
+          run_cmd do
+            let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+            for decl in [``Erdos1052H2Sieve.candidate_sixteen_dvd_w_exponent,
+                         ``Erdos1052H2Sieve.candidate_w_row_progression_thirtytwo,
+                         ``Erdos1052H2Path.ActualCoefficients.w_terminal_sixteen] do
+              for ax in (← Lean.collectAxioms decl) do
+                unless allowed.contains ax do
+                  throwError "unexpected axiom {ax} in {decl}"
+          LEAN

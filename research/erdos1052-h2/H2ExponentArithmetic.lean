@@ -396,15 +396,19 @@ def modularPower (p : Nat) : Nat → Nat → Nat → Nat
     let y := modularPower p fuel ((x*x)%p) (e/2)
     if e%2=0 then y else y*x%p
 
-def validEntry (labels : List Nat) (en : Entry) : Bool :=
+def validEntryWithFuel (fuel : Nat) (labels : List Nat) (en : Entry) : Bool :=
   let p := en.1
   let a := en.2.1
   let fs := en.2.2
   if p=2 then true else
-    decide (2<p ∧ p-1<2^64 ∧ fs.prod=p-1) &&
-    (modularPower p 64 a (p-1) == 1) &&
+    decide (2<p ∧ p-1<2^fuel ∧ fs.prod=p-1) &&
+    (modularPower p fuel a (p-1) == 1) &&
     fs.eraseDups.all (fun q => decide (q<p ∧ q ∈ labels) &&
-      !(modularPower p 64 a ((p-1)/q)==1))
+      !(modularPower p fuel a ((p-1)/q)==1))
+
+/-- The original lower-level witnesses use 64 rounds of modular squaring. -/
+def validEntry (labels : List Nat) (en : Entry) : Bool :=
+  validEntryWithFuel 64 labels en
 
 def entries : List Entry := [
   (2,1,[]),
