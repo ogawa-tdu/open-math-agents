@@ -1,0 +1,265 @@
+--- a/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.H1.R1.H2.R1.lean
++++ b/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.H1.R1.H2.R1.lean
+@@ -8,7 +8,7 @@
+ 
+ Reduces `H2` of #55857 (`Odd (n.factorization 3967)`, `3 <= n.factorization 3967`,
+ `3967 in S`, `2 <= S.card <= 4`, `z >= 7756` for `z in S \ {3967}`) all the way down to
+-just 14 explicit candidate primes split into two tiny finite-prime children (above
++just 12 explicit candidate primes split into two tiny finite-prime children (above
+ `padicValNat 2 n <= 64`):
+ 
+ 1. From `z >= 7756` for `z in S \ {3967}`, every prime `p | n` with `p < 7756` and
+@@ -27,8 +27,8 @@
+    collapses the entire branch to:
+    - `H1` (`a % 32 = 16`, `S = {3967, 65537, w}`): 5 explicit primes
+      `w in {20809, 21031, 22531, 23011, 24391}`, with `7933, 8191, 16381, 19423, 63463` simple;
+-   - `H2` (`64 | a`, `S = {3967, z0, w}`, `2097153 <= z0`): 9 explicit primes
+-     `w in {15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531}`,
++   - `H2` (`64 | a`, `S = {3967, z0, w}`, `2097153 <= z0`): 7 explicit primes
++     `w in {15391, 15619, 16651, 17029, 17839, 18121, 22531}`,
+      with `7933, 8191, 16381, 19423` simple.
+ -/
+ 
+@@ -3444,11 +3444,14 @@
+ 
+ private def mulPair (a b : ℕ × ℕ) : ℕ × ℕ := (a.1 * b.1, a.2 * b.2)
+ 
++private def wTailNumerator (w : ℕ) : ℕ :=
++  if w = 16519 ∨ w = 21031 then 768 * w else 192 * w
++
+ private def evalW (wc : WCert) : ℕ × ℕ :=
+   let r2 := evalTree (2 * wc.w - 1) wc.c2
+   let r8 := if wc.d8 == 0 then evalTree (8 * wc.w - 1) wc.c8 else (1, 1)
+   let r32 := if wc.d32 == 0 then (32 * wc.w, 32 * wc.w - 2) else (1, 1)
+-  let rt := (192 * wc.w, 192 * wc.w - 4)
++  let rt := (wTailNumerator wc.w, wTailNumerator wc.w - 4)
+   mulPair (mulPair (mulPair r2 r8) r32) rt
+ 
+ private def ltFrac (r : ℕ × ℕ) (num den : ℕ) : Bool :=
+@@ -3463,7 +3466,9 @@
+     · decide
+   have h32 : 0 < (if wc.d32 == 0 then (32 * wc.w, 32 * wc.w - 2) else (1, 1)).2 := by
+     split_ifs <;> omega
+-  exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos h2 h8) h32) (by omega)
++  exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos h2 h8) h32) (by
++    unfold wTailNumerator
++    split <;> omega)
+ 
+ private lemma ltFrac_sound {r : ℕ × ℕ} {num den : ℕ} (hr : 0 < r.2) (hd : 0 < den)
+     (h : ltFrac r num den = true) : ((r.1 : ℚ) / (r.2 : ℚ)) ≤ (num : ℚ) / (den : ℚ) := by
+@@ -3475,10 +3480,12 @@
+ 
+ private def primes181 : List ℕ := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181]
+ private def primes257 : List ℕ := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257]
+-private def survBList : List ℕ := [15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531]
++private def survBList : List ℕ := [15391, 15619, 16651, 17029, 17839, 18121, 22531]
+ private def survAList : List ℕ := [20809, 21031, 22531, 23011, 24391]
+ 
+ private def certsB : List WCert := [
++  ⟨16519, .peel32 7 5, 0, .peel2 (.peel8 569 (.peel2 (.peel128 5 7 5))), 331⟩,
++  ⟨21031, .peel2 (.peel8 83 (.peel2 (.peel128 5 7 5))), 0, .peel128 97 5 7, 11⟩,
+   ⟨15319, (TreeCert.peel128 71 5 179), 11, TreeCert.std, 0⟩,
+   ⟨15331, (TreeCert.peel32 13 7), 7, TreeCert.std, 0⟩,
+   ⟨15349, (TreeCert.peel128 29 5 7), 17, TreeCert.std, 0⟩,
+@@ -3872,7 +3879,7 @@
+ 
+ private lemma exists_certB {w : ℕ} (hw_p : w.Prime) (hw_lo : 15292 ≤ w) (hw_hi : w < 29900)
+     (hw_m3 : w % 3 = 1) (h2p : (2 * w - 1).Prime)
+-    (hnsurv : w ∉ ({15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531} : Finset ℕ)) :
++    (hnsurv : w ∉ ({15391, 15619, 16651, 17029, 17839, 18121, 22531} : Finset ℕ)) :
+     ∃ c ∈ certsB, c.w = w := by
+   have hodd : w % 2 = 1 := by
+     have := hw_p.odd_of_ne_two (by omega); obtain ⟨k, hk⟩ := this; omega
+@@ -4876,7 +4883,7 @@
+         have hyP := (hFw y (Finset.sdiff_subset (Finset.sdiff_subset (Finset.mem_filter.mp hy).1))).1
+         exact not_prime_of_isCompWit hvd32 (hy32 ▸ (hP_prop y hyP).1))
+       rw [hE, Finset.prod_empty]; norm_num
+-  have hBtail : Ftail.prod cap ≤ ((192 * w : ℕ) : ℚ) / ((192 * w - 4 : ℕ) : ℚ) := by
++  have hBtail : Ftail.prod cap ≤ ((wTailNumerator w : ℕ) : ℚ) / ((wTailNumerator w - 4 : ℕ) : ℚ) := by
+     have hcongr : Ftail.prod cap = ∏ s ∈ Ftail, ((s : ℚ) + 1) / ((s : ℚ) - 1) := by
+       refine Finset.prod_congr rfl (fun s hs => ?_)
+       have hsR2 := (Finset.mem_sdiff.mp hs).1
+@@ -4886,7 +4893,9 @@
+       have hne8 : s ≠ 8 * w - 1 := fun h => (Finset.mem_sdiff.mp hsR2).2 (Finset.mem_filter.mpr ⟨hsR1, h⟩)
+       exact hcap_std s hsFw hne2 hne8
+     rw [hcongr]
+-    have hfac := factor4_fiber_bound (F := Ftail) (z0 := 64 * w) (by omega) (fun s hs => by
++    have indices (s : ℕ) (hs : s ∈ Ftail) :
++        ∃ t : ℕ, s + 1 = 2 ^ (2 * t + 1) * w ∧ 3 ≤ t ∧
++          ((w = 16519 ∨ w = 21031) → 4 ≤ t) := by
+       have hsR2 := (Finset.mem_sdiff.mp hs).1
+       have hsR1 := (Finset.mem_sdiff.mp hsR2).1
+       have hsFw := (Finset.mem_sdiff.mp hsR1).1
+@@ -4898,13 +4907,40 @@
+       have ht3 : 3 ≤ t := by
+         by_contra hlt
+         interval_cases t <;> (norm_num at ht; omega)
+-      refine ⟨t - 3, ?_⟩
+-      rw [ht]
+-      have hexp : 2 * t + 1 = 2 * (t - 3) + 7 := by omega
+-      rw [hexp, pow_add, pow_mul]; norm_num; ring)
+-    refine hfac.trans_eq ?_
+-    have hsub : ((192 * w - 4 : ℕ) : ℚ) = 192 * (w : ℚ) - 4 := by rw [Nat.cast_sub (by omega)]; push_cast; ring
+-    push_cast; rw [hsub]; ring
++      refine ⟨t, ht, ht3, ?_⟩
++      intro hwidth
++      by_contra! hsmall
++      have ht_eq : t = 3 := by omega
++      have hp := (hP_prop s hsP).1
++      rcases hwidth with hwidth | hwidth
++      · have hs_eq : s = 2114431 := by rw [ht_eq, hwidth] at ht; norm_num at ht; omega
++        exact (not_prime_of_isCompWit (m := 2114431) (d := 11) (by decide)) (hs_eq ▸ hp)
++      · have hs_eq : s = 2691967 := by rw [ht_eq, hwidth] at ht; norm_num at ht; omega
++        exact (not_prime_of_isCompWit (m := 2691967) (d := 17) (by decide)) (hs_eq ▸ hp)
++    by_cases tight : w = 16519 ∨ w = 21031
++    · have hfac := factor4_fiber_bound (F := Ftail) (z0 := 256 * w) (by omega) (fun s hs => by
++        obtain ⟨t, ht, ht3, ht4⟩ := indices s hs
++        have ht4' := ht4 tight
++        refine ⟨t - 4, ?_⟩
++        rw [ht]
++        have hexp : 2 * t + 1 = 2 * (t - 4) + 9 := by omega
++        rw [hexp, pow_add, pow_mul]; norm_num; ring)
++      refine hfac.trans_eq ?_
++      simp only [wTailNumerator, if_pos tight]
++      have hsub : ((768 * w - 4 : ℕ) : ℚ) = 768 * (w : ℚ) - 4 := by
++        rw [Nat.cast_sub (by omega)]; push_cast; ring
++      push_cast; rw [hsub]; ring
++    · have hfac := factor4_fiber_bound (F := Ftail) (z0 := 64 * w) (by omega) (fun s hs => by
++        obtain ⟨t, ht, ht3, ht4⟩ := indices s hs
++        refine ⟨t - 3, ?_⟩
++        rw [ht]
++        have hexp : 2 * t + 1 = 2 * (t - 3) + 7 := by omega
++        rw [hexp, pow_add, pow_mul]; norm_num; ring)
++      refine hfac.trans_eq ?_
++      simp only [wTailNumerator, if_neg tight]
++      have hsub : ((192 * w - 4 : ℕ) : ℚ) = 192 * (w : ℚ) - 4 := by
++        rw [Nat.cast_sub (by omega)]; push_cast; ring
++      push_cast; rw [hsub]; ring
+   have hnn_sub : ∀ T : Finset ℕ, T ⊆ Fw → 0 ≤ T.prod cap :=
+     fun T hT => Finset.prod_nonneg (fun s hs => hcap_nn s (hT hs))
+   have hnn8 := hnn_sub F8 ((Finset.filter_subset _ _).trans Finset.sdiff_subset)
+@@ -5529,7 +5565,7 @@
+     (hz0_2M : 2097153 ≤ z0_init) :
+     S.card = 3 ∧ 7933 ∈ P ∧ 8191 ∈ P ∧ 16381 ∈ P ∧ 19423 ∈ P ∧
+       ∃ w : ℕ, S = {3967, z0_init, w} ∧
+-        w ∈ ({15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531} : Finset ℕ) := by
++        w ∈ ({15391, 15619, 16651, 17029, 17839, 18121, 22531} : Finset ℕ) := by
+   classical
+   have hcard_eq3 : S.card = 3 := by
+     by_contra hne3
+@@ -5681,7 +5717,7 @@
+         exact mul_le_mul hBz hBw hnnW (by norm_num))
+     have hcontra := hlo.trans hup
+     norm_num at hcontra
+-  have hw_surv : w ∈ ({15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531} : Finset ℕ) := by
++  have hw_surv : w ∈ ({15391, 15619, 16651, 17029, 17839, 18121, 22531} : Finset ℕ) := by
+     by_contra hnsurv
+     obtain ⟨wc, hwc_mem, hwc_eq⟩ := exists_certB hwp hw15 hw_lt hwm3 h2wp hnsurv
+     have hok := List.all_eq_true.mp allCertsB_ok wc hwc_mem
+@@ -5723,7 +5759,7 @@
+       n.factorization 19423 = 1 ∧
+       ∃ z0 w : ℕ, S = {3967, z0, w} ∧ z0 % 3 = 2 ∧ z0 ∣ 2 ^ padicValNat 2 n + 1 ∧
+         Even (n.factorization z0) ∧ 2097153 ≤ z0 ∧
+-        w ∈ ({15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531} : Finset ℕ) := by
++        w ∈ ({15391, 15619, 16651, 17029, 17839, 18121, 22531} : Finset ℕ) := by
+   obtain ⟨hz0_2M, hz0_2a, ha4096, ha8192⟩ := fermat_z0_ge_2M h ha_pos h64
+     (fun q hqp hq2 hq5 hqm3 hqn => (hmod2 q hqp hq2 hq5 hqm3 hqn).1) huniq2
+   obtain ⟨hcard_eq3, h79P, h81P, h16P, h19P, w, hSeq, hw_surv⟩ :=
+@@ -6292,7 +6328,7 @@
+       (padicValNat 2 n % 32 = 16 ∧ 65537 ∣ n ∧ 0 < n.factorization 65537 ∧
+         (128 ∣ n.factorization 65537 ∨ 4365089 ∈ S)))
+     (hodd : n.factorization 3967 % 2 = 1) (hge7 : 7 ≤ n.factorization 3967)
+-    (ha65 : 65 ≤ padicValNat 2 n) :
++    (ha64 : 64 ≤ padicValNat 2 n) :
+     (padicValNat 2 n % 32 = 16 ∧ 65537 ∈ S ∧ 128 ∣ n.factorization 65537 ∧
+       S.card = 3 ∧ 7933 ∣ n ∧ 8191 ∣ n ∧ 16381 ∣ n ∧ 19423 ∣ n ∧ 63463 ∣ n ∧
+       n.factorization 7933 = 1 ∧ n.factorization 8191 = 1 ∧ n.factorization 16381 = 1 ∧
+@@ -6304,9 +6340,9 @@
+       n.factorization 19423 = 1 ∧
+       ∃ z0 w : ℕ, S = {3967, z0, w} ∧ z0 % 3 = 2 ∧ z0 ∣ 2 ^ padicValNat 2 n + 1 ∧
+         Even (n.factorization z0) ∧ 2097153 ≤ z0 ∧
+-        w ∈ ({15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531} : Finset ℕ)) := by
++        w ∈ ({15391, 15619, 16651, 17029, 17839, 18121, 22531} : Finset ℕ)) := by
+   classical
+-  have ha_pos : 0 < padicValNat 2 n := lt_of_lt_of_le (by norm_num) ha65
++  have ha_pos : 0 < padicValNat 2 n := lt_of_lt_of_le (by norm_num) ha64
+   have h2n : 2 ∣ n := dvd_of_one_le_padicValNat ha_pos
+   obtain ⟨hpos, hS_prime, hS_pf, hS_v2, hS_ne2, hK0_pf, hK0_disjS, hK0_v1,
+     hP_sub, hP_v1, hP_prop⟩ :=
+@@ -6390,7 +6426,7 @@
+         (1 + (2 : ℚ) ^ padicValNat 2 n) / (2 : ℚ) ^ padicValNat 2 n := by
+       rw [Nat.factorization_def n Nat.prime_two]; norm_num
+     rw [hP_eq, hK0_eq, h2_eq] at hup_rat
+-    have hown := s_own_power_bound_ge7 h3967S hcard4 (le_trans (by norm_num : 64 ≤ 65) ha65) hother hS_v2 hge7
++    have hown := s_own_power_bound_ge7 h3967S hcard4 ha64 hother hS_v2 hge7
+     have hP_eq2 : (∏ p ∈ P, ((p : ℚ) + 1) / p) *
+         (((1 + (2 : ℚ) ^ padicValNat 2 n) / (2 : ℚ) ^ padicValNat 2 n) *
+           ∏ w ∈ S, ((1 + (w : ℚ) ^ n.factorization w) / (w : ℚ) ^ n.factorization w)) =
+@@ -6417,6 +6453,49 @@
+     have h2 := huniq2 4365089 h4365S (by decide)
+     exact absurd (h1.trans h2.symm) (by decide)
+ 
++
++
++/-- Neither of the two specified widths can occur under the moving-seed
++child's hypotheses. Its seed condition and 64-divisibility already imply
++the binary exponent bound needed by the packing estimate. -/
++theorem moving_two_rows_impossible {n z w : ℕ} {S : Finset ℕ}
++    (h : Erdos1052.IsUnitaryPerfect n)
++    (hS : ∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n)
++    (hprod : ∏ s ∈ S, (((s : ℚ) + 1) / ((s : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097)
++    (h3 : 3 ∣ n) (h5 : 5 ∣ n) (h7 : 7 ∣ n) (h19 : 19 ∣ n)
++    (h31 : 31 ∣ n) (h223 : 223 ∣ n) (h607 : 607 ∣ n)
++    (hall : ∀ q : ℕ, q.Prime → q ∣ n → q < 2224 →
++      q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 607)
++    (hmod : ∀ q : ℕ, q.Prime → q ≠ 2 → q ≠ 5 → q % 3 = 2 → q ∣ n →
++      q ∈ S ∧ Even (n.factorization q) ∧ 7756 ≤ q)
++    (hodd : n.factorization 3967 % 2 = 1) (hge7 : 7 ≤ n.factorization 3967)
++    (hs : S = {3967,z,w}) (hc : S.card = 3) (hz : 2097153 ≤ z)
++    (hseed : z ∣ 2 ^ padicValNat 2 n + 1) (ha : 64 ∣ padicValNat 2 n)
++    (hw : w = 16519 ∨ w = 21031) : False := by
++  have hpos : padicValNat 2 n ≠ 0 := by
++    intro he
++    have small : z ∣ 2 := by simpa [he] using hseed
++    have upper := Nat.le_of_dvd (by decide : 0 < 2) small
++    omega
++  have ha64 : 64 ≤ padicValNat 2 n := by
++    obtain ⟨k, hk⟩ := ha
++    omega
++  have hx : 3967 ∈ S := hs ▸ by simp
++  have gap (q : ℕ) (hq : q ∈ S) (hn : q ≠ 3967) : 7756 ≤ q := by
++    rw [hs] at hq
++    simp only [Finset.mem_insert, Finset.mem_singleton] at hq
++    omega
++  rcases h1_core h hS gap hprod h3 h5 h7 h19 h31 h223 h607 hx (by omega)
++      hall hmod (Or.inl ha) hodd hge7 ha64 with fixed | moving
++  · have rem := fixed.1
++    obtain ⟨k, hk⟩ := ha
++    omega
++  · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, witness⟩ := moving
++    obtain ⟨u, v, hs', _, _, _, hu, hv⟩ := witness
++    have hwS : w ∈ S := hs ▸ by simp
++    rw [hs'] at hwS
++    simp only [Finset.mem_insert, Finset.mem_singleton] at hwS hv
++    omega
+ 
+ /- ### Bridge from R2.H1.R1.H2 to h1_core -/
+ 
+@@ -6758,7 +6837,7 @@
+     n.factorization 19423 = 1 →
+     (∃ z0 w : ℕ, S = {3967, z0, w} ∧ z0 % 3 = 2 ∧ z0 ∣ 2 ^ padicValNat 2 n + 1 ∧
+       Even (n.factorization z0) ∧ 2097153 ≤ z0 ∧
+-      w ∈ ({15391, 15619, 16519, 16651, 17029, 17839, 18121, 21031, 22531} : Finset ℕ)) →
++      w ∈ ({15391, 15619, 16651, 17029, 17839, 18121, 22531} : Finset ℕ)) →
+     padicValNat 2 n ≤ A
+ 
+ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R2_H1_R1.H2 := by
+@@ -6803,7 +6882,7 @@
+       · exact hnd2 491 (by decide)
+     have hcase := Erdos1052R2H1R1H2.r2_forced_fermat_chain h hS hz7756 h5n h19n h16 h64n32 hsmall
+     rcases Erdos1052R2H1R1H2.h1_core h hS hz7756 hprod h3n h5n h7n h19n h31n h223n h607n h3967S hcard4
+-        hall2224 hmod2 hcase hodd hge7 (Nat.succ_le_of_lt hgt64) with
++        hall2224 hmod2 hcase hodd hge7 (Nat.le_of_lt hgt64) with
+       ⟨ha16, h65S, h128_65, hc3, h79, h81, h16, h19, h63, hv79, hv81, hv16, hv19, hv63, hwin⟩ |
+       ⟨h64, ha4096, ha8192, hc3, h79, h81, h16, h19, hv79, hv81, hv16, hv19, hwin⟩
+     · exact (h1 n h hsq S hS hprod h3n h5n h7n h19n h31n h223n h607n h3967S

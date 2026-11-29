@@ -1,0 +1,128 @@
+name: Check seven moving widths
+
+on:
+  push:
+    branches: [research/erdos1052-55857-h2]
+    paths:
+      - '.github/workflows/check-moving-seven.yml'
+      - '**/moving_seven.patch'
+      - '**/verify_upstream_tail.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          persist-credentials: false
+          sparse-checkout: |
+            research/erdos1052-h2/fermat_supply
+            .github/workflows
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: KevinBigham/open-math-agents
+          ref: b080eff17e56108653d2bf31582be9b8c0dac6b0
+          path: oma
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /statements/Erdos1052*
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.H1.R1.H2.R1.lean
+      - name: Reproduce the two rational certificates and apply the Lean patch
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t patches < <(git -C research ls-files '*moving_seven.patch')
+          mapfile -t checks < <(git -C research ls-files '*verify_upstream_tail.py')
+          test "${#patches[@]}" -eq 1
+          test "${#checks[@]}" -eq 1
+          python3 "research/${checks[0]}"
+          leaf=reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.H1.R1.H2.R1.lean
+          test "$(git -C oma hash-object "$leaf")" = e7eaebf794cea55cade4e83d58bb401def2ff60c
+          git -C oma apply --check "$GITHUB_WORKSPACE/research/${patches[0]}"
+          git -C oma apply "$GITHUB_WORKSPACE/research/${patches[0]}"
+          echo "leaf=$leaf" >> "$GITHUB_OUTPUT"
+          pin=$(python3 -c 'import json; print(json.load(open("oma/data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "formal_commit=$pin" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.prepare.outputs.formal_commit }}
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Restore Lean toolchain and dependency cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            formal-conjectures/.lake
+          key: ${{ runner.os }}-oma-moving-proof-${{ steps.prepare.outputs.formal_commit }}-1
+      - name: Install Lean and obtain the pinned Mathlib cache
+        working-directory: formal-conjectures
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! test -x "$HOME/.elan/bin/lake"; then
+            curl --fail --silent --show-error --location --retry 3 \
+              https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+              --output "$RUNNER_TEMP/elan.tar.gz"
+            echo "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+            tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+            "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake exe cache get
+      - name: Run the upstream reduction checker
+        working-directory: oma
+        env:
+          OMA_FC: ${{ github.workspace }}/formal-conjectures
+          SUBMISSION: ${{ steps.prepare.outputs.leaf }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          verdict="$RUNNER_TEMP/moving-verdict.json"
+          rc=0
+          bash tools/check.sh "$SUBMISSION" "$verdict" || rc=$?
+          if [[ -f "$verdict" ]]; then cat "$verdict"; fi
+          if [[ "$rc" -ne 0 ]]; then exit "$rc"; fi
+          python3 - "$verdict" <<'PY'
+          import json, sys
+          verdict = json.load(open(sys.argv[1]))
+          assert verdict["verdict"] == "accepted", verdict
+          PY
+      - name: Audit the direct exclusion theorem
+        working-directory: formal-conjectures
+        env:
+          SUBMISSION: ${{ steps.prepare.outputs.leaf }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat "$GITHUB_WORKSPACE/oma/$SUBMISSION" > MovingRowsAudit.lean
+          echo '#print axioms Erdos1052R2H1R1H2.moving_two_rows_impossible' >> MovingRowsAudit.lean
+          lake env lean MovingRowsAudit.lean | tee "$RUNNER_TEMP/moving-axioms.txt"
+          python3 - "$RUNNER_TEMP/moving-axioms.txt" <<'PY'
+          import re, sys
+          theorem = "Erdos1052R2H1R1H2.moving_two_rows_impossible"
+          log = open(sys.argv[1]).read()
+          match = re.search(re.escape("'" + theorem + "'") + r" depends on axioms: \[(.*?)\]", log, re.S)
+          assert match, log
+          used = {s.strip() for s in match[1].split(",")}
+          assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
+          PY
