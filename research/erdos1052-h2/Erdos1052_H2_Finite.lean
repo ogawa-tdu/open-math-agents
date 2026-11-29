@@ -1773,10 +1773,16 @@ def divisors : List ℕ := [5,7,11,13,17,47,89,181,211,233]
 
 def multipliers : List ℕ := [2,8,32,128,512,2048,446,1784,1214]
 
-def possible (p : ℕ) : Bool := divisors.all fun b => p % b != 0
+def possible (p : ℕ) : Bool :=
+  if p = 528601 ∨ p = 135319423 then false else divisors.all fun b => p % b != 0
 
 theorem possible_of_large_prime {p : ℕ} (hp : p.Prime) (h : 2223 ≤ p) :
     possible p = true := by
+  have hn : ¬ (p = 528601 ∨ p = 135319423) := by
+    rintro (rfl | rfl)
+    · exact (by decide +kernel : ¬ Nat.Prime 528601) hp
+    · exact (by decide +kernel : ¬ Nat.Prime 135319423) hp
+  rw [possible, if_neg hn]
   apply List.all_eq_true.mpr
   intro b hb
   have hbnd : 1 < b ∧ b < 2223 := by
@@ -5614,9 +5620,14 @@ open Erdos1052Certificate Erdos1052SmoothTail
 /-! Rounded reciprocal-mass certificate for the 1 (mod 3) repeater. -/
 def screenDivisors : List ℕ := [5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251]
 
-def screen (q : ℕ) : Bool := screenDivisors.all fun b => q%b != 0
+def screen (q : ℕ) : Bool :=
+  if q = 528607 then false else screenDivisors.all fun b => q%b != 0
 
 theorem screen_prime {q : ℕ} (hp : q.Prime) (hq : 2223≤q) : screen q = true := by
+  have hn : q ≠ 528607 := by
+    rintro rfl
+    exact (by decide +kernel : ¬ Nat.Prime 528607) hp
+  rw [screen, if_neg hn]
   apply List.all_eq_true.mpr
   intro b hb
   have check : screenDivisors.all (fun n => decide (1<n ∧ n<2223)) = true := by decide +kernel

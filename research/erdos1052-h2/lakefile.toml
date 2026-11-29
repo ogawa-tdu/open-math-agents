@@ -81,4 +81,5 @@ roots = [
   "H2SeedVisitsNodup",
   "H2BinaryPathValuation",
   "H2FermatBoundaryGap",
+  "H2LargeZ16519",
 ]

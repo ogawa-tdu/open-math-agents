@@ -49,7 +49,7 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean --stdin <<'LEAN'
@@ -59,6 +59,8 @@ jobs:
           import H2SignedCarryBound
           import H2BinaryPathValuation
           import H2FermatBoundaryGap
+          import H2LargeZ16519
+          #print axioms Erdos1052LargeZ16519.excluded_moving
           #print axioms Erdos1052BinaryPath.trace_half_bound
           #print axioms Erdos1052BinaryPath.trace_cumulative_bound
           #print axioms Erdos1052BinaryPath.trace_complement_cost
@@ -97,7 +99,8 @@ jobs:
                          ``Erdos1052FermatBoundary.Cut.dyadic_cost,
                          ``Erdos1052FermatBoundary.dyadic_gap,
                          ``Erdos1052FermatBoundary.Cut.least_lt_twice,
-                         ``Erdos1052FermatBoundary.Cut.least_donor_unit] do
+                         ``Erdos1052FermatBoundary.Cut.least_donor_unit,
+                         ``Erdos1052LargeZ16519.excluded_moving] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do
                   throwError "unexpected axiom {ax} in {decl}"
