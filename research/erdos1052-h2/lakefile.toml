@@ -70,6 +70,7 @@ roots = [
   "H2SixteenCertificates",
   "H2MixedExponentSixteen",
   "H2WTerminalSixteen",
+  "H2FirstDefectDigits",
   "PathGrowthAudit",
   "H2DoubleCut",
   "H2RunPeriod",

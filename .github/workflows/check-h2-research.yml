@@ -1,4 +1,4 @@
-name: Check H2 exponent proof
+name: Check H2 research proofs
 
 on:
   push:
@@ -49,20 +49,26 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean --stdin <<'LEAN'
           import H2WTerminalSixteen
+          import H2FirstDefectDigits
           #print axioms Erdos1052H2Sieve.candidate_sixteen_dvd_w_exponent
           #print axioms Erdos1052H2Sieve.candidate_w_row_progression_thirtytwo
           #print axioms Erdos1052H2Path.ActualCoefficients.w_terminal_sixteen
+          #print axioms Erdos1052FirstDefect.two_minimum_digit
+          #print axioms Erdos1052FirstDefect.forced_next_source
           open Lean in
           run_cmd do
             let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
             for decl in [``Erdos1052H2Sieve.candidate_sixteen_dvd_w_exponent,
                          ``Erdos1052H2Sieve.candidate_w_row_progression_thirtytwo,
-                         ``Erdos1052H2Path.ActualCoefficients.w_terminal_sixteen] do
+                         ``Erdos1052H2Path.ActualCoefficients.w_terminal_sixteen,
+                         ``Erdos1052FirstDefect.sibling_cross_mod_four,
+                         ``Erdos1052FirstDefect.two_minimum_digit,
+                         ``Erdos1052FirstDefect.forced_next_source] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do
                   throwError "unexpected axiom {ax} in {decl}"

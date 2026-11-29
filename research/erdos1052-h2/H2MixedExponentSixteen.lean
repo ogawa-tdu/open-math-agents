@@ -26,9 +26,8 @@ private theorem split_impossible {n w z l r : ℕ}
   obtain ⟨q, qp, qr, qm⟩ := Erdos1052H2PairModThree.witness_prime rm
   have pz := unique p pp (pl.trans (dvd_mul_right l r)) pm
   have qz := unique q qp (qr.trans (dvd_mul_left r l)) qm
-  have same : q = p := qz.trans pz.symm
-  subst q
-  exact pp.not_dvd_one (cop.gcd_eq_one ▸ Nat.dvd_gcd pl qr)
+  have pr : p ∣ r := (qz.trans pz.symm) ▸ qr
+  exact pp.not_dvd_one (cop.gcd_eq_one ▸ Nat.dvd_gcd pl pr)
 
 private def acceptsS3 (row : ℕ × ℕ × List ℕ) : Bool :=
   let w := row.1
@@ -73,7 +72,7 @@ theorem candidate_sixteen_dvd_w_exponent {n w z : ℕ}
   by_cases tz : t = 0
   · subst t
     exact rejectsChain_sound cand hs zm primes (fun _ h => label_prime h)
-      path w _ inside divisor (by simpa only [acceptsS3, if_pos rfl] using checked)
+      path w _ inside divisor (by simpa [acceptsS3] using checked)
   · simp only [acceptsS3, if_neg tz, decide_eq_true_eq] at checked
     obtain ⟨wm,lm,rm,cop,two,five,part⟩ := checked
     have full := Finset.dvd_prod_of_mem (fun q => 1+q^n.factorization q) inside
