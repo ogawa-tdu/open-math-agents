@@ -54,7 +54,7 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean global_synthesis/*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean +H2SeedForest:olean +PairModThree:olean +H2FermatSeedValuation:olean +H2SupplierConcentration:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean +H2SeedForest:olean +PairModThree:olean +H2FermatSeedValuation:olean +H2SupplierConcentration:olean +H2MultiplierDivisors:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean global_synthesis/TwoPathWindow.lean
@@ -72,6 +72,7 @@ jobs:
           import H2LargeZ16519
           import H2ForestExponentGap
           import H2DirectReturn
+          import H2MultiplierDivisors
           import H2SupplierConcentration
           #print axioms Erdos1052SeedCut.simpleVisits_disjoint
           #print axioms Erdos1052DirectBudget.valuation_budget
@@ -114,7 +115,11 @@ jobs:
           open Lean in
           run_cmd do
             let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-            for decl in [``Erdos1052SupplierConcentration.visit_row,
+            for decl in [``Erdos1052LayerCuts.forbidden_multiplier,
+                         ``Erdos1052LayerCuts.layer_four_multiplier_gap,
+                         ``Erdos1052LayerCuts.binary_tail_prime,
+                         ``Erdos1052LayerCuts.binary_multiplier_no_common_prime,
+                         ``Erdos1052SupplierConcentration.visit_row,
                          ``Erdos1052SupplierConcentration.candidate_layer_inside_strict_half,
                          ``Erdos1052SupplierConcentration.layer_four_two_suppliers,
                          ``Erdos1052SupplierConcentration.binary_supplier_window,

@@ -30,6 +30,32 @@ private theorem five_lt_layer_factor {t p : ℕ} (ht : 1<t) (hp : p.Prime)
   unfold lower at lo
   omega
 
+/-- On all the possible nonseed repeated bases, 2^16 has odd order. -/
+private def oddExponent (p : ℕ) := (p-1) / Nat.gcd (p-1) 65536
+
+private def oddOrderTest (p : ℕ) := decide
+  (Odd (oddExponent p) ∧ ¬p ∣ 2 ∧ 65536^(oddExponent p) ≡ 1 [MOD p])
+
+private theorem nonseed_orders :
+    (3967 :: Erdos1052MixedCandidates.survivors).all oddOrderTest = true := by decide +kernel
+
+private theorem nonseed_misses_binary {p a : ℕ} (mem : p ∈ 3967 :: Erdos1052MixedCandidates.survivors)
+    (ha : 16 ∣ a) : ¬p ∣ 2^a+1 := by
+  obtain ⟨odd,noTwo,one⟩ := of_decide_eq_true (List.all_eq_true.mp nonseed_orders p mem)
+  obtain ⟨b,rfl⟩ := ha
+  intro hit
+  let o := oddExponent p
+  have raised : p ∣ (2^(16*b))^o+1 :=
+    hit.trans (by simpa [o] using odd.nat_add_dvd_pow_add_pow (2^(16*b)) 1)
+  have eq : (2^(16*b))^o = (65536^o)^b := by
+    calc
+      _ = ((2:ℕ)^16)^(b*o) := by rw [pow_mul 2 16,pow_mul (2^16) b]
+      _ = _ := by rw [Nat.mul_comm b o,pow_mul] <;> rfl
+  rw [eq] at raised
+  have red : (65536^o)^b+1 ≡ 2 [MOD p] := by simpa only [one_pow] using (one.pow b).add_right 1
+  change ((65536^o)^b+1)%p = 2%p at red
+  exact noTwo (Nat.dvd_of_mod_eq_zero (red.symm.trans (Nat.mod_eq_zero_of_dvd raised)))
+
 /-- Arithmetic support shared by the valuation proof and the finite layer exclusions. -/
 structure LayerSupport (n t : ℕ) where
   binary : 2^(padicValNat 2 n)+1 ∣ 2*n
@@ -40,10 +66,16 @@ structure LayerSupport (n t : ℕ) where
   lower_seed : lower t ≤ seed
   seed_mod : seed % 3 = 2
   exceptional : ∀ q, q.Prime → q ∣ 2*n → q ≠ 2 → q ≠ 5 → q % 3 = 2 → q = seed
-  shift : ∀ p, p.Prime → p ∣ Nat.fermatNumber t → 44089 < p → p%3=1 →
+  shift_of_dvd : ∀ p, p.Prime → p ∣ 2*n → 44089 < p → p%3=1 →
     p+1 ∣ 2*n ∧ ¬5 ∣ p+1 ∧ ¬7 ∣ p+1 ∧ ¬31 ∣ p+1
+  simple_binary : ∀ p, p.Prime → p ∣ 2^(padicValNat 2 n)+1 → p≠seed → p∈simple n
   small : ∀ q, q.Prime → q ∣ 2*n → q < 152 →
     q=2 ∨ q=3 ∨ q=5 ∨ q=7 ∨ q=19 ∨ q=31
+
+theorem LayerSupport.shift {n t : ℕ} (s : LayerSupport n t) (p : ℕ) (pp : p.Prime)
+    (pd : p ∣ Nat.fermatNumber t) (big : 44089 < p) (pm : p%3=1) :
+    p+1 ∣ 2*n ∧ ¬5 ∣ p+1 ∧ ¬7 ∣ p+1 ∧ ¬31 ∣ p+1 :=
+  s.shift_of_dvd p pp (pd.trans s.layer) big pm
 
 theorem candidate_layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 < t)
     (ha : padicValNat 2 n = 2^t*m) (odd : Odd m) : Nonempty (LayerSupport n t) := by
@@ -83,14 +115,28 @@ theorem candidate_layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 
   have rz := exc r rp (rd.trans layer) (by clear * - big; omega) (by clear * - big; omega) rm
   have wz : w ≤ 44089 := of_decide_eq_true (List.all_eq_true.mp
     (by decide : Erdos1052MixedCandidates.survivors.all (fun u => decide (u ≤ 44089)) = true) w mem)
-  refine ⟨⟨binary,layer,z,rz ▸ rp,rz ▸ rd,rz ▸ lr,zm,exc,?_,?_⟩⟩
+  refine ⟨⟨binary,layer,z,rz ▸ rp,rz ▸ rd,rz ▸ lr,zm,exc,?_,?_,?_⟩⟩
   · intro p pp pd big pm
     have pout : p ∉ S := by rw [eq]; clear * - big pm zm wz; simp only [Finset.mem_insert,Finset.mem_singleton]; omega
     have p2 : p ≠ 2 := by clear * - big; omega
-    have ps := simple_of_dvd perf.2.ne' hS pp p2 (to_n pp p2 (pd.trans layer)) pout
+    have ps := simple_of_dvd perf.2.ne' hS pp p2 (to_n pp p2 pd) pout
     have outside : p ∉ seven := by clear * - big; simp [seven]; omega
     have sat := saturated perf sevenIn (by clear * - h3e; omega) h31source ps outside
     exact ⟨Erdos1052SeedFactors.simple_shift_dvd perf ps,sat.2.1,sat.2.2.1,sat.2.2.2.2⟩
+  · intro p pp pd pz
+    have pos : 0 < padicValNat 2 n := by rw [ha]; exact Nat.mul_pos (by positivity) odd.pos
+    have p2 : p≠2 := by
+      rintro rfl
+      have even := dvd_pow_self 2 pos.ne'
+      omega
+    have pout : p ∉ S := by
+      rw [eq]
+      simp only [Finset.mem_insert,Finset.mem_singleton]
+      rintro (rfl | rfl | h)
+      · exact nonseed_misses_binary (List.mem_cons_self ..) h16 pd
+      · exact nonseed_misses_binary (List.mem_cons_of_mem _ mem) h16 pd
+      · exact pz h
+    exact simple_of_dvd perf.2.ne' hS pp p2 (to_n pp p2 (pd.trans binary)) pout
   · intro q qp qd qsmall
     by_cases q2 : q=2
     · exact Or.inl q2
