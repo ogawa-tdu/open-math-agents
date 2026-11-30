@@ -10,7 +10,7 @@ theorem odd_target_gap {j d : ℕ} (hj : Odd j) (hd : Odd d) (k u : ℕ) :
   obtain ⟨t, ht⟩ := hj.mul hd
   intro heq
   rw [pow_succ] at heq
-  have h : 2 ^ k * 2 * u = 2 * (2 ^ k * u) := by ring
+  have h : 2 ^ k * 2 * u = 2 * (2 ^ k * u) := by ac_rfl
   omega
 
 private theorem period_eight (k : ℕ) : (2 : ℕ) ^ (10*k+8) % 11 = 3 := by
@@ -18,7 +18,8 @@ private theorem period_eight (k : ℕ) : (2 : ℕ) ^ (10*k+8) % 11 = 3 := by
   | zero => decide
   | succ k ih =>
     have he : 10*(k+1)+8 = (10*k+8)+10 := by omega
-    rw [he, pow_add, Nat.mul_mod, ih] <;> decide
+    rw [he, pow_add, Nat.mul_mod, ih]
+    decide
 
 /-- If the multiplier of 16 is a square prime to five, one of the
 two necessary primality tests on a purely dyadic layer fails. -/
