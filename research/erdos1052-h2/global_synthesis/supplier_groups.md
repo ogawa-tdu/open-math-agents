@@ -20,6 +20,24 @@ If the number of suppliers is unrestricted, the earlier cut also gives $g\le H z
 
 The individual root tests for 32, 64 and 127 and the two-supplier result are Lean statements. The third-row counting implication and the general $r$ argument use the archived simultaneous cut on paper.
 
+## Equality in an internal cut forces a particular prime
+
+Let $z\ge5$ be prime and $z\equiv1\pmod4$. Choose a nonempty collection of positive suppliers in the tree at $z^g+1$, let $K$ be the sum of their weights and $h$ their minimum. The general simultaneous cut gives $K+h\le g$. If **equality** holds, one of the topmost selected vertices must be a leaf equal to
+$$
+ p=2z^h-1.
+$$
+Also the number of topmost selected vertices must be even. These conclusions are paper consequences of the same contraction argument.
+
+Indeed, write $N=1+z^g$ and let $N'$ be the value after the topmost substitutions by $-1$. The root cofactor is $2\bmod4$, since $N\equiv2\pmod4$ and the root prime product is odd. More precisely its two-adic valuation is one, so multiplying it by the modified odd product still gives $N'\equiv2\pmod4$. Put $u=z^h$. Since $N'\equiv1\pmod u$ and $u\equiv1\pmod4$, we have $N'=1+tu$ with $t\equiv1\pmod4$. The packing bound $|N'|<2N/z^K=2u+2/z^K$ then forces $N'=u+1$. Every modified vertex has the sign of the product of its modified children, since its local multiplier is at least two and its value is that product times the multiplier, minus one. The sign at the root is therefore $(-1)^d$, with $d$ the number of topmost substitutions; $d$ is even.
+
+Use now the more precise packing product in the [cut proof](../SeedDonorCuts.md). The only topmost subtree factors smaller than $z^{s_Q}$ in $(Q-1)/2$ come from exceptional leaves $Q=2z^{s_Q}-1$. Their exponents are distinct and each is at least $h$. If none equals $h$, the product of all their correction factors $1-z^{-s_Q}$ is at least $1-1/[u(z-1)]$, by summing the geometric series from $h+1$. This would give
+$$
+ |N'|\le\frac{u+z^{-K}}{1-1/[u(z-1)]}<u+1.
+$$
+The strict inequality follows from $z^{-K}+(1+1/u)/(z-1)<1$ for $z\ge5$, $K,h\ge1$. This contradiction forces the stated leaf.
+
+For the exceptional seed $z\equiv2\pmod3$, odd $h$ makes $2z^h-1>3$ divisible by three. Thus **every cut with odd minimum has $K+h<g$**. For $z=65537$ this also holds when $h\equiv4\pmod6$, since $65537\equiv3\pmod7$ and $2\cdot3^4\equiv1\pmod7$. For example $h=32$ is also excluded from equality by $191\mid 2\cdot65537^{32}-1$. None of these conclusions requires a bound on the number of selected primes.
+
 ## A common external root
 
 Let $X=b^e$, with $b\ne z$ a terminal base. Choose any nonempty set of positive simple suppliers in its tree, and credit each with any positive integer $j_p\le v_z(p+1)$. Put $K=\sum j_p$ and $h=\min j_p$. For positive $u$ write $d_u(N)$ for the least absolute value of a **nonzero** integer congruent to $N\bmod u$.
