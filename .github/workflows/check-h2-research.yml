@@ -116,6 +116,9 @@ jobs:
             let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
             for decl in [``Erdos1052SupplierConcentration.visit_row,
                          ``Erdos1052SupplierConcentration.candidate_layer_inside_strict_half,
+                         ``Erdos1052SupplierConcentration.binary_supplier_window,
+                         ``Erdos1052SupplierConcentration.odd_supplier_window,
+                         ``Erdos1052SupplierConcentration.other_supplier_window,
                          ``Erdos1052LayerCuts.candidate_binary_seed_valuation,
                          ``Erdos1052LayerCuts.candidate_repeated_supplier_wieferich,
                          ``Erdos1052LayerCuts.layer_four_simple_supply,

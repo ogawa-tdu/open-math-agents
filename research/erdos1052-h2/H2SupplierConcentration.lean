@@ -110,4 +110,99 @@ theorem candidate_layer_inside_strict_half {n t z p : ℕ}
   have h : z=4*(j*v)+1 := by rw [hj,hv]; ring
   exact inside_strict_half (candidate_data cand).1 zp (by omega) hp hit
 
+/-- An effective test at any root. The positive representative of -X modulo u
+is at most the correction D, including the case u divides X. -/
+theorem residue_budget {X u p L D : ℕ} (up : 0<u) (hit : u ∣ p+1)
+    (large : 2*u ≤ p+1) (pos : 0<D) (cap : D≤2*L) (row : X+D=L*(p+1)) :
+    (u-X%u)*(u-1) ≤ X := by
+  have zero : (X+D)%u=0 := Nat.mod_eq_zero_of_dvd
+    (show u ∣ X+D by rw [row]; exact dvd_mul_of_dvd_right hit L)
+  have rx := Nat.mod_lt X up
+  have residue : u-X%u ≤ D := by
+    by_contra! small
+    rw [Nat.add_mod,Nat.mod_eq_of_lt (show D<u by omega),
+      Nat.mod_eq_of_lt (show X%u+D<u by omega)] at zero
+    omega
+  have lower := Nat.mul_le_mul_left L large
+  have both := Nat.mul_le_mul_right (u-1) (show u-X%u ≤ 2*L by omega)
+  obtain ⟨v,hv⟩ := Nat.exists_eq_add_of_le (show 1≤u by omega)
+  have sub : u-1=v := by omega
+  rw [sub] at both ⊢
+  rw [hv] at lower
+  nlinarith only [both,lower,row,cap]
+
+/-- The residue condition applied to an actual vertex below b^v_b(n)+1. -/
+theorem tree_residue {n b p u : ℕ} (hp : p ∈ inside n b) (oddU : u%2=1)
+    (hit : u ∣ p+1) :
+    (u-(b^n.factorization b)%u)*(u-1) ≤ b^n.factorization b := by
+  have ps := simpleVisits_subset n b hp
+  have evenP := simple_shift_even ps
+  obtain ⟨c,hc⟩ := hit
+  have c2 : 2 ≤ c := by
+    by_contra! bad
+    interval_cases c <;> simp_all <;> omega
+  have large : 2*u≤p+1 := by rw [hc,Nat.mul_comm 2]; exact Nat.mul_le_mul_left u c2
+  have vis : p ∈ visits (kids n) (children n (b^(n.factorization b)+1)) := List.mem_toFinset.mp hp
+  obtain ⟨P,hP,C,L,D,_,_,pos,cap,row⟩ := visit_row vis
+  exact residue_budget (by omega) (show u∣p+1 from ⟨c,hc⟩) large pos cap row
+
+private def rejected (b e j : ℕ) : Prop :=
+  let u := 65537^j
+  let X := b^e
+  X < (u-X%u)*(u-1)
+
+private instance (b e j : ℕ) : Decidable (rejected b e j) := by unfold rejected; infer_instance
+
+private def otherBases : List ℕ := [20809,21031,22531,23011,24391]
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2400000 in
+private theorem windows :
+    ([64,127] : List ℕ).all (fun k =>
+      (((List.range (2*k+1)).all (fun m => decide (m%2=1 → rejected 2 (16*m) k))) &&
+      ((List.range (if k=64 then 86 else 170)).all (fun i => decide (rejected 3967 (2*i+1) k)))) &&
+      (otherBases.all (fun w => (List.range (if k=64 then 9 else 18)).all
+        (fun i => decide (rejected w (16*i) k))))) = true := by
+  decide +kernel
+
+private theorem passes {n b p k : ℕ} (hp : p ∈ inside n b) (hit : 65537^k ∣ p+1) :
+    ¬rejected b (n.factorization b) k := by
+  have mod2 : 65537 ≡ 1 [MOD 2] := by decide
+  have oddU : 65537^k ≡ 1 [MOD 2] := by simpa only [one_pow] using mod2.pow k
+  exact not_lt_of_ge (tree_residue hp oddU hit)
+
+theorem binary_supplier_window {n m p k : ℕ} (ha : n.factorization 2=16*m)
+    (hm : Odd m) (hp : p ∈ inside n 2) (hk : k ∈ ([64,127] : List ℕ))
+    (hit : 65537^k ∣ p+1) : 2*k+1 ≤ m := by
+  have table := List.all_eq_true.mp windows k hk
+  simp only [Bool.and_eq_true] at table
+  have ok := passes hp hit
+  rw [ha] at ok
+  by_contra! small
+  have test := List.all_eq_true.mp table.1.1 m (List.mem_range.mpr small)
+  exact ok (of_decide_eq_true test (Nat.odd_iff.mp hm))
+
+theorem odd_supplier_window {n p k : ℕ} (he : Odd (n.factorization 3967))
+    (hp : p ∈ inside n 3967) (hk : k ∈ ([64,127] : List ℕ)) (hit : 65537^k ∣ p+1) :
+    2*(if k=64 then 86 else 170)+1 ≤ n.factorization 3967 := by
+  have table := List.all_eq_true.mp windows k hk
+  simp only [Bool.and_eq_true] at table
+  have ok := passes hp hit
+  obtain ⟨i,hi⟩ := he
+  rw [hi] at ok ⊢
+  by_contra! small
+  exact ok (of_decide_eq_true (List.all_eq_true.mp table.1.2 i (List.mem_range.mpr (by omega))))
+
+theorem other_supplier_window {n w p k : ℕ} (hw : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
+    (hf : 16 ∣ n.factorization w) (hp : p ∈ inside n w) (hk : k ∈ ([64,127] : List ℕ))
+    (hit : 65537^k ∣ p+1) : 16*(if k=64 then 9 else 18) ≤ n.factorization w := by
+  have table := List.all_eq_true.mp windows k hk
+  simp only [Bool.and_eq_true] at table
+  have ok := passes hp hit
+  obtain ⟨i,hi⟩ := hf
+  rw [hi] at ok ⊢
+  by_contra! small
+  have entry := List.all_eq_true.mp table.2 w hw
+  exact ok (of_decide_eq_true (List.all_eq_true.mp entry i (List.mem_range.mpr (by omega))))
+
 end Erdos1052SupplierConcentration
