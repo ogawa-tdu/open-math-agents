@@ -8,6 +8,7 @@ on:
       - research/erdos1052-h2/*.lean
       - research/erdos1052-h2/global_synthesis/TwoPathWindow.lean
       - research/erdos1052-h2/global_synthesis/TerminalLayer.lean
+      - research/erdos1052-h2/global_synthesis/HighWindow.lean
       - research/erdos1052-h2/lean-toolchain
       - research/erdos1052-h2/lakefile.toml
       - research/erdos1052-h2/lake-manifest.json
@@ -56,6 +57,7 @@ jobs:
         run: |
           lake env lean global_synthesis/TwoPathWindow.lean
           lake env lean global_synthesis/TerminalLayer.lean
+          lake env lean global_synthesis/HighWindow.lean
           lake env lean --stdin <<'LEAN'
           import H2WTerminalSixteen
           import H2FirstDefectDigits
