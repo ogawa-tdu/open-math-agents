@@ -1,4 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+import Mathlib.Algebra.Ring.Int.Parity
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -291,5 +293,43 @@ theorem prefixMajorant_bound (xs : List ℕ) (h : ∀ x ∈ xs, 2 ≤ x) :
       _ = _ := by ring
 
 #print axioms prefixMajorant_bound
+
+/-- Eliminate the constant term of the even-label forest from the first
+two seed digits. Here `o` and `d` are the constant and linear coefficients
+of the complementary forest. They are respectively odd and even. -/
+theorem first_order_forest_carry {z e o d h : ℤ} (hz : z ≠ 0)
+    (ho : Odd o) (hd : Even d) (constant : 2 * e * o = 1 + z * h)
+    (truncation : z ^ 2 ∣ 2 * e * (o + z * d) - 1) :
+    z ∣ h * o + d ∧ z.natAbs ≤ (h * o + d).natAbs := by
+  obtain ⟨t, ht⟩ := truncation
+  have lift : h + 2 * e * d = z * t := by
+    apply mul_left_cancel₀ hz
+    linear_combination ht - constant
+  have divides : z ∣ h * o + d := by
+    refine ⟨t * o - h * d, ?_⟩
+    linear_combination o * lift - d * constant
+  have prodOdd : Odd (z * h) := by
+    refine ⟨e * o - 1, ?_⟩
+    linear_combination -constant
+  have sumOdd := (((Int.odd_mul.mp prodOdd).2).mul ho).add_even hd
+  have nonzero : h * o + d ≠ 0 := by
+    obtain ⟨k, hk⟩ := sumOdd
+    omega
+  exact ⟨divides, Nat.le_of_dvd (Int.natAbs_pos.mpr nonzero)
+    (Int.natAbs_dvd_natAbs.mpr divides)⟩
+
+#print axioms first_order_forest_carry
+
+/-- Apply the first-order obstruction to actual evaluations: the even factor
+has no linear term, and the odd-bearing factor has coefficients `o,d`. -/
+theorem forest_evaluations_force_carry {z e u o d v h k : ℤ} (hz : z ≠ 0)
+    (ho : Odd o) (hd : Even d) (constant : 2 * e * o = 1 + z * h)
+    (root : 2 * (e + z^2 * u) * (o + z*d + z^2*v) = 1 + z^2 * k) :
+    z ∣ h * o + d ∧ z.natAbs ≤ (h * o + d).natAbs := by
+  apply first_order_forest_carry hz ho hd constant
+  refine ⟨k - 2 * (e*v + u*(o + z*d + z^2*v)), ?_⟩
+  linear_combination root
+
+#print axioms forest_evaluations_force_carry
 
 end Erdos1052FermatBoundary
