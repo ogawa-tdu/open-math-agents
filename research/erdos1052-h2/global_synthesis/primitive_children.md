@@ -4,31 +4,38 @@ These are paper results for the full H2 candidate set. The binary exponent is $a
 
 Fix any finite set of primes $T$, possibly empty. Write $W_T(P)$ for the product of all **simple** prime factors of $U$ outside $T$. These are immediate children of $P$; each occurs once. The repeated primes are excluded by the word “simple”, whether or not they lie in $T$.
 
-## A bound uniform over the binary layers
+## One count for all binary layers
 
-Fix $C>0$. The number of **distinct integer exponents** $a\in[X,2X)$ for which some genuine H2 candidate and some primitive simple factor satisfy both
-$$
-       P\le a^C,\qquad W_T(P)\le a/(\log a)^7
-$$
-is $O_{C,T}(X/(\log X)^2)$ as $X\to\infty$. Thus, outside a set of exponents of density zero, every polynomial-size primitive factor that occurs has children outside any prescribed finite set whose product exceeds the stated threshold. The exceptional set may depend on $C,T$. For each fixed $t$ the same exceptional set also has relative density zero among $a=2^t\ell$ with $\ell$ an odd prime, by the prime number theorem.
+Let $X\ge2$ and let $L,B\ge1$. Count **distinct exponents** $a\in[X,2X)$ for which at least one actual candidate has a primitive simple factor $P$ with $\log P\le L$ and $W_T(P)\le B$. Denote this count by $N_T(X;L,B)$ and put $V=B(1+L)^3$. Then
 
-**Counting proof.** For a specified pair $w,z$, the exact factorization of $U$ has the form
 $$
-       U=W_T(P)\,D\,3967^i w^j z^k .
+ N_T(X;L,B)\ll_T\min\{X,\sqrt{XV}\}.
 $$
-Here $D$ is a squarefree product from the fixed set $T$, disjoint from the repeated bases. There are at most $2^{|T|}$ choices for $D$. Each exponent is $O_C(\log X)$, since $U\le(2X)^C+1$. There are $O(X/(\log X)^7)$ choices of $W_T(P)$, even allowing every positive integer. Those choices determine $U$, hence $P$, and therefore at most one $a$. Consequently one fixed pair accounts for $O_{C,T}(X/(\log X)^4)$ exponents.
 
-The list of $w$ is fixed. For each $t$, the number of possibilities for $z$ is at most $\log_2 F_t\le2^t+1$, since $z$ is a prime divisor of $F_t$. Sum over $t<K$, giving $O_{C,T}(2^K X/(\log X)^4)$. The exponents with $t\ge K$ are multiples of $2^K$, at most $X/2^K+1$ in the interval. Taking $2^K$ between $(\log X)^2$ and $2(\log X)^2$ proves the estimate. Dyadic summation gives the density assertion. Powers of two may be added to the exceptional set at a cost of at most one per dyadic interval; this ensures existence of a primitive simple factor at every remaining sufficiently large actual exponent.
+At a specified layer $t$ the bound is $\ll_{t,T}\min\{X,V\}$.
 
-## A power saving with much larger primitive factors
-
-The same argument reaches a stretched exponential size interval. Fix positive $\gamma,\beta$ with $3\gamma+\beta<1$. The number of distinct exponents $a\in[X,2X)$ for which an actual candidate has a primitive simple factor satisfying both
+**Proof.** Fix the repeated bases $3967,w,z$. The odd half-shift factors as
 $$
-    \log P\le a^\gamma,\qquad W_T(P)\le a^\beta
+ (P+1)/2=W_T(P)\,D\,3967^i w^j z^k .
 $$
-is $O_{T,\gamma,\beta}(X^{(1+3\gamma+\beta)/2})$, uniformly over all layers. Each of the three base exponents in the proof is now $O(X^\gamma)$, and $W_T(P)$ has $O(X^\beta)$ choices. The two contributions to the count are therefore $O(2^K X^{3\gamma+\beta})$ and $O(X/2^K+1)$. Balance them by choosing $2^K$ within a factor two of $X^{(1-3\gamma-\beta)/2}$. At any one fixed layer the stronger bound $O_{t,T,\gamma,\beta}(X^{3\gamma+\beta})$ follows directly.
+Here $D$ is the squarefree product of the simple factors in $T$. There are at most $2^{|T|}$ choices for $D$, at most $B$ for the positive integer $W_T(P)$, and $O(1+L)$ for each of $i,j,k$. This accounts for the cube in $V$. Each choice determines $P$, and the order of two modulo $P$ determines $a$. Thus one pair $(w,z)$ accounts for $O_T(V)$ distinct exponents, even if many candidates have the same exponent.
 
-For example take $\gamma=1/6$, $\beta=1/4$. Outside at most $O_T(X^{7/8})$ exponent values in the interval, every primitive simple factor of an actual candidate has either $P>\exp(a^{1/6})$ or $W_T(P)>a^{1/4}$. The product measures immediate children on the same shifted row. It may contain a single large prime. This result puts no restriction on how many of the ordinary exponents outside the exceptional set can satisfy this alternative.
+There are finitely many allowed $w$ independent of $t$. For a given $t$ there are at most $\log_2 F_t\le 2^t+1$ possibilities for the prime divisor $z$ of $F_t$. This gives the fixed-layer estimate. Sum over $t<K$ and count all multiples of $2^K$ in the interval for the remaining layers:
+$$
+ N_T(X;L,B)\ll_T 2^K V+X/2^K+1 .
+$$
+If $V\le X$, choose $2^K$ within a factor two of $\sqrt{X/V}$. For $V>X$ the number of integers in the interval gives the stated bound.
+
+### Two choices of the size bounds
+
+| Restrictions on a primitive simple factor | Bound for distinct exponents in $[X,2X)$ |
+| --- | --- |
+| $P\le a^C$, $W_T(P)\le a/(\log a)^7$, fixed $C>0$ | $O_{C,T}(X/(\log X)^2)$ |
+| $\log P\le a^\gamma$, $W_T(P)\le a^\beta$, fixed $\gamma,\beta>0$ with $3\gamma+\beta<1$ | $O_{T,\gamma,\beta}(X^{(1+3\gamma+\beta)/2})$ |
+
+In the first row take $L=\max(1,C\log(2X))$ and $B=\max(1,2X/(\log X)^7)$, so $V=O_C(X/(\log X)^4)$ as $X\to\infty$. Dyadic summation gives density zero for this exceptional set of exponents. At each fixed $t$ the count is $O_{t,C,T}(X/(\log X)^4)$, so the exceptional set also has relative density zero among $a=2^t\ell$ with $\ell$ an odd prime, by the prime number theorem. Powers of two can be added at a cost of at most one per dyadic interval.
+
+In the second row take $L=(2X)^\gamma$, $B=(2X)^\beta$. The fixed-layer bound is $O_{t,T,\gamma,\beta}(X^{3\gamma+\beta})$. For example, with $\gamma=1/6$ and $\beta=1/4$, outside at most $O_T(X^{7/8})$ integer exponents every primitive simple factor of an actual candidate satisfies $P>\exp(a^{1/6})$ or $W_T(P)>a^{1/4}$. Neither alternative excludes that exponent from H2. The product can consist of a single large prime.
 
 There is also an individual child-size consequence. If $W_T(P)>a^{1/4}$ and $Q$ is its largest prime factor, then $Q>\exp(c(\log a)^{1/5})$ for some absolute $c>0$ and all sufficiently large $a$. For each of the simple children counted by $W_T(P)$, follow smaller simple factors of its shifted rows to a leaf. Different children have disjoint descending subtrees, because a simple prime can be spent only once. The resulting distinct leaves $s\le Q$ have $s+1$ supported on $2,3967,w,z$. Counting four nonnegative exponents bounds their number by $(1+\log_2(Q+1))^4$, independently of the candidate. Thus $\log W_T(P)\le (1+\log_2(Q+1))^4\log Q$, which proves the assertion. [Earlier forest count](../PrimeForestSize.md)
 

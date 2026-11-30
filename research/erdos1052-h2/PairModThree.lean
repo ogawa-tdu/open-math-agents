@@ -23,6 +23,33 @@ theorem witness_prime {m : ℕ} (hm : m%3=2) :
     obtain ⟨v,vp,vd,vm⟩ := ih t lt mt
     exact ⟨v,vp,vd.trans (eq ▸ dvd_mul_left t p),vm⟩
 
+/-- If only z can occur as a prime factor two modulo three, its square is
+exactly the obstruction to every divisor of u being one modulo three. -/
+theorem all_divisors_one_iff_not_sq_dvd {u z : ℕ} (hu : u%3=1) (hz : z%3=2)
+    (unique : ∀ q, q.Prime → q ∣ u → q%3=2 → q=z) :
+    (∀ d, d ∣ u → d%3=1) ↔ ¬ z^2 ∣ u := by
+  constructor
+  · intro all sq
+    have zd : z ∣ z^2 := by rw [pow_two]; exact dvd_mul_right _ _
+    have := all z (zd.trans sq)
+    omega
+  intro no_sq
+  have forces (d : ℕ) (dv : d ∣ u) (dm : d%3=2) : z ∣ d := by
+    obtain ⟨q,qp,qd,qm⟩ := witness_prime dm
+    exact unique q qp (qd.trans dv) qm ▸ qd
+  intro d dv
+  obtain ⟨e,he⟩ := dv
+  have eqm : (d%3)*(e%3)%3 = 1 := by rw [← Nat.mul_mod, ← he, hu]
+  by_contra h
+  have residues : ∀ x y : Fin 3, x.val*y.val%3 = 1 → x.val ≠ 1 →
+      x.val = 2 ∧ y.val = 2 := by decide
+  have split := residues ⟨d%3, Nat.mod_lt _ (by decide)⟩ ⟨e%3, Nat.mod_lt _ (by decide)⟩ eqm h
+  have zd := forces d ⟨e,he⟩ split.1
+  have ze := forces e (he ▸ dvd_mul_left e d) split.2
+  apply no_sq
+  rw [he,pow_two]
+  exact Nat.mul_dvd_mul zd ze
+
 /-- In a mixed H2 support, the only odd prime divisor of n greater than
 five and congruent to two modulo three is the seed. -/
 theorem only_seed {n z w p : ℕ} {S : Finset ℕ}
@@ -46,27 +73,13 @@ private theorem cofactor_obstruction {n C d : ℕ} {S : Finset ℕ}
   obtain ⟨b,hb⟩ := dv
   have bm : b%3=2 := by simpa [hb,Nat.mul_mod,dr] using cr
   obtain ⟨p,pp,pb,pm⟩ := witness_prime bm
-  have rev : ∀ q : ℕ, q∣b → q*d∣C := by
-    intro q h
-    obtain ⟨t,ht⟩ := h
-    refine ⟨t,?_⟩
-    rw [hb,ht]
-    ac_rfl
-  have p2 : p≠2 := fun e => no2 (rev _ (e ▸ pb))
-  have p5 : p≠5 := by
-    intro e
-    subst p
-    exact no5 (pb.trans (hb ▸ dvd_mul_left b d))
-  have pz : p≠65537 := fun e => noz (rev _ (e ▸ pb))
-  have pn := (pp.dvd_mul.mp ((pb.trans (hb ▸ dvd_mul_left b d)).trans inprod)).resolve_left
+  have pc : p ∣ C := pb.trans (hb ▸ dvd_mul_left b d)
+  have pdc : p*d ∣ C := by simpa [hb, Nat.mul_comm d b] using Nat.mul_dvd_mul pb (dvd_refl d)
+  have p2 : p≠2 := fun e => no2 (e ▸ pdc)
+  have p5 : p≠5 := fun e => no5 (e ▸ pc)
+  have pn := (pp.dvd_mul.mp (pc.trans inprod)).resolve_left
     (fun hd => p2 ((Nat.prime_dvd_prime_iff_eq pp Nat.prime_two).mp hd))
-  have other : p∉S := by
-    rw [he]
-    simp only [Finset.mem_insert, Finset.mem_singleton]
-    rintro (rfl|rfl|rfl) <;> omega
-  have simpq := simple_of_dvd perf.2.ne' hS pp p2 pn other
-  have m := simple_mod_three perf hs simpq (by intro eq; subst p; norm_num at pm) p5
-  omega
+  exact noz (only_seed perf hS he (by decide) hs pp pn p2 p5 pm ▸ pdc)
 
 private theorem residue_fixed {b e q : ℕ} [NeZero q]
     (h : (b:ZMod q)^e+1=0) : q∣b^e+1 := by

@@ -32,6 +32,7 @@ private structure Support (n t : ℕ) where
   layer : Nat.fermatNumber t ∣ 2*n
   seed : ℕ
   lower_seed : lower t ≤ seed
+  seed_mod : seed % 3 = 2
   exceptional : ∀ q, q.Prime → q ∣ 2*n → q ≠ 2 → q ≠ 5 → q % 3 = 2 → q = seed
   shift : ∀ p, p.Prime → p ∣ Nat.fermatNumber t → 44089 < p → p%3=1 →
     p+1 ∣ 2*n ∧ ¬5 ∣ p+1 ∧ ¬7 ∣ p+1 ∧ ¬31 ∣ p+1
@@ -42,7 +43,7 @@ private theorem layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 < 
     (ha : padicValNat 2 n = 2^t*m) (odd : Odd m) : Nonempty (Support n t) := by
   obtain ⟨perf,sevenIn,_⟩ := candidate_data cand
   obtain ⟨_,_,S,hS,hadm,hcap,_,h3,h5,h7,h19,hN,h16,h64,h31,hsmall,h607,h223,_,h991,_,_,
-    _,_,_,_,h31source,_,hx,hlo,hhi,hgap,_⟩ := cand
+    _,_,_,_,h31source,h3e,hx,hlo,hhi,hgap,_⟩ := cand
   obtain ⟨_,_,z,w,mem,eq,_,_,_,_,_,zm,wm,_⟩ := Erdos1052H2Finite.classified perf
     hS hadm hcap h3 h5 h7 h19 h31 h223 h607 hN h16 h64 hsmall h991 hx hlo hhi hgap h31source
   have to_n {q : ℕ} (qp : q.Prime) (q2 : q ≠ 2) (hd : q ∣ 2*n) : q ∣ n :=
@@ -59,40 +60,45 @@ private theorem layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 < 
     rw [perf.1,Nat.factorization_def n Nat.prime_two,ha,Nat.add_comm] at full
     apply dvd_trans _ full
     simpa [Nat.fermatNumber,pow_mul] using odd.nat_add_dvd_pow_add_pow (2^(2^t)) 1
-  obtain ⟨i,hi⟩ := Nat.exists_eq_add_of_le (show 2 ≤ t from ht)
-  have shape : 2^(2^t) = 16^(2^i) := by clear * - hi; rw [hi,pow_add,pow_mul]; norm_num
   have f3 : Nat.fermatNumber t % 3 = 2 := by
-    change Nat.fermatNumber t ≡ 2 [MOD 3]
-    unfold Nat.fermatNumber; rw [shape]
-    simpa using (((show 16 ≡ 1 [MOD 3] by decide).pow (2^i)).add_right 1)
-  have f5 : Nat.fermatNumber t ≡ 2 [MOD 5] := by
-    unfold Nat.fermatNumber; rw [shape]
-    simpa using (((show 16 ≡ 1 [MOD 5] by decide).pow (2^i)).add_right 1)
+    clear * - ht
+    have h0 : 0 ∈ Finset.range t := Finset.mem_range.mpr (by omega)
+    have h3 : 3 ∣ ∏ i ∈ Finset.range t, Nat.fermatNumber i :=
+      Finset.dvd_prod_of_mem Nat.fermatNumber h0
+    rw [Nat.fermatNumber_eq_prod_add_two]
+    clear * - h3
+    omega
   obtain ⟨r,rp,rd,rm⟩ := witness_prime f3
-  have r2 : r≠2 := by clear * - ht rp rd; rintro rfl; have := factor_lower ht rp rd; unfold lower at this; have a : (2:ℕ)^2 ≤ 2^(t+2) := Nat.pow_le_pow_right (by decide) (Nat.le_add_left _ _); omega
-  have r5 : r≠5 := by rintro rfl; exact (by decide : ¬5 ∣ 2) ((f5.dvd_iff (dvd_refl _)).mp rd)
-  have rz := exc r rp (rd.trans layer) r2 r5 rm
+  have lr := factor_lower ht rp rd
+  have big : 5 < r := by
+    clear * - ht lr
+    have h : 2^3 ≤ (2:ℕ)^(t+2) := Nat.pow_le_pow_right (by decide) (by omega)
+    clear * - h lr
+    unfold lower at lr
+    omega
+  have rz := exc r rp (rd.trans layer) (by clear * - big; omega) (by clear * - big; omega) rm
   have wz : w ≤ 44089 := of_decide_eq_true (List.all_eq_true.mp
     (by decide : Erdos1052MixedCandidates.survivors.all (fun u => decide (u ≤ 44089)) = true) w mem)
-  refine ⟨⟨layer,z,rz ▸ factor_lower ht rp rd,exc,?_,?_⟩⟩
+  refine ⟨⟨layer,z,rz ▸ lr,zm,exc,?_,?_⟩⟩
   · intro p pp pd big pm
     have pout : p ∉ S := by rw [eq]; clear * - big pm zm wz; simp only [Finset.mem_insert,Finset.mem_singleton]; omega
     have p2 : p ≠ 2 := by clear * - big; omega
     have ps := simple_of_dvd perf.2.ne' hS pp p2 (to_n pp p2 (pd.trans layer)) pout
     have outside : p ∉ seven := by clear * - big; simp [seven]; omega
-    have sat := saturated perf sevenIn (by
-      have sq := ((hS 3967).mp hx).2.2
-      have := ((by norm_num : Nat.Prime 3967).pow_dvd_iff_le_factorization perf.2.ne').mp sq
-      clear * - this
-      omega) h31source ps outside
-    have full := Finset.dvd_prod_of_mem (fun q => 1+q^n.factorization q) (mem_simple ps).1
-    rw [perf.1,(mem_simple ps).2.2,pow_one,Nat.add_comm] at full
-    exact ⟨full,sat.2.1,sat.2.2.1,sat.2.2.2.2⟩
+    have sat := saturated perf sevenIn (by clear * - h3e; omega) h31source ps outside
+    exact ⟨Erdos1052SeedFactors.simple_shift_dvd perf ps,sat.2.1,sat.2.2.1,sat.2.2.2.2⟩
   · intro q qp qd qsmall
     by_cases q2 : q=2
     · exact Or.inl q2
     · exact hsmall q qp (to_n qp q2 qd) qsmall
 
+private theorem Support.divisors_one {n t u : ℕ} (s : Support n t) (un : u ∣ 2*n)
+    (uodd : ¬2 ∣ u) (u5 : ¬5 ∣ u) (u3 : u%3=1) (cap : u < (2^(t+2)+1)^2) :
+    ∀ d, d ∣ u → d%3=1 := by
+  apply (all_divisors_one_iff_not_sq_dvd u3 s.seed_mod (fun q qp qu =>
+    s.exceptional q qp (qu.trans un) (fun e => uodd (e ▸ qu)) (fun e => u5 (e ▸ qu)))).2
+  intro sq
+  exact cap.not_ge ((Nat.pow_le_pow_left s.lower_seed 2).trans (Nat.le_of_dvd (by omega) sq))
 
 /-- Below the square of the Fermat prime-factor lower bound, an odd divisor of
 2n coprime to five and equal to one modulo three has every divisor one modulo three. -/
@@ -101,29 +107,22 @@ theorem divisors_one_below_square {n t m u : ℕ} (cand : n ∈ candidates) (ht 
     (uodd : ¬2 ∣ u) (u5 : ¬5 ∣ u) (u3 : u%3=1) (cap : u < (2^(t+2)+1)^2) :
     ∀ d, d ∣ u → d%3=1 := by
   obtain ⟨s⟩ := layer_support cand ht ha odd
-  have forces (d : ℕ) (dv : d ∣ u) (dm : d%3=2) : s.seed ∣ d := by
-    obtain ⟨q,qp,qd,qm⟩ := witness_prime dm
-    have qu := qd.trans dv
-    have q2 : q≠2 := fun eq => uodd (eq ▸ qu)
-    have q5 : q≠5 := fun eq => u5 (eq ▸ qu)
-    have qn := qu.trans un
-    exact s.exceptional q qp qn q2 q5 qm ▸ qd
-  intro d dv
-  obtain ⟨e,he⟩ := dv
-  have eqm : (d%3)*(e%3)%3 = 1 := by rw [← Nat.mul_mod, ← he, u3]
-  have dm := Nat.mod_lt d (by decide : 0<3)
-  have em := Nat.mod_lt e (by decide : 0<3)
-  by_contra h
-  have split : d%3=2 ∧ e%3=2 := by
-    rcases (show d%3=0 ∨ d%3=2 by omega) with x|x
-    · simp [x] at eqm
-    · refine ⟨x,?_⟩
-      rcases (show e%3=0 ∨ e%3=1 ∨ e%3=2 by omega) with y|y|y <;> simp_all
-  have zd := forces d ⟨e,he⟩ split.1
-  have ze := forces e (he ▸ dvd_mul_left e d) split.2
-  have zz : s.seed^2 ∣ u := by rw [he,pow_two]; exact Nat.mul_dvd_mul zd ze
-  have up : s.seed^2 ≤ u := Nat.le_of_dvd (by omega) zz
-  exact cap.not_ge ((Nat.pow_le_pow_left s.lower_seed 2).trans up)
+  exact s.divisors_one un uodd u5 u3 cap
+
+private theorem Support.half_one {n t p : ℕ} (s : Support n t) (ht : 1 < t)
+    (pp : p.Prime) (pm : p%3=1) (pd : p ∣ Nat.fermatNumber t)
+    (cap : p < (2^(t+2)+1)^2) (pn : p+1 ∣ 2*n) (p5 : ¬5 ∣ p+1) :
+    ∀ d, d ∣ (p+1)/2 → d%3=1 := by
+  obtain ⟨k,hk⟩ := Nat.fermat_primeFactors_one_lt t p ht pp pd
+  have pow4 : 4 ∣ 2^(t+2) := by rw [pow_add]; exact dvd_mul_left _ _
+  have hm4 : p%4=1 := by
+    obtain ⟨j,hj⟩ := pow4
+    have h : p = 4*(k*j)+1 := by rw [hk,hj]; ring
+    omega
+  have half : (p+1)/2 ∣ p+1 :=
+    ⟨2, by omega⟩
+  exact s.divisors_one (half.trans pn) (by omega) (fun h => p5 (h.trans half))
+    (by omega) (by omega)
 
 /-- In a small simple factor's odd half, even a composite divisor cannot be two modulo three. -/
 theorem half_divisors_one {n t m p : ℕ} (cand : n ∈ candidates) (ht : 1 < t)
@@ -133,21 +132,7 @@ theorem half_divisors_one {n t m p : ℕ} (cand : n ∈ candidates) (ht : 1 < t)
   obtain ⟨s⟩ := layer_support cand ht ha odd
   have pp := small_divisor_prime ht (show 1 < p by omega) cap pd
   have shift := s.shift p pp pd big pm
-  obtain ⟨k,hk⟩ := Nat.fermat_primeFactors_one_lt t p ht pp pd
-  have pow4 : 4 ∣ 2^(t+2) := by rw [pow_add]; exact dvd_mul_left _ _
-  have hm4 : p%4=1 := by
-    obtain ⟨j,hj⟩ := pow4
-    have h : p = 4*(k*j)+1 := by rw [hk,hj]; ring
-    omega
-  let u := (p+1)/2
-  have hn : p+1=2*u := by dsimp [u]; omega
-  have uodd : ¬2 ∣ u := by dsimp [u]; omega
-  have u3 : u%3=1 := by omega
-  have u5 : ¬5 ∣ u := fun h => shift.2.1 (h.trans (hn ▸ dvd_mul_left u 2))
-  apply divisors_one_below_square cand ht ha odd _ uodd u5 u3
-  · apply lt_of_le_of_lt _ cap
-    dsimp [u]; omega
-  · exact (show u ∣ p+1 from hn ▸ dvd_mul_left u 2).trans shift.1
+  exact s.half_one ht pp pm pd cap shift.1 shift.2.1
 
 /-- Residue of 2^(2^t). The intermediate integers are bounded by the square of the modulus. -/
 private def squareResidue (p : ℕ) : ℕ → ℕ
@@ -187,16 +172,17 @@ private theorem reject_row {n m : ℕ} (x : Row) (cand : n ∈ candidates)
     (ha : padicValNat 2 n = 2^x.t*m) (odd : Odd m) (ok : checked x = true) : False := by
   obtain ⟨ht,big,cap,res,pm,podd,dv,reason⟩ := of_decide_eq_true ok
   have pd := divides_layer res
-  have all_one := half_divisors_one cand ht ha odd big pm pd cap x.divisor dv
   obtain ⟨s⟩ := layer_support cand ht ha odd
-  have shift := s.shift _ (small_divisor_prime ht (by omega) cap pd) pd big pm
+  have pp := small_divisor_prime ht (show 1 < x.factor by omega) cap pd
+  have shift := s.shift _ pp pd big pm
   have par : x.factor+1=2*((x.factor+1)/2) := by omega
   have dr : x.divisor ∣ x.factor+1 := calc
     x.divisor ∣ (x.factor+1)/2 := dv
     _ ∣ 2*((x.factor+1)/2) := dvd_mul_left _ _
     _ = x.factor+1 := par.symm
   rcases reason with bad|seven|thirtyOne|⟨rp,lo,hi,other,other'⟩
-  · omega
+  · have := s.half_one ht pp pm pd cap shift.1 shift.2.1 x.divisor dv
+    omega
   · exact shift.2.2.1 (seven ▸ dr)
   · exact shift.2.2.2 (thirtyOne ▸ dr)
   · have := s.small _ rp (dr.trans shift.1) hi
@@ -298,6 +284,36 @@ theorem h2_iff_remaining_layers :
       rw [ha]
       exact bound n cand t m odd ha (candidate_excludes_layer cand odd ha)
 
+/-- An odd multiplier realized by an actual candidate in binary layer t. -/
+def layerOccurs (t m : ℕ) : Prop :=
+  Odd m ∧ ∃ n ∈ candidates, padicValNat 2 n = 2^t*m
+
+/-- The bounds on the odd multipliers may depend on the layer. Only the set of
+realized indices needs a common bound for these local estimates to imply H2. -/
+theorem h2_iff_bounded_layers :
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R2_H1_R1.H2 ↔
+    (∃ T : ℕ, ∀ t m, layerOccurs t m → t ≤ T) ∧
+    (∀ t, ∃ M : ℕ, ∀ m, layerOccurs t m → m ≤ M) := by
+  constructor
+  · intro h2
+    obtain ⟨A,hA⟩ := exact_family.mp h2
+    have bound {t m : ℕ} (h : layerOccurs t m) : 2^t*m ≤ A := by
+      obtain ⟨_,n,hn,ha⟩ := h
+      exact ha ▸ hA n hn
+    constructor
+    · refine ⟨A,fun t m h => ?_⟩
+      have hm : 0 < m := h.1.pos
+      exact (Nat.lt_two_pow_self.le.trans (Nat.le_mul_of_pos_right _ hm)).trans (bound h)
+    · exact fun t => ⟨A,fun m h => (Nat.le_mul_of_pos_left _ (by positivity : 0 < 2^t)).trans (bound h)⟩
+  · rintro ⟨⟨T,ht⟩,localBounds⟩
+    choose M hM using localBounds
+    apply h2_iff_remaining_layers.mpr
+    refine ⟨(Finset.range (T+1)).sup (fun t => 2^t*M t), ?_⟩
+    intro n hn t m odd ha _
+    have h : layerOccurs t m := ⟨odd,n,hn,ha⟩
+    exact (Nat.mul_le_mul_left _ (hM t m h)).trans
+      (Finset.le_sup (f := fun t => 2^t*M t) (Finset.mem_range_succ_iff.mpr (ht t m h)))
+
 /-- Every fixed odd modulus gives the same binary-row residue as at the smallest
 exponent in this layer on a whole progression of odd multipliers. -/
 theorem binary_residue_progression {M : ℕ} (cop : Nat.Coprime 2 M) (t j : ℕ) :
@@ -308,7 +324,10 @@ theorem binary_residue_progression {M : ℕ} (cop : Nat.Coprime 2 M) (t j : ℕ)
   rw [ex,pow_add,Nat.fermatNumber]
   simpa using ((Nat.ModEq.refl (2^(2^t))).mul step).add_right 1
 
+#print axioms h2_iff_bounded_layers
 #print axioms h2_iff_remaining_layers
+#print axioms all_divisors_one_iff_not_sq_dvd
+#print axioms excluded_count
 #print axioms divisors_one_below_square
 #print axioms binary_residue_progression
 #print axioms half_divisors_one

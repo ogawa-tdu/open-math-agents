@@ -4,9 +4,13 @@ Write the binary exponent as $a=v_2(n)=2^t m$, with $m$ odd. The [Lean file](Fer
 
 ## The criterion for arbitrary indices
 
-Suppose $t\ge2$ and put $L_t=2^{t+2}+1$. If $u$ is an odd divisor of $2n$, is coprime to five, is one modulo three, and $u<L_t^2$, then **every divisor of $u$ is one modulo three**. This applies to composite test divisors as well.
+The [arithmetic core](../PairModThree.lean), `all_divisors_one_iff_not_sq_dvd`, has no H2 hypotheses. Let $u\equiv1\pmod3$, let $z\equiv2\pmod3$, and suppose every prime divisor of $u$ that is two modulo three equals $z$. Then
+$$
+ \bigl(\forall d\mid u,\ d\equiv1\pmod3\bigr)\quad\Longleftrightarrow\quad z^2\nmid u .
+$$
+Indeed, any divisor $d$ that fails the congruence and its complement $u/d$ must both be two modulo three. Each therefore contains a prime two modulo three, which must be $z$. Conversely, if $z^2\mid u$, the divisor $z$ itself violates the congruence.
 
-Indeed $F_t=2^{2^t}+1$ divides the binary shift and hence $2n$. It is two modulo both three and five and is odd. It has a prime divisor two modulo three, different from five. The classified support permits only the exceptional repeated prime $z$ there. Every prime factor of $F_t$ is one modulo $2^{t+2}$, so $z\ge L_t$. If some $d\mid u$ were two modulo three, its complement $u/d$ would also be two modulo three. Each would have to contain $z$. This gives $z^2\mid u$, a contradiction. The intrinsic threshold $z^2$ is sharp for this divisor statement, since $z^2\mid n$, while its divisor $z$ is two modulo three.
+For H2 take $t\ge2$ and put $L_t=2^{t+2}+1$. The Fermat number $F_t=2^{2^t}+1$ divides the binary shift and hence $2n$. Since $F_t=2+\prod_{i<t}F_i$ and $F_0=3$, it has a prime factor two modulo three. All its prime factors are at least $L_t>5$, so the classified support identifies this prime as the exceptional repeated prime $z$. Thus $z\ge L_t$. On any odd $u\mid2n$ coprime to five, only $z$ can supply a prime factor two modulo three. For $u\equiv1\pmod3$ with $u<L_t^2$, the equivalence now gives the divisor test `divisors_one_below_square`. The exact obstruction can occur at $u=z^2$, since $z^2\mid n$.
 
 Every divisor $1<P<L_t^2$ of $F_t$ is prime, since all its prime factors are at least $L_t$. When $P>44089$ and $P\equiv1\pmod3$, it is simple by the H2 classification. Its half-shift $u=(P+1)/2$ is odd, one modulo three and coprime to five because $P\equiv1\pmod4$, and the simple prime five is already consumed by $19+1$. Moreover $u\mid 2n$. Thus a single divisor of $u$ equal to two modulo three excludes the entire index $t$. Other tests use a forbidden small prime or a simple prime already consumed. Two distinct Fermat divisors in the size range above five and two modulo three also exclude their index, since both would equal $z$.
 
@@ -25,7 +29,7 @@ The factor candidates come from the [FermatSearch table](https://www.fermatsearc
 
 ## The remaining uniform bound
 
-Two separate problems remain: the odd multiplier may grow at one fixed surviving index, and the index itself may grow. Even a finite bound for the multiplier at each individual index would not settle the second problem.
+The theorem `h2_iff_bounded_layers` gives an exact split: H2 holds if and only if the indices of the occupied layers have a common bound $T$ and, for every $t$, the realized odd multipliers in that layer have a bound $M_t$. The $M_t$ may vary with $t$; the finitely many that matter give $A=\max_{0\le t\le T}2^tM_t$. Conversely, a bound on $a$ bounds both $t$ and $m$ since $t,m\le2^tm$. The 44 exclusions give empty layers where one can take $M_t=0$.
 
 For any fixed odd modulus $M$ and any nonnegative $j$, take $m=1+2j\varphi(M)$. Euler's theorem gives
 
