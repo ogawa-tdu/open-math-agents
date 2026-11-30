@@ -27,6 +27,7 @@ roots = [
   "H2SupplierConcentration",
   "H2MultiplierDivisors",
   "H2SeedExponentDivisors",
+  "H2SeedRowSplitting",
   "SeedForestReceiver",
   "H2SeedReceiver",
   "H2PathArithmetic",
