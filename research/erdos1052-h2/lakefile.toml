@@ -89,4 +89,5 @@ roots = [
   "H2DirectForestBudget",
   "H2DirectNonresidue",
   "H2SeedSpan",
+  "H2DirectReturn",
 ]

@@ -49,7 +49,7 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2SeedSpan:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean --stdin <<'LEAN'
@@ -61,7 +61,7 @@ jobs:
           import H2FermatBoundaryGap
           import H2LargeZ16519
           import H2ForestExponentGap
-          import H2SeedSpan
+          import H2DirectReturn
           #print axioms Erdos1052SeedCut.simpleVisits_disjoint
           #print axioms Erdos1052DirectBudget.valuation_budget
           #print axioms Erdos1052DirectBudget.candidate_nonresidue
@@ -69,6 +69,10 @@ jobs:
           #print axioms Erdos1052DirectBudget.candidate_joint_growth
           #print axioms Erdos1052DirectBudget.candidate_two_million
           #print axioms Erdos1052DirectBudget.candidate_repeater_exponent
+          #print axioms Erdos1052DirectBudget.candidate_return
+          #print axioms Erdos1052DirectBudget.candidate_scaled_return
+          #print axioms Erdos1052DirectBudget.candidate_large_return_row
+          #print axioms Erdos1052DirectBudget.candidate_small_base_witness
           #print axioms Erdos1052ExponentGap.gap_bound
           #print axioms Erdos1052ExponentGap.span_bound
           #print axioms Erdos1052ExponentGap.marked_span_bound
@@ -128,6 +132,10 @@ jobs:
                          ``Erdos1052DirectBudget.candidate_joint_growth,
                          ``Erdos1052DirectBudget.candidate_two_million,
                          ``Erdos1052DirectBudget.candidate_repeater_exponent,
+                         ``Erdos1052DirectBudget.candidate_return,
+                         ``Erdos1052DirectBudget.candidate_scaled_return,
+                         ``Erdos1052DirectBudget.candidate_large_return_row,
+                         ``Erdos1052DirectBudget.candidate_small_base_witness,
                          ``Erdos1052LargeZ16519.excluded_moving] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do

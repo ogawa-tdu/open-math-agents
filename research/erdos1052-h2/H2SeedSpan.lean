@@ -132,7 +132,7 @@ theorem candidate_seed_span {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candida
   rw [←count]
   exact (whole n z).exterior_two_span seed (by omega) root mass
 
-private theorem candidate_seed_large {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
+theorem candidate_seed_large {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
     (sup : ∀ p, p ∈ ({3967,w,z} : Finset ℕ) ↔ p.Prime ∧ p≠2 ∧ p^2∣n)
     (hw : 3967 < w) (hz : w < z) (seed : z=2^n.factorization 2+1)
     (wm : w%3=1) (zm : z%3=2) : n.factorization 2 ≤ n.factorization z := by
