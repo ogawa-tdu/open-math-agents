@@ -163,7 +163,7 @@ theorem compulsory_groups_inside {n : ℕ} (c : n∈candidates)
     31∉inside n 65537 ∧
       ∀ G∈compulsoryGroups, ∀ p∈G, (p∈inside n 65537 ↔ G.headD 0∈inside n 65537) := by
   have perf := (candidate_data c).1
-  have zp : Nat.Prime 65537 := by norm_num
+  have zp := ((hs 65537).mp (by simp)).1
   have zm := Nat.mem_primeFactors.mpr ⟨zp,(dvd_pow_self 65537 (by decide : 2≠0)).trans sq,perf.2.ne'⟩
   have pair (p q : ℕ) (pm : p∈31::compulsoryGroups.flatten)
       (qm : q∈31::compulsoryGroups.flatten) (ne : q≠65537) (dv : p∣q+1) :
@@ -446,7 +446,7 @@ private theorem actual_ledger {n w : ℕ} (c : n∈candidates)
     Finset.prod_union_inter
   have upper : gain n S*gain n F.toFinset ≤ 2*gain n G.flatten.toFinset := by
     rw [←joint,meet]
-    exact mul_le_mul_of_nonneg_right cap (zero_le _)
+    exact mul_le_mul_of_nonneg_right cap zero_le
   have fp : 0<F.prod := by decide
   have ip : 0<G.flatten.prod := by
     have test : compulsoryGroups.sublists.all (fun L => decide (0<L.flatten.prod))=true := by decide
@@ -487,6 +487,7 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
   have h : exterior n∈([2,3,4] : List ℕ) := by simp [exterior]; omega
   exact Bool.noConfusion (L.fits.symm.trans (fixed_exterior_gain_gap h hw L.allowed L.lower L.upper))
 
+set_option maxRecDepth 16000 in
 /-- At exterior supply five every extra exterior simple prime exceeds 292897. -/
 theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
     (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
@@ -504,13 +505,16 @@ theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
   rw [five,B,i,j] at ratio
   change gain n S=(↑(2^69*3967:ℕ):ℚ≥0)/↑(65537^5:ℕ) at ratio
   have smallO : ∀ q∈O, q∈31::compulsoryGroups.flatten ∧
-      q∉([[3,5,19,607,19423],[7,223]] : List (List ℕ)).flatten ∧ q≠65537 := by decide
+      q∉([[3,5,19,607,19423],[7,223]] : List (List ℕ)).flatten ∧ q≠65537 := by
+    intro q hq
+    simp only [O,List.mem_cons,List.not_mem_nil,or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide
   have dis : Disjoint S (p::O).toFinset := Finset.disjoint_left.mpr (by
     intro q qi ql
     rcases List.mem_cons.mp (List.mem_toFinset.mp ql) with rfl | qo
     · rcases Finset.mem_insert.mp qi with pe | pi
       · have rep := ((hs 65537).mp (by simp)).2.2
-        have pp : Nat.Prime 65537 := by norm_num
+        have pp := ((hs 65537).mp (by simp)).1
         have v := (pp.pow_dvd_iff_le_factorization (candidate_data c).1.2.ne').mp rep
         have one := (mem_simple ps).2.2
         rw [pe] at one
@@ -520,7 +524,8 @@ theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
       rcases Finset.mem_insert.mp qi with eq | pt
       · exact ne eq
       · have mem := (L.membership q).mpr ⟨pf,pt⟩
-        exact notin (groups ▸ mem))
+        rw [groups] at mem
+        exact notin mem)
   have simpleO : ∀ q∈p::O, q∈simple n := by
     intro q h
     rcases List.mem_cons.mp h with rfl | qo
@@ -579,6 +584,8 @@ theorem layer_four_external_simple_four {n m w : ℕ} (c : n∈candidates)
   omega
 
 
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 1000000 in
 /-- One and the same supplier is exterior and above the square of the seed.
 The low-height support screen is an explicit input from the fixed-window analysis. -/
 theorem large_exterior_of_low_screen {n m w : ℕ} (c : n∈candidates)
@@ -594,23 +601,22 @@ theorem large_exterior_of_low_screen {n m w : ℕ} (c : n∈candidates)
   let E := simple n \ T
   let D := E.filter (fun p => 0<k 65537 p)
   let W : Finset ℕ := {262147,1073758207,4159764463,4295032831}
-  have zp : Nat.Prime 65537 := by norm_num
-  by_contra! no
+  have zp := ((hs 65537).mp (by simp)).1
+  by_contra no
   have data (p : ℕ) (hp : p∈D) : p∈W ∧ k 65537 p=1 := by
     obtain ⟨pe,hit⟩ := Finset.mem_filter.mp hp
     obtain ⟨ps,po⟩ := Finset.mem_sdiff.mp pe
     have dv := (zp.pow_dvd_iff_le_factorization (by omega : p+1≠0)).mpr (show 1≤k 65537 p from hit)
     rw [pow_one] at dv
-    have low : p≤65537^2 := by
-      by_contra! high
-      exact no p ps po high dv
-    refine ⟨screen p ps low dv,?_⟩
+    have low : p≤65537^2 := le_of_not_gt (fun high => no ⟨p,ps,po,high,dv⟩)
+    have listed := screen p ps low dv
+    refine ⟨listed,?_⟩
+    have below : p+1<65537^2 := by
+      simp only [Finset.mem_insert,Finset.mem_singleton] at listed
+      rcases listed with rfl | rfl | rfl | rfl <;> decide
     by_contra! notOne
     have sq := (zp.pow_dvd_iff_le_factorization (by omega : p+1≠0)).mpr (show 2≤k 65537 p by omega)
-    obtain ⟨x,hx⟩ := sq
-    have evenP := simple_shift_even ps
-    norm_num at hx low
-    omega
+    exact below.not_ge (Nat.le_of_dvd (Nat.succ_pos _) sq)
   have sub : D⊆W := fun p hp => (data p hp).1
   have eq : (∑ p∈E,k 65537 p)=D.card := by
     have same : (∑ p∈D,k 65537 p)=∑ p∈E,k 65537 p := by

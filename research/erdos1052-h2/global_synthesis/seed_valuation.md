@@ -59,4 +59,4 @@ Now write $p+1=65537\cdot2^b c$, with $c$ odd. For a simple supplier with $p\le6
 $$
  262147,\qquad 1073758207,\qquad 4159764463,\qquad 4295032831 .
 $$
-Each contributes at most once, since the even multiplier $(p+1)/65537$ is less than $65537$. The four entries are upper bounds on what could be present; their actual presence is not required. The exterior supplier and the high suppliers need not coincide.
+Each contributes at most once, since the even multiplier $(p+1)/65537$ is less than $65537$. The four entries are upper bounds on what could be present; their actual presence is not required. The [exterior abundance windows](seed_row_splitting.md#a-large-supplier-outside-the-seed-forest) now prove that at least one high supplier is exterior.

@@ -46,6 +46,20 @@ $$
 $$
 There are sixteen possible choices of $I$. If $2\le H\le4$, the broad bound $G<2$ first gives $i,j<6$ and $B<66$, since $3967^6>2\cdot65537^4$, $w\ge3967$ and $2^{66}>2\cdot65537^4$. For each of the five bases, **none** of the allowed products fits **any** of the sixteen windows, even if both endpoints are included. The Lean theorem `fixed_exterior_gain_gap` proves the exclusion for unrestricted natural $i,j,B$, deriving the search bounds in its proof. In particular the argument uses no bound on the number of suppliers, no factorization of the full seed row, and no assumption on how large $g$ is beyond the fixed-branch hypotheses.
 
-The preexisting lower bound $H\ge2$ now gives **$H\ge5$**. The binary row contributes exactly one unit, while the other repeated odd primes contribute none. Hence at least **four** units come from simple rows outside $T$, counted with multiplicity. For $H=5$, the same windows admit $G=2^{69}3967/65537^5$ with groups A and B inside and groups C and D outside. This exact witness shows where the test stops. Existence of a candidate with this ledger is open. [Exact finite exclusion and first passing witness](../H2FixedForestGain.lean) · [Fixed-layer supply balance](seed_valuation.md)
+The preexisting lower bound $H\ge2$ now gives **$H\ge5$**. The binary row contributes exactly one unit, while the other repeated odd primes contribute none. Hence at least **four** units come from simple rows outside $T$, counted with multiplicity. If only one exterior simple prime supplies $z$, it supplies all $H-1$ units, so its even shift satisfies $p+1\ge2z^{H-1}\ge2z^4$. For $H=5$, the same windows admit $G=2^{69}3967/65537^5$ with groups A and B inside and groups C and D outside. This exact witness shows where the test stops. Existence of a candidate with this ledger is open. [Exact finite exclusion and first passing witness](../H2FixedForestGain.lean) · [Fixed-layer supply balance](seed_valuation.md)
 
-**Verification scope.** The general factor-count inequality and its pure-power corollary use the actual H2 candidate and forest in Lean. For the fixed-layer bound, Lean checks the integer exclusion and the $H=5$ witness. The cancellation identity and the passage from the actual forest to its four whole groups are the paper argument above. The bound on all H2 candidates' binary exponents remains open.
+## A large supplier outside the seed forest
+
+There exists a simple prime $p$ satisfying all three conditions
+$$
+       p\notin T,\qquad p>65537^2,\qquad 65537\mid p+1
+$$
+simultaneously. The [fixed-height classification](seed_valuation.md#where-the-simple-suppliers-occur) shows on paper that the only possible suppliers at or below $65537^2$ are $262147,1073758207,4159764463,4295032831$. Each can supply only once.
+
+If $H\ge6$, the exterior simple rows supply at least five units and these four primes cannot account for them. If $H=5$, the exact table forces $B=69$, $i=1$, $j=0$ and precisely groups A and B inside. Thus the product $G$ and the compulsory exterior factor $P(O)$ for $O=\{31,8191,16381,7933,63463\}$ are fixed. The exact comparison
+$$
+     G P(O)(1+1/292897)>2
+$$
+excludes any additional exterior simple prime of size at most $292897$. In particular $262147$ is unavailable outside, leaving at most three low units for an exterior demand of four. The two cases prove simultaneous existence. The fixed-height classification supplies an explicit input to the Lean implication. The theorem `large_exterior_of_low_screen` takes the four-prime screen, the fixed-branch classification and the binary exponent hypothesis, then derives a single exterior prime above $65537^2$. The table, the uniqueness of the surviving ledger and the rational comparison at $292897$ are checked separately in the same module.
+
+**Verification scope.** The general factor-count inequality and its pure-power corollary use the actual H2 candidate and forest in Lean. For the fixed-layer bound, the repeated support, the five possible values of $w$, and the extra compulsory simple primes are inputs from the merged classification. From these data Lean checks forest cancellation, membership of whole groups, both abundance inequalities, the finite exclusion, and the four units of exterior simple supply. The existing derivation of the low-height four-prime screen is on paper, with its numerical tables checked in Lean. The bound on all H2 candidates' binary exponents remains open.
