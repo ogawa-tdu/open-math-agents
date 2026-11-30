@@ -294,7 +294,7 @@ theorem candidate_repeated_supplier_wieferich {n t m w z : ℕ}
   have wd : w^d%60=1 := by
     obtain ⟨j,hj⟩ := fourD
     rw [hj,pow_mul]
-    simpa only [Nat.ModEq,one_pow] using fourth.pow j
+    simpa only [Nat.ModEq,one_pow,Nat.mod_eq_of_lt (by decide : 1 < 60)] using fourth.pow j
   have row : w^d+1 ∣ 2*n := by
     have perf := (candidate_data cand).1
     have pn := (dvd_pow_self w (by decide : 2 ≠ 0)).trans wsq
@@ -401,7 +401,6 @@ theorem layer_four_simple_balance {n m w : ℕ} (cand : n ∈ candidates)
       by_contra notIn
       exact ps (simple_of_dvd perf.2.ne' hs pr.1 p2 pr.2.1 notIn)
     apply Nat.factorization_eq_zero_of_not_dvd
-    change ¬65537 ∣ 1+p^n.factorization p
     rw [Nat.add_comm 1]
     simp only [Finset.mem_insert,Finset.mem_singleton] at inside
     rcases inside with rfl|rfl|rfl
@@ -446,6 +445,15 @@ private def smallSupplyHits : List ℕ := [262147,1073758207,4159764463,42950328
 private def smallSupplyCofactors : List ℕ :=
   [1,223,3967,16381,19423,20809,21031,22531,23011,24391]
 
+private def hasSupplyFactor (q : ℕ) : Bool :=
+  ([3,5,7,13,17,19,31,37,53,181,839,3079] : List ℕ).any
+    (fun d => decide (1 < d ∧ d < q ∧ d ∣ q))
+
+private theorem supplyFactor_sound {q : ℕ} (h : hasSupplyFactor q=true) : ¬q.Prime := by
+  obtain ⟨d,_,hit⟩ := List.any_eq_true.mp h
+  obtain ⟨lo,hi,dv⟩ := of_decide_eq_true hit
+  exact Nat.not_prime_of_dvd_of_lt dv (by omega) hi
+
 /-- Arithmetic tables used to count the supply through the fixed height
 65537 squared. The support argument selecting these cofactors is in the note. -/
 theorem fixed_supply_window_tables :
@@ -456,7 +464,29 @@ theorem fixed_supply_window_tables :
     smallSupplyCofactors.all (fun c => (List.range 17).all fun b =>
       let q := 65537*(2^b*c)-1
       decide (0 < b → q ≤ 65537^2 → q%3=1 → q ∉ smallSupplyHits → ¬q.Prime)) = true := by
-  decide +kernel
+  have certified :
+      ([1,223,607,3967,7933,8191,16381] : List ℕ).all (fun c =>
+        (List.range 17).all fun b =>
+          let q := 2^b*c-1
+          decide (19423 < q → q ≤ 32768 → hasSupplyFactor q=true)) = true ∧
+      smallSupplyCofactors.all (fun c => (List.range 17).all fun b =>
+        let q := 65537*(2^b*c)-1
+        decide (0 < b → q ≤ 65537^2 → q%3=1 → q ∉ smallSupplyHits → hasSupplyFactor q=true)) = true :=
+    by decide +kernel
+  constructor
+  · apply List.all_eq_true.mpr
+    intro c hc
+    apply List.all_eq_true.mpr
+    intro b hb
+    have cert := List.all_eq_true.mp (List.all_eq_true.mp certified.1 c hc) b hb
+    exact decide_eq_true (fun lo hi => supplyFactor_sound (of_decide_eq_true cert lo hi))
+  · apply List.all_eq_true.mpr
+    intro c hc
+    apply List.all_eq_true.mpr
+    intro b hb
+    have cert := List.all_eq_true.mp (List.all_eq_true.mp certified.2 c hc) b hb
+    exact decide_eq_true (fun pos hi mod3 miss =>
+      supplyFactor_sound (of_decide_eq_true cert pos hi mod3 miss))
 
 #print axioms candidate_repeated_supplier_wieferich
 #print axioms candidate_shift_forces_seed_square
