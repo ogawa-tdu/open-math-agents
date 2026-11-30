@@ -39,6 +39,16 @@ def check_window():
     return margin
 
 
+def check_integer_model():
+    core = Q(8388608, 4196191)
+    target = 7934 * 8192 * core / 2
+    radicand = 7932**2 + 1
+    assert 8190**2 * radicand < target**2 < 8191**2 * radicand
+    assert 15864**2 < 4 * radicand < 15865**2
+    assert core * 7934 * 8192 / target == 2
+    assert 15865 == 5 * 3173
+
+
 def smooth_part(n):
     part = 1
     for p in (2, 3):
@@ -81,6 +91,7 @@ def check_returns():
 
 
 if __name__ == "__main__":
+    check_integer_model()
     gap = check_window()
     print(f"Window gap in millionths, rounded down: {(10**6*gap).__floor__()}")
     states, returns = check_returns()

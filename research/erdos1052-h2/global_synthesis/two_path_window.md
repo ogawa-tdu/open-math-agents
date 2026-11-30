@@ -66,6 +66,14 @@ $$
 $$
 Then $p_t\le p_0K4^{Kp_0}$, $p_{t+1}\le4Kp_t$, and $r_{i+1}<4Kp_{t+1}$, as claimed. A joint bound on the *next smallest prime in the union* alone would allow one path to wait arbitrarily long while the other advances. This estimate applies to each tail separately. Exponential or slower jumps are still compatible; the prime paths have not been shown to violate this restriction.
 
+## An exact model showing where primality enters
+
+Retain the seven compulsory primes and their product $P$ above, and even retain both possible next starting primes $7933,8191$. If subsequent vertices are allowed to be odd integers, there are two disjoint infinite paths with multipliers supported on $\{2\}$ whose joint abundance is **exactly** $2/P$, even though each path alone has irrational abundance.
+
+Put $T=7934\cdot8192\cdot P/2$, $\alpha=\sqrt{7932^2+1}$, and $\beta=T/\alpha$. Then $7932<\alpha<7933$ and $8190<\beta<8191$; the latter pair follows by comparing $T^2$ with $8190^2(7932^2+1)$ and $8191^2(7932^2+1)$. Both numbers are irrational. For $x=\alpha,\beta$ retain just the odd values of $\lceil2^t x\rceil$ in increasing time $t\ge0$. Between successive retained times $t,t+h$ every intermediate step doubles, since a ceiling at the next time is either twice the previous ceiling or one less, and the latter is odd. The retained values consequently obey $q_{j+1}=2^h q_j-1$. There are infinitely many odd values: otherwise successive doublings eventually force $x$ to be a dyadic rational by taking the limit after division by $2^t$. The two paths are disjoint since $\beta-\alpha>1$ and $2\alpha-\beta>1$, so all scales interlace with gaps greater than one.
+
+The normalized limits of the two paths are $\alpha,\beta$. Telescoping gives their abundances $7934/\alpha$ and $8192/\beta$, hence $P(7934/\alpha)(8192/\beta)=2$. The path from 7933 already has second vertex $\lceil2\alpha\rceil=15865=5\cdot3173$. Thus this is an obstruction to proving impossibility from the path recurrences, finite multiplier support and rationality alone. It is an integer model and supplies no H2 candidate.
+
 ## Effective height windows for all H2 candidates
 
 For every integer $Y\ge5$ one can compute an $M(Y)>Y$ such that, if $2^{v_2(n)}>M(Y)$, the simple primes in $(Y,M(Y)]$ contain an incomparable pair. Here is a terminating search, with no assertion of practical running time. Start with the sorted component powers $3,5$. Keep the rational abundance $P$ of the current prefix and discard $P\ge2$. With $u=1-P/2>0$ impose the next-value cap $\lfloor(50/u)^3\rfloor$. This cap applies to the next actual component, including the binary one: the [uniform tail bound before the next component](../global/limit_local.md) gives $u\le50/y^{1/3}$ for a next component $y$. The previous proof uses the three-base classification for this uniform tail estimate.
