@@ -82,17 +82,40 @@ $$
 $$
 Here the product runs over prime powers with exact exponent $u$. Its expansion is the sum of $(-1)^{\omega(d)}$ over divisors, so $E(m)$ counts precisely the nontrivial even groups. At least $E(m)-g$ of them spend $3967$ or $w$. Restricting to squarefree divisors gives $2^{\omega(m)-1}-1\le e+f+g$ for $m>1$.
 
-### A vertex forced even for prime multipliers
+### The only possible leaf size in a forest of doubling chains
 
-In layer four, for **every prime** $\ell\mid m$, the forest at $d=\ell$ contains a vertex $q\equiv1\pmod\ell$ meeting at least one of the following conditions: $q+1$ has a repeated odd base of the candidate as a factor; $q$ has at least two simple children; or $q$ has a single simple child $u$ and $q+1\ne2u$. In particular every such prime index forces its own vertex $q\ge2\ell+1$. This is a paper consequence of the certified sieve and the cancellation identity.
+For a simple vertex $q$ consider the following three alternatives.
 
-Starting at each root $P\equiv1\pmod\ell$, follow the unique child $u$ as long as $P=2u-1$. Divisibility of $P-1$ by $\ell$ persists. If no required vertex is encountered, all the resulting forests are disjoint chains starting at distinct leaves $2^h-1$ and ending at binary roots, with only these doubling steps between them. Primality of a leaf forces $h$ prime, and $\ell\mid 2^{h-1}-1$. For $h\le17$ and $\ell\ge97$ the sole arithmetic possibility is $h=17,\ell=257$. In fact $82241\mid65536^{257}+1$, $82241\equiv2\bmod3$, and $\gcd(82241,10\cdot65537)=1$, so this multiplier divisor is excluded by the same general obstruction. Thus $h\ge19$ in every chain.
+* Some repeated odd base of the candidate divides $q+1$.
+* At least two simple primes divide $q+1$.
+* There is a unique simple child $u$ and $q+1\ne2u$.
 
-For a chain of length $k$ beyond the leaf, its entire abundancy factor is $2^{h+k}/(2^k(2^h-2)+1)\le(1-2^{1-h})^{-1}$. Each $h$ occurs at most once. Summing $-\log(1-x)\le x/(1-x)$ over all integers $h\ge19$ gives $\log G_\ell\le 2/(2^{18}-1)$. On the other hand $C_\ell=1$ in this case, and
+Start at each binary root in the component at $d>1$ and descend while the current vertex has a unique child $u$ and satisfies $q=2u-1$. If a vertex satisfying an alternative is encountered, its value is $1\bmod d$, since every root is $1\bmod d$ and $d$ is odd. In particular it is at least $2d+1$. Otherwise the entire forest consists of disjoint doubling chains with distinct leaves $2^h-1$. Each $h$ is an odd prime: the leaf 3 cannot be one modulo $d>1$ odd. Every such leaf has $d\mid2^{h-1}-1$.
+
+**If all chains have this form, one leaf is exactly $2B^s-1$, where $s=d/\operatorname{rad}(d)$.** In particular $bs+1$ must be prime and the least prime factor of $d$ must divide $B-1$.
+
+Indeed $C_d=1$, so $\omega(d)$ is odd and $\log G_d=-V_d$. In the Möbius sum every index other than $s$ is an odd multiple of $s$ at least $3s$. With $x=B^s=2^{bs}$ this gives
 $$
- G_\ell=\frac{1+B^{-1}}{1+B^{-\ell}}.
+ \left|\log G_d-\log(1+x^{-1})\right|
+ \le \frac{1}{x^2(x-1)} < x^{-2}.
 $$
-Since $\ell\ge97$, its log is at least $1/(B+1)-B^{-2}>2/(2^{18}-1)$ at $B=65536$. This proves the claim, including the case where $m$ itself is prime. A branching vertex may occur with no seed supply, so this result does not yet bound $m$ at fixed $g$.
+A chain of length $k$ beyond its leaf has total factor $2^{h+k}/(2^k(2^h-2)+1)\le (1-2^{1-h})^{-1}$. If any $h<bs+1$ then $h\le bs-1$ by parity. Its leaf alone gives $\log G_d>\log(1+2/x)\ge 2/(x+2)>1/x+1/x^2$, a contradiction. If all $h>bs+1$, then $h\ge bs+3$. Each $h$ occurs at most once, so summing $-\log(1-y)\le y/(1-y)$ over all integers $h\ge bs+3$ gives $\log G_d\le2/(4x-1)$. But $\log G_d\ge1/(x+1)-1/x^2>2/(4x-1)$ for $x\ge16$. This proves the required leaf exists.
+
+Now $d\mid2^{bs}-1=B^s-1$. For the least prime $\ell\mid d$, every prime of $s$ is at least $\ell$, so $\gcd(s,\ell-1)=1$. The order of $B$ modulo $\ell$ divides both numbers and must be one. This proves $\ell\mid B-1$. Also, for *any* layer and fixed $s$, at most one divisor $d>1$ with this $s$ can have a forest of pure chains: two would use the same simple leaf. In particular at most one squarefree nontrivial divisor can have such a forest.
+
+### All multiplier divisors in the fixed layer
+
+At $t=4$ one has $B-1=65535=3\cdot5\cdot17\cdot257$. The first three primes are excluded by the certified roughness theorem. For $257$ the witness is $82241\mid65536^{257}+1$, with $82241\equiv2\bmod3$ and $\gcd(82241,10\cdot65537)=1$ (Lean theorem `layer_four_no_257`). The necessary condition on the least prime is therefore impossible. **For every $d>1$ dividing an actual multiplier, its forest contains a vertex satisfying an alternative, congruent to one modulo $d$ and at least $2d+1$.** These vertices are distinct for different $d$, even if $m$ is a prime power. In particular the largest such vertex is at least $2m+1$ when $m>1$. This conclusion is independent of $g$. The Möbius sum, forest cancellation and chain estimates in this argument are paper proofs. The discrete comparison with the next power of two is also isolated in Lean as `component_spends_odd`.
+
+### A finiteness criterion for every fixed layer
+
+From each moving binary root keep only the first vertex satisfying an alternative, following single-child doubling steps until that point. Let $Q(n)$ be the maximum of the retained primes, or zero if none is retained. At every *fixed* layer $t$, the multipliers are uniformly bounded if and only if $Q(n)$ is uniformly bounded. One direction follows because all these vertices are bounded by $2^{bm}+1$. The converse has three cases.
+
+1. If $r=\omega(m)\ge2$, take a divisor $d$ with positive even $\omega(d)$. For even $r$ use $d=m$. For odd $r\ge3$ discard the smallest complete prime-power factor of $m$, giving $d\ge m^{1-1/r}$. Its forest spends a repeated odd base and has a first vertex satisfying an alternative. Thus $Q(n)\ge2m^{2/3}+1$ for every mixed multiplier, uniformly even in $t$.
+2. For $m=\ell^k$ and $\ell\nmid B-1$, the exact leaf result gives $Q(n)\ge2m+1$.
+3. At fixed $t$ only finitely many exceptional primes $\ell\mid B-1$ remain. Set $H=b\ell+1$ and let $P$ be the order of $\ell$ modulo $H$. For $j=2+vP$ with $v\ge1$, the required leaf exponent $b\ell^{j-1}+1$ is a multiple of $H$ larger than $H$, so is composite. The component at $d=\ell^j$ therefore has a first vertex of size at least $2\ell^j+1$. If $k\ge P+2$, the largest such $j\le k$ satisfies $j\ge k-P+1$. Consequently $m\le \ell^{P-1}(Q(n)-1)/2$ in this range; the smaller $k$ are already bounded.
+
+Together with the existing reduction by layers, H2 is equivalent to a uniform bound on the actual layer indices $t$ and a bound on $Q(n)$ in each such layer. Equivalently, one common bound on the two quantities $z(n)$ and $Q(n)$ is necessary and sufficient: $z\ge2^{t+2}+1$ bounds $t$ in one direction, and bounded $t$ gives finitely many $F_t$ (and hence finitely many possible $z$) in the other. This reduces the second part to the first non-doubling vertices reached from the moving binary roots. At $t=4$ the quantitative implication is simply $m\le(Q(n)-1)/2$ for $m>1$. Bounds on these vertices and on all actual layer indices are still open.
 
 ## Excluded divisors beyond every finite sieve
 

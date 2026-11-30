@@ -54,6 +54,25 @@ theorem component_spends_odd {N A L C : ℕ} (above : 2^A < N)
   rw [pow_succ] at step
   omega
 
+/-- A multiplier coprime to the prime-field group order cannot conceal
+a nontrivial residue in the leaf congruence. -/
+theorem leaf_base_modEq {B s p : ℕ} (pp : p.Prime) (positive : 0<s)
+    (cop : s.Coprime (p-1)) (hit : B^s ≡ 1 [MOD p]) : B ≡ 1 [MOD p] := by
+  let : Fact p.Prime := ⟨pp⟩
+  let x : ZMod p := B
+  have root : x^s=1 := by
+    simpa only [x,Nat.cast_pow,Nat.cast_one] using
+      (ZMod.natCast_eq_natCast_iff _ _ _).mpr hit
+  have nz : x≠0 := by
+    intro eq
+    simpa [eq,positive.ne'] using root
+  have div := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one root)
+    (orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one nz))
+  rw [cop.gcd_eq_one] at div
+  have eq := pow_orderOf_eq_one x
+  rw [Nat.eq_one_of_dvd_one div,pow_one] at eq
+  exact (ZMod.natCast_eq_natCast_iff B 1 p).mp (by simpa only [x,Nat.cast_one] using eq)
+
 /-- The only possible small Mersenne leaf index above the roughness
 threshold is itself forbidden in the fixed layer. -/
 theorem layer_four_no_257 {n m : ℕ} (cand : n∈candidates)
@@ -89,7 +108,7 @@ theorem binary_tail_prime {n t m D p : ℕ} (cand : n∈candidates) (ht : 1<t)
     clear * - parts vd eq
     omega
   have ps := s.simple_binary p pp row ne
-  have cap := simple_row_bound (candidate_data cand).1 ps (Nat.succ_pos (2^(padicValNat 2 n))) s.binary
+  have cap := simple_row_bound (X:=2^(padicValNat 2 n)+1) (candidate_data cand).1 ps (Nat.succ_pos (2^(padicValNat 2 n))) s.binary
   refine ⟨ps,?_,?_⟩
   · intro h
     have vf := pp.factorization_pos_of_dvd Fn h
@@ -108,10 +127,10 @@ theorem binary_multiplier_no_common_prime {n t m p : ℕ} (cand : n∈candidates
   · subst p
     exact (candidate_binary_seed_valuation cand ht ha hm s.seed_prime s.seed_mod s.seed_dvd).1
   have ps := s.simple_binary p pp pd seed
-  have cap := simple_row_bound (candidate_data cand).1 ps (Nat.succ_pos (2^(padicValNat 2 n))) s.binary
+  have cap := simple_row_bound (X:=2^(padicValNat 2 n)+1) (candidate_data cand).1 ps (Nat.succ_pos (2^(padicValNat 2 n))) s.binary
   rw [Nat.factorization_def _ pp] at cap
   rintro ⟨k,hk⟩
-  letI : Fact p.Prime := ⟨pp⟩
+  let : Fact p.Prime := ⟨pp⟩
   let x := 2^(2^t*k)
   have shape : 2^(padicValNat 2 n) = x^p := by
     dsimp only [x]
@@ -130,6 +149,9 @@ theorem binary_multiplier_no_common_prime {n t m p : ℕ} (cand : n∈candidates
   rw [Nat.factorization_def _ pp] at base
   have lift := padicValNat.pow_add_pow oddp dx nb oddp
   simp only [one_pow,padicValNat_self] at lift
+  change padicValNat p (x^p+1) ≤ 1 at cap
+  change 0 < padicValNat p (x+1) at base
+  clear * - cap base lift
   omega
 
 /-- Distinct simple binary roots compete for the same seed valuation. This works
@@ -288,6 +310,22 @@ theorem layer_four_multiplier_rough {n m d : ℕ} (cand : n ∈ candidates)
       · exact ne7 h
       · exact ne19 h
       · exact ne31 h
+
+/-- The least-prime condition for a pure doubling forest is impossible in
+layer four: the complete fixed number 65536-1 misses every multiplier prime. -/
+theorem layer_four_no_base_minus_one_factor {n m d : ℕ} (cand : n∈candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m) (dp : d.Prime) (dm : d∣m) :
+    ¬d ∣ 65535 := by
+  have low := layer_four_multiplier_rough cand ha hm dp dm
+  intro hit
+  rcases dp.dvd_mul.mp (show d ∣ 255*257 from hit) with small | last
+  · rcases dp.dvd_mul.mp (show d ∣ 15*17 from small) with h | h
+    · have := Nat.le_of_dvd (by decide : 0<15) h
+      omega
+    · have := Nat.le_of_dvd (by decide : 0<17) h
+      omega
+  · have eq := (Nat.prime_dvd_prime_iff_eq dp (by decide : Nat.Prime 257)).mp last
+    exact layer_four_no_257 cand ha hm (eq ▸ dm)
 
 theorem layer_four_multiplier_gap {n m : ℕ} (cand : n ∈ candidates)
     (ha : padicValNat 2 n = 2^4*m) (hm : Odd m) : m=1 ∨ 97≤m := by
