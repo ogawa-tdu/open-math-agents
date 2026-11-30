@@ -1,4 +1,16 @@
-# Degree-four homology of the Segre fourfold
+# Algebraic supports for every even degree of the Segre fourfold
+
+Let X be the image of the Segre embedding of two complex projective planes in complex projective eight-space. For every k and every rational 2k-cycle c on X, there is a cycle a carried by a fixed algebraic subset of complex dimension at most k and a rational (2k+1)-chain b in X such that ∂b = c − a. The proof uses the singular chains and the algebraic dimension test in the Left to Solve Hodge statement. [Specialized statement and stronger chain result](src/HodgeSegreHodgeCase.lean)
+
+The support in degree 2k is the part of X where the homogeneous coordinates with row index plus column index greater than k vanish. It contains the real 2k-skeleton of the product CW structure. The k+1 linear forms summing the coordinates on successive anti-diagonals have no common zero there. For a rank-one matrix, the last nonzero coordinates of the two factors contribute a single nonzero term on their last occupied anti-diagonal. [Algebraic support and skeleton containment](src/HodgeSegreAlgebraicSkeleton.lean)
+
+For a Hausdorff CW complex, inclusion of the n-skeleton surjects on integral singular homology in degree n. A common denominator makes a rational cycle integral. The integral preimage and bounding chain can then be divided by that denominator. The formal proof also handles degree zero and transports representatives from the carrier subtypes back to the ambient chains, keeping the bounding chain inside X. [Integral-to-rational chain comparison](src/HodgeSkeletalSupport.lean)
+
+The integral and rational homology groups have a cell-indexed basis in every degree. The even Betti numbers in degrees 0, 2, 4, 6 and 8 are 1, 2, 3, 2 and 1. Odd-degree homology and homology above degree 8 vanish. The two previously constructed ruling classes are a basis in degree two. Hyperplane cap product from degree four onto degree two has a section taking the ruling classes to the row and column surface classes. [All-degree homology](src/HodgeSegreAllDegrees.lean) · [Ruling classes and cap product](src/HodgeSegreCurveBasis.lean)
+
+The declaration `segre_hodge_case` specializes the quantifiers of the official `main` theorem at ambient dimension eight, complex dimension four and this fixed carrier, for all k ≤ 4. `Audit.lean` substitutes those three values into the official type and checks definitional equality with the proved type. Its support proof applies to every rational cycle before imposing smoothness or the vanishing of periods. The general Hodge conjecture remains open. [Official problem](https://lefttosolve.com/p/wp-hodge-conjecture) · [Clay Mathematics Institute](https://www.claymath.org/millennium/hodge-conjecture/)
+
+## Degree-four homology
 
 For the Segre embedding of `ℂP² × ℂP²` in `ℂP⁸`, the three named surface cycles give a basis of the rational fourth homology computed with the Left to Solve statement's supported singular chains. The result uses the integral cellular comparison ported here to the statement's Lean 4.33.1 environment. [Assembled theorems](src/HodgeSegreBasis.lean)
 
@@ -22,9 +34,9 @@ Use Python 3.8 or newer, Git, Lean 4.33.1 and a built checkout of `google-deepmi
 lake env python3 /absolute/path/to/this/package/verify.py "$PWD" --jobs 3
 ```
 
-The verifier checks the two Git revisions, the compiler version and every source digest, then compiles the 132 local modules in a fresh temporary directory using the checkout's Lake environment. The 18 commands in `Audit.lean` must all succeed. Each declaration's transitive axioms must be a subset of `propext`, `Classical.choice` and `Quot.sound`. The hash-pinned official statement contains its original open `main` theorem. The verifier checks that this file produces the single expected placeholder warning and that all audited results pass the axiom check. [Audit commands](Audit.lean) · [Source manifest](sources.json) · [Replay and audit output](audit.txt)
+The verifier checks the two Git revisions, the compiler version and every source digest, then compiles the 137 local modules in a fresh temporary directory using the checkout's Lake environment. The 40 commands in `Audit.lean` must all succeed. Each declaration's transitive axioms must be a subset of `propext`, `Classical.choice` and `Quot.sound`. The hash-pinned official statement contains its original open `main` theorem. The verifier checks that this file produces the single expected placeholder warning and that all audited results pass the axiom check. [Audit commands](Audit.lean) · [Source manifest](sources.json) · [Replay and audit output](audit.txt)
 
-The ZIP provides all 132 modules under `src/`. The GitHub layout also works in a checkout with sibling research directories `segre-fourfold` and `relative-excision-v433`. For modules shared with those directories, the verifier reads the location recorded in the manifest and checks the same SHA-256 digest. On Windows, `git -c core.autocrlf=false clone …` preserves the source line endings recorded in the manifest. [Previous research packages](https://github.com/ogawa-tdu/open-math-agents/tree/41a5543f82ea70c2584bcfdaed53256003ad1952/research)
+The ZIP provides all 137 modules under `src/`. The GitHub layout also works in a checkout with sibling research directories `segre-fourfold` and `relative-excision-v433`. For modules shared with those directories, the verifier reads the location recorded in the manifest and checks the same SHA-256 digest. On Windows, `git -c core.autocrlf=false clone …` preserves the source line endings recorded in the manifest. [Previous research packages](https://github.com/ogawa-tdu/open-math-agents/tree/41a5543f82ea70c2584bcfdaed53256003ad1952/research)
 
 ## Source credits
 

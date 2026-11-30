@@ -398,6 +398,12 @@
     "sha256": "0c5e0cf1799b6f399070c53c90ab0fc5db8d868591aee753cd868cb337f452f1",
     "sibling": "segre-fourfold"
   },
+  "HodgeSegreAlgebraicSkeleton": {
+    "sha256": "a0e5951fc8ef794b32a47c6f4833b1dfbcd663e0cb1e701bfd220253798f55a0"
+  },
+  "HodgeSegreAllDegrees": {
+    "sha256": "4546df3b3a627e8c31d3c589f666448616d0995559ed00899282825818a83aa8"
+  },
   "HodgeSegreBasis": {
     "sha256": "3135edc2a2fe4aee7d1a1e766c622d18190c1434343e8f7b74cdb60554a8b136"
   },
@@ -409,9 +415,15 @@
     "sha256": "a486cd5a84fe75455872834d40ab2348ace8fff72da06c8f69ef054a1c9b0543",
     "sibling": "segre-fourfold"
   },
+  "HodgeSegreCurveBasis": {
+    "sha256": "9e00e74aef2f5ca19098047da0b80cde24f0abfd7b0fa311fd333c46091a54ca"
+  },
   "HodgeSegreFourfold": {
     "sha256": "570be95d1440ccc8bdbe7a6abf6a6e3491dd8f6f5181bd1ea83e478b4a90d8fc",
     "sibling": "segre-fourfold"
+  },
+  "HodgeSegreHodgeCase": {
+    "sha256": "91f284853f5cb60849f7ac32328e1a255500815b0ad86d1d086918308feca747"
   },
   "HodgeSegreHyperplane": {
     "sha256": "816e51de0ce9f0c10677f28a01693f209685056a888b4e3f91aaf9782552455e",
@@ -432,6 +444,9 @@
   "HodgeSimplexFrames": {
     "sha256": "0bfb976b772d70bbe15e6592caac50d34367838bd99cb1d345c14edf1b149393",
     "sibling": "segre-fourfold"
+  },
+  "HodgeSkeletalSupport": {
+    "sha256": "fdd4b77bd2a9c038eabb75a9240157c2362da913c0037f173762848b74b6bec7"
   },
   "HodgeSparseCellBridge": {
     "sha256": "36bcbe5330e00fd2dad6e5974252b85e3679f6e32c7f97c46971b157666d3af3",
