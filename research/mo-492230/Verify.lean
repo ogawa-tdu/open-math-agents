@@ -21,3 +21,11 @@ import PhaseLinking
 #print axioms PhaseLinking.triangleHighProbability_tendsto
 #print axioms PhaseLinking.triangleHighProbability_scaled_limit
 #print axioms PhaseLinking.triangleHighProbability_le_eleven_twentieths_iff
+#print axioms PhaseLinking.gaussian_triangle_score_law
+#print axioms PhaseLinking.triangleExpectedScore_one
+#print axioms PhaseLinking.triangleExpectedScore_strictAnti
+#print axioms PhaseLinking.triangleExpectedScore_tendsto
+#print axioms PhaseLinking.triangleScoreTail_antitone
+#print axioms PhaseLinking.triangleScoreTail_tendsto
+#print axioms PhaseLinking.triangleScoreTail_tendsto_all
+#print axioms PhaseLinking.triangleScoreTail_tendsto_level

@@ -9,7 +9,7 @@ open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 noncomputable section
 
-private theorem uniform_ae_interior : ∀ᵐ u ∂unitIntervalLaw, u ∈ Ioo 0 1 := by
+theorem uniform_ae_interior : ∀ᵐ u ∂unitIntervalLaw, u ∈ Ioo 0 1 := by
   unfold unitIntervalLaw
   have hn (a : ℝ) : ∀ᵐ u ∂volume.restrict (Icc (0 : ℝ) 1), u ≠ a := by
     apply ae_iff.mpr

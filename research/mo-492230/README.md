@@ -14,6 +14,16 @@ The first three probabilities are $1$, $5/6$, and $23/30$. The sequence decrease
 
 On a triangle, the optimization gives $3\cos(\delta/3)$, where $\delta\in(-\pi,\pi]$ is the closure phase. The threshold is therefore equivalent to a nonnegative closure cosine. Fix the first two channel vectors and let $r$ be the absolute value of their normalized inner product. Almost surely, the probability over the third channel is $(1+r)/2$. Averaging over $r$ gives the integral above. [Cycle optimization](PhaseLinking/Cycle.lean) · [Conditional probability](PhaseLinking/ConditionalThreshold.lean) · [Integration in the raw Gaussian model](PhaseLinking/TriangleThreshold.lean)
 
+## How the triangle score changes with sample size
+
+Write $S_m^*$ for the optimized score of the unit-weight triangle with $m$ samples per channel. For every real threshold $s$ and every $m\ge1$, $\Pr(S_{m+1}^*\ge s)\le\Pr(S_m^*\ge s)$. The proof constructs scores with the observed distributions on a common probability space. In the limit their closure angle is uniform on $(-\pi,\pi]$, so the limiting exceedance probability on the score range $3/2\le s\le3$ is
+
+$$
+\lim_{m\to\infty}\Pr(S_m^*\ge s)=\frac{3}{\pi}\arccos(s/3).
+$$
+
+The expected score decreases strictly from $\mathbb E[S_1^*]=3$ to $9\sqrt3/(2\pi)\approx2.481$. Thus even with many independent samples, pure noise produces an optimized score averaging about 82.7% of the maximum. For a limiting exceedance probability $\alpha\in[0,1]$, the threshold is $3\cos(\pi\alpha/3)$. At 5% this is approximately $2.99589$ on a scale with maximum 3. [Common probability space](PhaseLinking/TriangleScoreLaw.lean) · [Threshold probabilities](PhaseLinking/TriangleScoreTails.lean) · [Expected score](PhaseLinking/TriangleScoreMean.lean)
+
 ## Expected score for general weights
 
 For any positive number of channels, any fixed nonnegative pair weights, and $m\ge2$ samples per channel, write $T$ for the total weight and $d$ for the largest sum of weights incident to one channel. Then

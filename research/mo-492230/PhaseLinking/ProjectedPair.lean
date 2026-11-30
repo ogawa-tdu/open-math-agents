@@ -98,7 +98,7 @@ theorem gaussian_pair_mixture {m : ℕ} (x y : SampleRow m) (hx : ‖x‖ = 1) (
   funext z
   simp [PiLp.inner_apply, Fin.sum_univ_three, firstMix, secondMix, mul_comm]
 
-private theorem scalar_ae_ne_zero : ∀ᵐ z ∂stdGaussian ℂ, z ≠ 0 := by
+theorem scalar_ae_ne_zero : ∀ᵐ z ∂stdGaussian ℂ, z ≠ 0 := by
   have hp : MeasurePreserving (fun z : ℂ => ‖z‖^2 / 2) (stdGaussian ℂ) (expMeasure 1) :=
     ⟨by fun_prop, half_sq_norm_stdGaussian⟩
   have h : ∀ᵐ z ∂stdGaussian ℂ, 0 < ‖z‖^2 / 2 :=
