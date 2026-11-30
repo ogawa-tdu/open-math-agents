@@ -487,80 +487,6 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
   have h : exterior n∈([2,3,4] : List ℕ) := by simp [exterior]; omega
   exact Bool.noConfusion (L.fits.symm.trans (fixed_exterior_gain_gap h hw L.allowed L.lower L.upper))
 
-private theorem five_cut_arithmetic {p : ℕ}
-    (h : (2^69*3967)*((p+1)*shiftedProduct [31,8191,16381,7933,63463])
-      ≤ 2*(65537^5*(p*([31,8191,16381,7933,63463] : List ℕ).prod))) : 292897<p := by
-  norm_num [shiftedProduct] at h
-  omega
-
-private theorem clear_gain_bound {a b c d : ℕ}
-    (pos : 0<b*d) (h : (↑a : ℚ≥0)*↑c/(↑b*↑d) ≤ 2) : a*c≤2*(b*d) := by
-  have hz : (0:ℚ≥0)<↑b*↑d := by exact_mod_cast pos
-  exact_mod_cast (div_le_iff₀ hz).mp h
-
-set_option maxRecDepth 16000 in
-/-- At exterior supply five every extra exterior simple prime exceeds 292897. -/
-theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
-    (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
-    (hw : w∈([20809,21031,22531,23011,24391] : List ℕ))
-    (oddR : Odd (n.factorization 3967)) (sm : ∀ q∈31::compulsoryGroups.flatten, q∈simple n)
-    (five : exterior n=5) (ps : p∈simple n) (out : p∉inside n 65537)
-    (other : p∉([31,8191,16381,7933,63463] : List ℕ)) : 292897<p := by
-  classical
-  let O := [31,8191,16381,7933,63463]
-  let S := insert 65537 (inside n 65537)
-  obtain ⟨L⟩ := actual_ledger c hs hw oddR sm
-  obtain ⟨_,B,i,j,groups⟩ := fixed_small_exterior_unique
-    (show exterior n∈([2,3,4,5] : List ℕ) by simp [five]) hw L.allowed L.lower L.upper L.fits
-  have ratio := L.ratio
-  rw [five,B,i,j] at ratio
-  simp only [pow_one,pow_zero,mul_one] at ratio
-  have smallO : ∀ q∈O, q∈31::compulsoryGroups.flatten ∧
-      q∉([[3,5,19,607,19423],[7,223]] : List (List ℕ)).flatten ∧ q≠65537 := by
-    intro q hq
-    simp only [O,List.mem_cons,List.not_mem_nil,or_false] at hq
-    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide
-  have dis : Disjoint S (p::O).toFinset := Finset.disjoint_left.mpr (by
-    intro q qi ql
-    rcases List.mem_cons.mp (List.mem_toFinset.mp ql) with rfl | qo
-    · rcases Finset.mem_insert.mp qi with pe | pi
-      · have rep := ((hs 65537).mp (by simp)).2.2
-        have pp := ((hs 65537).mp (by simp)).1
-        have v := (pp.pow_dvd_iff_le_factorization (candidate_data c).1.2.ne').mp rep
-        have one := (mem_simple ps).2.2
-        rw [pe] at one
-        omega
-      · exact out pi
-    · obtain ⟨pf,notin,ne⟩ := smallO q qo
-      rcases Finset.mem_insert.mp qi with eq | pt
-      · exact ne eq
-      · have mem := (L.membership q).mpr ⟨pf,pt⟩
-        rw [groups] at mem
-        exact notin mem)
-  have simpleO : ∀ q∈p::O, q∈simple n := by
-    intro q h
-    rcases List.mem_cons.mp h with rfl | qo
-    · exact ps
-    · exact sm q (smallO q qo).1
-  have si : S⊆n.primeFactors := by
-    apply Finset.insert_subset
-    · obtain ⟨pp,_,sq⟩ := (hs 65537).mp (by simp)
-      exact Nat.mem_primeFactors.mpr ⟨pp,(dvd_pow_self 65537 (by decide : 2≠0)).trans sq,
-        (candidate_data c).1.2.ne'⟩
-    · exact fun q h => (mem_simple (simpleVisits_subset n 65537 h)).1
-  have subset : S∪(p::O).toFinset⊆n.primeFactors := Finset.union_subset si
-    (fun q h => (mem_simple (simpleO q (List.mem_toFinset.mp h))).1)
-  have bound := (gain_monotone subset (Finset.Subset.refl _)).trans_eq (total_gain (candidate_data c).1)
-  change (∏ q∈S∪(p::O).toFinset,weight n q)≤2 at bound
-  rw [Finset.prod_union dis] at bound
-  change gain n S*gain n (p::O).toFinset≤2 at bound
-  rw [ratio,list_gain (p::O) (List.nodup_cons.mpr ⟨other,by decide⟩) simpleO,div_mul_div_comm] at bound
-  have ppos := (Nat.prime_of_mem_primeFactors (mem_simple ps).1).pos
-  have op : 0<O.prod := by decide
-  have pos : 0<(65537^5)*(p::O).prod :=
-    Nat.mul_pos (by decide : 0<(65537:ℕ)^5) (Nat.mul_pos ppos op)
-  exact five_cut_arithmetic (clear_gain_bound pos bound)
-
 private theorem fixed_simple_data {n : ℕ} (c : n∈candidates)
     (extra : ({7933,8191,16381,19423,63463} : Finset ℕ) ⊆ simple n) :
     Odd (n.factorization 3967) ∧ ∀ p∈31::compulsoryGroups.flatten, p∈simple n := by
@@ -591,31 +517,30 @@ theorem layer_four_external_simple_four {n m w : ℕ} (c : n∈candidates)
   omega
 
 
-set_option maxRecDepth 16000 in
-set_option maxHeartbeats 1000000 in
-/-- One and the same supplier is exterior and above the square of the seed.
-The low-height support screen is an explicit input from the fixed-window analysis. -/
-theorem large_exterior_of_low_screen {n m w : ℕ} (c : n∈candidates)
+/-- The binary row contributes one and the four possible low exterior primes
+contribute at most four. All further exterior units are high. -/
+theorem exterior_le_high_mass_add_five {n m w : ℕ} (c : n∈candidates)
     (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
     (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
     (hw : w∈([20809,21031,22531,23011,24391] : List ℕ))
-    (extra : ({7933,8191,16381,19423,63463} : Finset ℕ) ⊆ simple n)
     (screen : ∀ p∈simple n, p≤65537^2 → 65537∣p+1 →
       p∈({262147,1073758207,4159764463,4295032831} : Finset ℕ)) :
-    ∃ p∈simple n, p∉inside n 65537 ∧ 65537^2<p ∧ 65537∣p+1 := by
+    exterior n ≤ (∑ p∈(simple n \ inside n 65537).filter (fun p => 65537^2<p),k 65537 p)+5 := by
   classical
   let T := inside n 65537
   let E := simple n \ T
-  let D := E.filter (fun p => 0<k 65537 p)
+  let V := E.filter (fun p => 65537^2<p)
+  let L := E \ V
+  let D := L.filter (fun p => 0<k 65537 p)
   let W : Finset ℕ := {262147,1073758207,4159764463,4295032831}
   have zp := ((hs 65537).mp (by simp)).1
-  by_contra no
   have data (p : ℕ) (hp : p∈D) : p∈W ∧ k 65537 p=1 := by
-    obtain ⟨pe,hit⟩ := Finset.mem_filter.mp hp
-    obtain ⟨ps,po⟩ := Finset.mem_sdiff.mp pe
+    obtain ⟨pl,hit⟩ := Finset.mem_filter.mp hp
+    obtain ⟨pe,pv⟩ := Finset.mem_sdiff.mp pl
+    have ps := (Finset.mem_sdiff.mp pe).1
+    have low : p≤65537^2 := le_of_not_gt (fun high => pv (Finset.mem_filter.mpr ⟨pe,high⟩))
     have dv := (zp.pow_dvd_iff_le_factorization (by omega : p+1≠0)).mpr (show 1≤k 65537 p from hit)
     rw [pow_one] at dv
-    have low : p≤65537^2 := le_of_not_gt (fun high => no ⟨p,ps,po,high,dv⟩)
     have listed := screen p ps low dv
     refine ⟨listed,?_⟩
     have below : p+1<65537^2 := by
@@ -624,33 +549,25 @@ theorem large_exterior_of_low_screen {n m w : ℕ} (c : n∈candidates)
     by_contra! notOne
     have sq := (zp.pow_dvd_iff_le_factorization (by omega : p+1≠0)).mpr (show 2≤k 65537 p by omega)
     exact below.not_ge (Nat.le_of_dvd (Nat.succ_pos _) sq)
-  have sub : D⊆W := fun p hp => (data p hp).1
-  have eq : (∑ p∈E,k 65537 p)=D.card := by
-    have same : (∑ p∈D,k 65537 p)=∑ p∈E,k 65537 p := by
-      apply Finset.sum_subset (Finset.filter_subset _ _)
-      intro p pe miss
-      by_contra! nz
-      exact miss (Finset.mem_filter.mpr ⟨pe,by omega⟩)
+  have same : (∑ p∈D,k 65537 p)=∑ p∈L,k 65537 p := by
+    apply Finset.sum_subset (Finset.filter_subset _ _)
+    intro p pl miss
+    by_contra! nz
+    exact miss (Finset.mem_filter.mpr ⟨pl,by omega⟩)
+  have lowMass : (∑ p∈L,k 65537 p)≤4 := by
     rw [←same]
     calc
       _ = ∑ _p∈D,(1:ℕ) := Finset.sum_congr rfl (fun p hp => (data p hp).2)
       _ = D.card := by simp
-  have four := layer_four_external_simple_four c ha hm hs hw extra
-  change 4≤∑ p∈E,k 65537 p at four
-  rw [eq] at four
-  have wc : W.card=4 := by decide
-  have all : D=W := Finset.eq_of_subset_of_card_le sub (by rw [wc]; exact four)
-  have ext : exterior n=5 := by
-    have bal := Erdos1052LayerCuts.layer_four_simple_balance c ha hm hs hw
-    change (∑ p∈simple n,k 65537 p)+1=n.factorization 65537 at bal
-    have split := Finset.sum_sdiff (simpleVisits_subset n 65537) (f:=k 65537)
-    change (∑ p∈E,k 65537 p)+(∑ p∈T,k 65537 p)=_ at split
-    change n.factorization 65537-(∑ p∈T,k 65537 p)=5
-    rw [all,wc] at eq
-    omega
-  have bad : 262147∈D := by rw [all]; decide
-  obtain ⟨ps,po⟩ := Finset.mem_sdiff.mp (Finset.mem_filter.mp bad).1
-  obtain ⟨oddR,sm⟩ := fixed_simple_data c extra
-  exact (by decide : ¬292897<262147) (five_exterior_prime_cut c hs hw oddR sm ext ps po (by decide))
+      _ ≤ W.card := Finset.card_le_card (fun p hp => (data p hp).1)
+      _ = 4 := by decide
+  have heightSplit := Finset.sum_sdiff (Finset.filter_subset (fun p => 65537^2<p) E) (f:=k 65537)
+  change (∑ p∈L,k 65537 p)+(∑ p∈V,k 65537 p)=∑ p∈E,k 65537 p at heightSplit
+  have forestSplit := Finset.sum_sdiff (simpleVisits_subset n 65537) (f:=k 65537)
+  change (∑ p∈E,k 65537 p)+(∑ p∈T,k 65537 p)=∑ p∈simple n,k 65537 p at forestSplit
+  have bal := Erdos1052LayerCuts.layer_four_simple_balance c ha hm hs hw
+  change (∑ p∈simple n,k 65537 p)+1=n.factorization 65537 at bal
+  change n.factorization 65537-(∑ p∈T,k 65537 p)≤(∑ p∈V,k 65537 p)+5
+  omega
 
 end Erdos1052FixedForestGain
