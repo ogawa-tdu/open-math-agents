@@ -38,6 +38,10 @@ The strict inequality follows from $z^{-K}+(1+1/u)/(z-1)<1$ for $z\ge5$, $K,h\ge
 
 For the exceptional seed $z\equiv2\pmod3$, odd $h$ makes $2z^h-1>3$ divisible by three. Thus **every cut with odd minimum has $K+h<g$**. For $z=65537$ this also holds when $h\equiv4\pmod6$, since $65537\equiv3\pmod7$ and $2\cdot3^4\equiv1\pmod7$. For example $h=32$ is also excluded from equality by $191\mid 2\cdot65537^{32}-1$. None of these conclusions requires a bound on the number of selected primes.
 
+There is a concrete limit to excluding even $h$ by primality. For $z=65537$ and $h=128$, **$P=2z^{128}-1$ is prime** (2050 bits). This assertion concerns a possible leaf value; membership in a candidate tree would still have to be proved.
+
+Here is a short deterministic certificate. In $(\mathbb Z/P\mathbb Z)[T]/(T^2-5T+1)$, the [integer calculation](seed_leaf_certificate.py) checks $T^{P+1}=1$, as well as $\gcd(P,A-1,B)=1$ for $A+BT=T^{(P+1)/z}$, and $\gcd(P,21)=1$. For every prime $r\mid P$, the quadratic algebra modulo $r$ is either a quadratic field or a product of two prime fields, since its discriminant is 21. Its unit $T$ has order dividing $r^2-1$. The two power checks show that this order divides $P+1=2z^{128}$ and does not divide $(P+1)/z$, so it is divisible by $z^{128}$. As $z$ is an odd prime, $z^{128}$ divides one of $r-1,r+1$. Thus $r\ge z^{128}-1>\sqrt P$, excluding a composite $P$. This certificate uses exact integer arithmetic outside Lean.
+
 ## A common external root
 
 Let $X=b^e$, with $b\ne z$ a terminal base. Choose any nonempty set of positive simple suppliers in its tree, and credit each with any positive integer $j_p\le v_z(p+1)$. Put $K=\sum j_p$ and $h=\min j_p$. For positive $u$ write $d_u(N)$ for the least absolute value of a **nonzero** integer congruent to $N\bmod u$.
