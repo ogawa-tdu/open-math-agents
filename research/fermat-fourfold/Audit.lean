@@ -1,4 +1,5 @@
 import HodgeFermatCriterion
+import HodgeFermatGeometricDegree
 import HodgeFermatPlaneIntersections
 import HodgeFermatIntersectionDimension
 
@@ -38,3 +39,33 @@ import HodgeFermatIntersectionDimension
 #print axioms OMA.FermatFourfold.hodge_cycle_support_of_kernel
 #print axioms OMA.FermatFourfold.tableDegree_plane
 #print axioms OMA.FermatFourfold.yangYuDifferenceBasis_apply
+#print axioms OMA.HodgeFourCycles.homotopy_bounds_push_sub
+#print axioms OMA.HodgeFourCycles.moveFourHomology_homotopy
+#print axioms OMA.FermatFourfold.PlaneData.homotopyToCoordinate
+#print axioms OMA.FermatFourfold.coordinateEmbedding_homotopic_standard
+#print axioms OMA.ProjectiveDegreeFour.standardInclusion_surjective
+#print axioms OMA.ProjectiveDegreeFour.standardClass_generates
+#print axioms OMA.ProjectiveDegreeFour.standardClass_ne_zero
+#print axioms OMA.ProjectiveDegreeFour.ambientDegree_standard
+#print axioms OMA.ProjectiveAmbientFrames.exists_simplexFrame
+#print axioms OMA.Chern.ambientHyperplaneCochain_closed
+#print axioms OMA.ProjectivePlaneDegree.cupTwoCocycle_apply
+#print axioms OMA.ProjectivePlaneDegree.kronecker_cup_eq_cap
+#print axioms OMA.ProjectivePlaneDegree.cupSquareDegree_move
+#print axioms OMA.ProjectivePlaneDegree.chernSquareDegree_independent
+#print axioms OMA.ProjectivePlaneDegree.hyperplaneSquareDegree_named
+#print axioms OMA.ProjectiveDegreeFour.compatible_hyperplane
+#print axioms OMA.ProjectiveDegreeFour.geometricHyperplane_square
+#print axioms OMA.ProjectiveDegreeFour.chernSquare_eq_ambientDegree
+#print axioms OMA.FermatFourfold.cubicHyperplane_square
+#print axioms OMA.FermatFourfold.PlaneData.ambient_class
+#print axioms OMA.FermatFourfold.PlaneData.geometricDegree_one
+#print axioms OMA.FermatFourfold.PlaneData.cubicClass_ne_zero
+#print axioms OMA.FermatFourfold.PlaneData.inclusion_injective
+#print axioms OMA.FermatFourfold.geometricDegree_surjective
+#print axioms OMA.FermatFourfold.ker_geometricDegree
+#print axioms OMA.FermatFourfold.geometricDegree_yangYu
+#print axioms OMA.FermatFourfold.geometricDegree_combination
+#print axioms OMA.FermatFourfold.yangYu_difference_degree_zero
+#print axioms OMA.FermatFourfold.yangYu_difference_span
+#print axioms OMA.FermatFourfold.tableDegree_eq_geometricDegree_on_planes
