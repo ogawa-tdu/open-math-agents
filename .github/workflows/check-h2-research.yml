@@ -118,6 +118,7 @@ jobs:
             for decl in [``Erdos1052LayerCuts.forbidden_multiplier,
                          ``Erdos1052LayerCuts.layer_four_multiplier_gap,
                          ``Erdos1052LayerCuts.binary_tail_prime,
+                         ``Erdos1052LayerCuts.binary_root_budget,
                          ``Erdos1052LayerCuts.binary_multiplier_no_common_prime,
                          ``Erdos1052SupplierConcentration.visit_row,
                          ``Erdos1052SupplierConcentration.candidate_layer_inside_strict_half,

@@ -1,14 +1,14 @@
-"""Verify the quadratic-order certificate in supplier_groups.md for h = 128."""
+"""Quadratic-order certificates for the two explicit fixed-layer primes."""
 
-from math import gcd
+from math import factorial, gcd
 
 
-def root_power(exponent, modulus):
-    """Power of T represented in the basis (1, T), with T*T = 5*T - 1."""
+def root_power(exponent, modulus, trace=5):
+    """Compute T**exponent in (Z/modulus)[T]/(T*T - trace*T + 1)."""
     def multiply(left, right):
         a, b = left
         c, d = right
-        return ((a*c - b*d) % modulus, (a*d + b*c + 5*b*d) % modulus)
+        return ((a*c - b*d) % modulus, (a*d + b*c + trace*b*d) % modulus)
 
     result = (1, 0)
     base = (0, 1)
@@ -20,13 +20,28 @@ def root_power(exponent, modulus):
     return result
 
 
-if __name__ == "__main__":
+def verify_prime(n, trace):
+    """Certify n using the 65537-primary part of the quadratic element's order."""
     z = 65537
     h = 128
-    n = 2*z**h - 1
-    assert gcd(21, n) == 1
-    assert root_power(n + 1, n) == (1, 0)
-    a, b = root_power((n + 1) // z, n)
+    assert (n + 1) % z**h == 0 and (n + 1) % z**(h+1) != 0
+    assert gcd(trace**2 - 4, n) == 1
+    assert root_power(n + 1, n, trace) == (1, 0)
+    a, b = root_power((n + 1) // z, n, trace)
     assert gcd(n, gcd(a - 1, b)) == 1
     assert (z**h - 1)**2 > n
-    print(f"Verified certificate for 2*{z}^{h}-1 ({n.bit_length()} bits).")
+
+
+if __name__ == "__main__":
+    z = 65537
+    leaf = 2*z**128 - 1
+    verify_prime(leaf, 5)
+    print(f"Verified internal leaf prime ({leaf.bit_length()} bits).")
+
+    cofactor = 2 * 3967**12 * 22531**24 * (2**107 - 1) * (2**127 - 1)
+    p = cofactor*z**128 - 1
+    verify_prime(p, 3)
+    d, remainder = divmod(p - 1, 192)
+    assert remainder == 0 and d > 1 and gcd(d, factorial(96)) == 1
+    assert pow(65536, d, p) == p - 1
+    print(f"Verified binary root prime ({p.bit_length()} bits) and multiplier.")

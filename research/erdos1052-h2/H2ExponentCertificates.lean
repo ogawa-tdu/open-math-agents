@@ -41,6 +41,12 @@ private theorem modularPower_cast (p fuel x e : ℕ) (bound : e < 2^fuel) :
         congr 1
         omega
 
+/-- Interpret the checked modular squaring result as a natural-number congruence. -/
+theorem modularPower_modEq (p fuel x e : ℕ) (bound : e < 2^fuel) :
+    modularPower p fuel x e ≡ x^e [MOD p] :=
+  (ZMod.natCast_eq_natCast_iff _ _ _).mp (by
+    simpa only [Nat.cast_pow] using modularPower_cast p fuel x e bound)
+
 private theorem modularPower_eq_one_iff (p f x e : ℕ) (hp : 1 < p) (bound : e < 2^f) :
     modularPower p f x e = 1 ↔ (x : ZMod p)^e = 1 := by
   rw [←modularPower_cast p f x e bound]

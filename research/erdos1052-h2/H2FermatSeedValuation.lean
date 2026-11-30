@@ -1,3 +1,4 @@
+import H2ExponentCertificates
 import H2MixedExponentSixteen
 import H2SeedForest
 import PairModThree
@@ -7,7 +8,7 @@ import Mathlib.NumberTheory.Fermat
 /-! Valuations at the exceptional prime in the binary and fixed-seed rows. -/
 namespace Erdos1052LayerCuts
 open Erdos1052H2Supply Erdos1052H2Supply.Support Erdos1052H2PairModThree
-open Erdos1052H2Audit Erdos1052H2SeedForest
+open Erdos1052H2Audit Erdos1052H2SeedForest Erdos1052H2ExponentCert
 
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6000
@@ -34,17 +35,20 @@ private theorem five_lt_layer_factor {t p : ℕ} (ht : 1<t) (hp : p.Prime)
 private def oddExponent (p : ℕ) := (p-1) / Nat.gcd (p-1) 65536
 
 private def oddOrderTest (p : ℕ) := decide
-  (Odd (oddExponent p) ∧ ¬p ∣ 2 ∧ 65536^(oddExponent p) ≡ 1 [MOD p])
+  (Odd (oddExponent p) ∧ ¬p ∣ 2 ∧ oddExponent p < 2^16 ∧
+    modularPower p 16 65536 (oddExponent p) = 1)
 
 private theorem nonseed_orders :
     (3967 :: Erdos1052MixedCandidates.survivors).all oddOrderTest = true := by decide +kernel
 
 private theorem nonseed_misses_binary {p a : ℕ} (mem : p ∈ 3967 :: Erdos1052MixedCandidates.survivors)
     (ha : 16 ∣ a) : ¬p ∣ 2^a+1 := by
-  obtain ⟨odd,noTwo,one⟩ := of_decide_eq_true (List.all_eq_true.mp nonseed_orders p mem)
+  obtain ⟨odd,noTwo,bound,checked⟩ := of_decide_eq_true (List.all_eq_true.mp nonseed_orders p mem)
   obtain ⟨b,rfl⟩ := ha
   intro hit
   let o := oddExponent p
+  have one : 65536^o ≡ 1 [MOD p] := by
+    simpa only [o,checked] using (modularPower_modEq p 16 65536 _ bound).symm
   have raised : p ∣ (2^(16*b))^o+1 :=
     hit.trans (by simpa [o] using odd.nat_add_dvd_pow_add_pow (2^(16*b)) 1)
   have eq : (2^(16*b))^o = (65536^o)^b := by
@@ -128,6 +132,7 @@ theorem candidate_layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 
     have p2 : p≠2 := by
       rintro rfl
       have even := dvd_pow_self 2 pos.ne'
+      clear * - even pd
       omega
     have pout : p ∉ S := by
       rw [eq]

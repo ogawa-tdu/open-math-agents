@@ -1,0 +1,79 @@
+# Divisors of the binary multiplier
+
+Write $a=v_2(n)=2^t m$ with $m$ odd and $B=2^{2^t}$. In the H2 candidate set $16\mid a$, so $t\ge4$. The exceptional prime $z\equiv2\pmod3$ divides $F_t=B+1$.
+
+## All the primes in the moving part are new
+
+Let $D=(B^m+1)/(B+1)$. Every prime factor of $D$ is an odd simple prime of the candidate, occurs exactly once in $D$, and does not divide $F_t$. Moreover $\gcd(m,B^m+1)=1$. This holds for all actual layers, even if the Fermat number is composite.
+
+The 125 possible repeated bases $w$ before specializing the layer, and the base 3967, all pass the same order test. For each $b$ take the odd part $u$ of $b-1$; $65536^u\equiv1\pmod b$. Since $16\mid a$, none can divide $2^a+1$: raising $2^a\equiv-1$ to the odd power $u$ would give both $1$ and $-1$. Every remaining nonseed prime in the binary row is simple and its exponent in that row is at most one by the unitary product. The [stable binary valuation](seed_valuation.md) places all copies of $z$ in $F_t$, which gives the assertion about $D$.
+
+Suppose $p\mid m$ also divides the binary row. The stable valuation theorem excludes $p=z$. Write $x=B^{m/p}$. In the prime field $x^p=x$, so $p\mid x+1$. Lifting the exponent now gives $v_p(x^p+1)=v_p(x+1)+1\ge2$, contradicting simplicity. [Lean proofs for the whole candidate set](../H2MultiplierDivisors.lean)
+
+For each $d\mid m$, $d>1$, the cyclotomic component $\Phi_{2d}(B)$ is greater than one. The identity $B^m+1=\prod_{d\mid m}\Phi_{2d}(B)$ and squarefreeness show that its primes and those of every other component are disjoint. Each prime $p$ in this component has $\operatorname{ord}_p(B)=2d$: since $p\nmid 2d$, $X^{2d}-1$ is separable modulo $p$, and its cyclotomic factors have disjoint roots. It follows that $\operatorname{ord}_p(2)=2^{t+1}d$. Thus there are at least $\tau(m)-1$ distinct simple binary roots, with one nonempty group of exact order for **each** nontrivial divisor. This elementary consequence holds for every divisor of an actual multiplier. [Earlier count using a primitive root for the largest index](primitive_children.md)
+
+### How much the binary roots can contribute to the abundancy product
+
+Put $b=2^t$. In the component indexed by $d$, every prime is $1\bmod 2bd$ by its exact order (also for $d=1$). The component has at most $bd$ distinct primes because it divides $2^{bd}+1<2^{bd+1}$. The $j$-th smallest of them is at least $2bdj+1$. Consequently the whole component satisfies
+$$
+ \sum_{p\mid\Phi_{2d}(2^b)}\log(1+1/p)
+ \le \frac{1+\log(bd)}{2bd}.
+$$
+For a prime multiplier $m\to\infty$ at fixed $t$, all moving binary roots together therefore contribute a factor tending to one in the unitary abundancy product. The explicit log bound is $(1+\log(16m))/(32m)$ at $t=4$. Descendants of those roots can still contribute.
+
+More generally let $r$ bound the number of distinct prime factors of $m$, and $\ell$ be its least prime factor if $m>1$. Write $A=\prod_{p\mid m}(1-1/p)^{-1}$. Summing the geometric series and its first moment bounds the sum of the displayed log estimates for $d>1$ by
+$$
+ \frac{(1+\log b)(A-1)+A\sum_{p\mid m}\log(p)/(p-1)}{2b}.
+$$
+Here $A\le(1-1/\ell)^{-r}$ and the final sum is at most $r\log(\ell)/(\ell-1)$. Thus the same conclusion holds for fixed $t$ whenever $r$ is bounded and $\ell\to\infty$, even if the exponents in $m$ grow. Including $d=1$ also gives an $O_r((1+\log b)/b)$ log bound for the full binary prime support when $t\to\infty$, uniformly in $m$. Using $1+1/p$ upper-bounds the true factor even for a repeated seed. The estimates use only the direct binary roots.
+
+## The fixed layer has no prime multiplier factor below 97
+
+For $t=4$ the seed is $z=65537$. If $d\mid m$, then $m/d$ is odd, so $65536^d+1$ divides $2^a+1$ and divides $2n$. A divisor $q\equiv2\pmod3$ of the former, coprime to $10z$, would have a prime factor two modulo three other than $2,5,z$, impossible in the H2 support. This test does not require primality of $q$. In the remaining rows a certified large simple prime $P$ divides $65536^d+1$ and $P+1$ contains a forbidden factor or one already fully used in the unitary product.
+
+| Test | Odd primes $d$ excluded as divisors of every multiplier |
+| --- | --- |
+| A factor two modulo three | 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 61, 67, 71, 73 |
+| A forbidden factor of a simple prime's shift | 3, 5, 59, 79, 83, 89 |
+
+For example $449\mid65536^7+1$, and $449\equiv2\pmod3$. For $d=3$, the simple prime $22253377$ divides $65536^3+1$ and $7\mid22253378$, which conflicts with the existing owner of 7. The factor data were located using the Cunningham Project's base-two plus tables. The divisibilities, all six required primality certificates, the shifts and completeness for primes below 97 are checked by Lean, using the repository's existing Lucas checker. [Cunningham tables](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126.txt) · [Lean certificates and `layer_four_multiplier_rough`](../H2MultiplierDivisors.lean)
+
+Consequently $m=1$ or $m\ge97$, so $a=16$ or $a\ge1552$. If $m$ is composite then $m\ge97^2$ and $a\ge150544$. Among positive odd integers, the fraction surviving just these tests is exactly $\prod_{3\le p<97}(1-1/p)=0.24314119\ldots$, with the product over primes. It is an upper bound on the upper density of actual multipliers, not an estimate for their frequency.
+
+## What bounded seed exponent buys
+
+Let $K_d$ be the sum of $v_z(p+1)$ over the simple binary roots in the component indexed by $d>1$. In every layer
+$$
+ v_z(F_t)+\sum_{d\mid m,\ d>1} K_d\le g=v_z(n).
+$$
+This follows by retaining the binary row and the distinct simple root rows in the global valuation sum. The finite-set version is the Lean lemma `binary_root_budget`. At $t=4$, $v_z(F_4)=1$. Also each such root is $1\bmod 32$ and $1\bmod3$ (the only possible nontrivial exception to the latter is the seed, which is absent from $D$). Its odd half-shift is $1\bmod3$ and has no prime $2\bmod3$ other than $z$: the factor 5 is already used by the row of 19. Therefore $v_z(p+1)$ is even. At most $\lfloor(g-1)/2\rfloor$ noninitial components can contain a direct root supplying $z$.
+
+There is also a bound for *all descendants* of these components. Different simple roots and their complete subtrees have no common vertices, by uniqueness of the owner. The exact fixed-layer total across all simple rows is $g-1$, so at most $g-1$ noninitial components have any descendant or root supplying $z$. If $g$ stays bounded while $\tau(m)\to\infty$, arbitrarily many disjoint, nonempty component forests must be completely free of seed supply. When $m$ is prime, there is only one noninitial component and this argument gives no growth in their number. [Valuation balance](seed_valuation.md) · [Ownership proof](../SeedForestOwnership.lean)
+
+### A multiplier that forces at least 256 copies
+
+Write $R=3967$, $w_*=22531$, $M_j=2^j-1$ and define
+$$
+ P=2R^{12}w_*^{24}M_{107}M_{127}z^{128}-1,\qquad d=(P-1)/192.
+$$
+The 2774-bit $P$ is prime, $d$ is an integer coprime to $96!$, and $65536^d\equiv-1\pmod P$. Thus the multiples of $d$ include infinitely many odd multipliers surviving all 23 small-prime tests, for example $d^j$ for $j\ge1$. Whenever an actual fixed-layer multiplier is divisible by $d$, its binary row contains the simple root $P$. Its shift contributes exactly 128 copies of $z$, in addition to the copy in the binary row. The budget and $128\mid g$ give $g\ge256$. The same shift gives $v_{22531}(n)\ge24$, forcing $w=22531$ and then $v_w(n)\ge32$ by $16\mid v_w(n)$. These are necessary conditions on the entire family of multiples.
+
+The [deterministic Python certificate](seed_leaf_certificate.py) computes in the quadratic algebra with $T^2-3T+1=0$. For every prime $r\mid P$, the discriminant is nonzero modulo $r$, so the algebra is a field of size $r^2$ or a product of two fields of size $r$. In either case the order of $T$ divides $r^2-1$. The script verifies $T^{P+1}=1$ and that the two coefficients of $T^{(P+1)/z}-1$ have no common prime factor with $P$. Hence $z^{128}$ divides the order at each $r$. Since $z$ is odd, $z^{128}$ divides $r-1$ or $r+1$. The verified inequality $(z^{128}-1)^2>P$ implies that every prime divisor exceeds $\sqrt P$, proving primality. The same script verifies the multiplier congruence by modular exponentiation; the large certificate is external to Lean.
+
+## Excluded divisors beyond every finite sieve
+
+Fix any $t\ge2$ and any positive modulus $M$. There exist infinitely many distinct odd $d>1$ coprime to $M$ for which every odd multiplier divisible by $d$ is excluded in layer $t$. This is a paper consequence of the general Lean obstruction and the Chebotarev density theorem.
+
+Let $L$ be the product of the distinct odd prime factors of $3M$, put $A=\mathbb Q(\zeta_{2^{t+3}L})$, and choose the cyclotomic automorphism whose exponent is $1+2^{t+2}$ at the dyadic modulus and $-1$ modulo $L$. It fixes $i$ and $\sqrt 2$. The real fourth root $\alpha=\sqrt[4]2$ is not in $A$: every subfield of an abelian Galois extension is normal over $\mathbb Q$, whereas $\mathbb Q(\alpha)$ omits the nonreal conjugates of $\alpha$. Thus the automorphism lifts to $A(\alpha)$ with $\alpha\mapsto-\alpha$. This field is Galois, since it contains all four roots. Chebotarev supplies infinitely many unramified primes $q$ with that Frobenius conjugacy class. They have $v_2(q-1)=t+2$ and $q\equiv-1\pmod L$. Also $2$ is a square but not a fourth power modulo $q$: on the four fourth roots the chosen Frobenius, and hence each conjugate, has no fixed point, while it fixes the two square roots.
+
+In the cyclic prime-field group $v_2(\operatorname{ord}_q2)=t+1$. Set $d=\operatorname{ord}_q(2)/2^{t+1}$. Then $d$ is odd, $\gcd(d,M)=1$, and $q\mid B^d+1$. Choose $q>\max(F_t,5)$; it is two modulo three and coprime to $10F_t$. Hence `forbidden_multiplier` applies. Each fixed $d$ permits only finitely many $q$, which proves distinctness and unboundedness of the excluded indices. Iterating with the previous indices in the modulus gives pairwise coprime obstructions. [A. Sutherland, Chebotarev density theorem, Theorem 25.9](https://math.mit.edu/classes/18.785/2015fa/LectureNotes25.pdf)
+
+In any progression of odd multipliers, take one such obstruction for each of any prescribed number of consecutive terms, all coprime to the step and to each other. The Chinese remainder theorem makes each designated term divisible by its obstruction; the block of excluded terms then recurs periodically. Even without fixing the layer, the same holds for any positive-step arithmetic progression of binary exponents: choose a starting index so the finitely many terms are positive and lock their two-adic valuations by a power-of-two congruence on the index. A term outside $16\mid a$ is already excluded. For each remaining term use a fresh odd obstruction in its assigned layer, coprime to the step and to all previous obstructions. This gives arbitrarily long periodic blocks containing no H2 exponent in every progression. Infinite gaps of this kind do not imply finiteness or density zero.
+
+## Prescribing a seed contribution beyond any finite sieve
+
+For every $h\ge1$ and positive modulus $M$, there are infinitely many odd indices $d>1$ coprime to $M$ paired with distinct primes $q\ne z$ such that $65536^d\equiv-1\pmod q$ and $v_z(q+1)=2h$. An actual fixed-layer multiplier divisible by any such $d$ therefore needs $g\ge 1+2h$. For a family of distinct roots from these constructions whose indices all divide $m$, the costs $2h$ add. This statement prescribes a necessary cost without asserting that a multiple occurs as a candidate.
+
+Take the cyclotomic field $A$ with modulus $128\cdot9\cdot z^{2h+1} L$, where $L$ is the product of the odd primes in $M$ other than $3,z$. Specify its automorphism by the residues $65\bmod128$, $4\bmod9$, $z^{2h}-1\bmod z^{2h+1}$, and $-1\bmod L$. It fixes $i$, $\sqrt2$ and the cube roots of unity. As above, adjoining $\alpha=\sqrt[4]2$ has degree two over $A$. Adjoining $\beta=\sqrt[3]2$ has degree three: a root in $A$ would put the real cube root in $A$, impossible because $\mathbb Q(\beta)$ is nonnormal. The two extensions are linearly disjoint by their coprime degrees. Lift the specified automorphism so it sends $\alpha$ to $-\alpha$ and fixes $\beta$. The compositum is Galois over $\mathbb Q$; its chosen Frobenius acts without fixed points on the fourth roots and fixes every cube root of 2.
+
+Chebotarev now gives infinitely many $q$ with the specified residues at which 2 is a square and a cube but not a fourth power. We have $v_2(q-1)=6$, $v_3(q-1)=1$, hence $v_2(\operatorname{ord}_q 2)=5$ and $3\nmid\operatorname{ord}_q 2$. For $d=\operatorname{ord}_q(2)/32$, all other odd primes of $M$ are also absent since $q\equiv-1$ modulo each of them. This gives the desired congruence, coprimality and exact valuation. Each index admits only finitely many primes. Including earlier indices and the prime factors below 97 in each subsequent modulus gives pairwise coprime indices all surviving the small-prime tests. A bounded $g$ excludes their sufficiently costly multiples, while a prime multiplier outside these families is still possible.

@@ -6,10 +6,9 @@ namespace Erdos1052LayerCuts
 open Erdos1052H2Audit Erdos1052H2PairModThree Erdos1052H2ExponentCert
 open Erdos1052H2Supply Erdos1052H2Supply.Support Erdos1052H2SeedForest
 
-/-- Each odd divisor of the multiplier forces its entire binary row. -/
-theorem LayerSupport.divisor_row {n t m d : ℕ} (s : LayerSupport n t)
-    (ha : padicValNat 2 n = 2^t*m) (hm : Odd m) (dm : d ∣ m) :
-    2^(2^t*d)+1 ∣ 2*n := by
+/-- Each odd divisor of a multiplier contributes its complete binary shift. -/
+theorem divisor_binary_dvd {b m d : ℕ} (hm : Odd m) (dm : d ∣ m) :
+    2^(b*d)+1 ∣ 2^(b*m)+1 := by
   obtain ⟨k,hk⟩ := dm
   have ko : Odd k := by
     apply Nat.odd_iff.mpr
@@ -18,9 +17,15 @@ theorem LayerSupport.divisor_row {n t m d : ℕ} (s : LayerSupport n t)
     have em : 2 ∣ m := hk ▸ dvd_mul_of_dvd_right ek d
     obtain ⟨j,hj⟩ := hm
     omega
+  rw [hk,←Nat.mul_assoc,pow_mul]
+  simpa using ko.nat_add_dvd_pow_add_pow (2^(b*d)) 1
+
+theorem LayerSupport.divisor_row {n t m d : ℕ} (s : LayerSupport n t)
+    (ha : padicValNat 2 n = 2^t*m) (hm : Odd m) (dm : d ∣ m) :
+    2^(2^t*d)+1 ∣ 2*n := by
   apply dvd_trans _ s.binary
-  rw [ha,hk,←Nat.mul_assoc,pow_mul]
-  simpa using ko.nat_add_dvd_pow_add_pow (2^(2^t*d)) 1
+  rw [ha]
+  exact divisor_binary_dvd hm dm
 
 /-- One factor two modulo three, coprime to 10 and the Fermat layer, excludes
 every multiple of its index. The witness need not be prime. -/
@@ -98,6 +103,36 @@ theorem binary_multiplier_no_common_prime {n t m p : ℕ} (cand : n∈candidates
   have lift := padicValNat.pow_add_pow oddp dx nb oddp
   simp only [one_pow,padicValNat_self] at lift
   omega
+
+/-- Distinct simple binary roots compete for the same seed valuation. This works
+with arbitrary subcollections and includes the exact cost of the binary row itself. -/
+theorem binary_root_budget {n t m : ℕ} (cand : n∈candidates) (ht : 1<t)
+    (ha : padicValNat 2 n=2^t*m) (hm : Odd m) (s : LayerSupport n t) (T : Finset ℕ)
+    (roots : ∀ p∈T, p.Prime ∧ p≠s.seed ∧ p ∣ 2^(padicValNat 2 n)+1) :
+    padicValNat s.seed (Nat.fermatNumber t) + (∑ p∈T,(p+1).factorization s.seed) ≤
+      n.factorization s.seed := by
+  have perf := (candidate_data cand).1
+  have ps (p : ℕ) (h : p∈T) := s.simple_binary p (roots p h).1 (roots p h).2.2 (roots p h).2.1
+  have apos : 0 < n.factorization 2 := by
+    rw [Nat.factorization_def n Nat.prime_two,ha]
+    exact Nat.mul_pos (by positivity) hm.pos
+  have two := Nat.mem_primeFactors.mpr
+    ⟨Nat.prime_two,(Nat.prime_two.dvd_iff_one_le_factorization perf.2.ne').mpr apos,perf.2.ne'⟩
+  have sub : insert 2 T ⊆ n.primeFactors :=
+    Finset.insert_subset two (by intro p h; exact (mem_simple (ps p h)).1)
+  have sum := Finset.sum_le_sum_of_subset (f:=shiftWeight n s.seed) sub
+  have cost : shiftWeight n s.seed 2 = padicValNat s.seed (Nat.fermatNumber t) := by
+    rw [shiftWeight,Nat.factorization_def n Nat.prime_two,Nat.add_comm 1,
+      Nat.factorization_def _ s.seed_prime]
+    exact (candidate_binary_seed_valuation cand ht ha hm s.seed_prime s.seed_mod s.seed_dvd).2
+  have rows : (∑ p∈T,shiftWeight n s.seed p) = ∑ p∈T,(p+1).factorization s.seed := by
+    apply Finset.sum_congr rfl
+    intro p hp
+    simp only [shiftWeight,(mem_simple (ps p hp)).2.2,pow_one,Nat.add_comm 1 p]
+  have fresh : 2 ∉ T := fun h => (mem_simple (ps 2 h)).2.1 rfl
+  have ne2 : s.seed≠2 := by have := s.lower_seed; unfold lower at this; have : (2:ℕ)^3≤2^(t+2) := Nat.pow_le_pow_right (by decide) (by omega); omega
+  rwa [Finset.sum_insert fresh,cost,rows,show (∑ p∈n.primeFactors,shiftWeight n s.seed p) =
+    n.factorization s.seed from Erdos1052SeedFactors.valuation_sum perf ne2] at sum
 
 private def directFactors : List (ℕ × ℕ) := [
   (7,449),(11,5304641),(13,23877647873),(17,5441),(19,7798338113),
