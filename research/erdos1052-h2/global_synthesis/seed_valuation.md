@@ -20,6 +20,8 @@ The Lean theorem `candidate_repeated_supplier_wieferich` proves this for the nam
 
 ## An exact balance in the fixed layer
 
+The [subsequent seed-row certificates](multiplier_divisors.md#the-fixed-seed-exponent-is-a-multiple-of-8192) strengthen the divisibility to $8192\mid g$ for every fixed-layer candidate. Thus the original comparisons $g-1\ge127$ and $g-5\ge123$ below now strengthen to $g-1\ge8191$ and $g-5\ge8187$.
+
 For $t=4$ one has $F_4=z=65537$. In the [merged fixed-seed reduction, PR 92981](https://github.com/lefttosolve2/open-math-agents/pull/92981), above $a=64$ the repeated odd primes are $3967,w,65537$, the five possibilities for $w$ appear below, and $128\mid g$ where $g=v_{65537}(n)$. Let $S_1(n)$ denote the odd primes of exponent one. The balance is
 $$
  \sum_{p\in S_1(n)}v_{65537}(p+1)=g-1,\qquad

@@ -1,5 +1,7 @@
 # Supply spread across several simple primes
 
+The subsequent [fixed-seed divisibility proof](multiplier_divisors.md#the-fixed-seed-exponent-is-a-multiple-of-8192) gives $8192\mid g$. The old thresholds at $g=128$ below describe the earlier relaxation. The inequalities in $g$ continue to apply.
+
 ## At most three suppliers in the fixed layer
 
 Let $z=65537$, $g=v_z(n)$, and $a=v_2(n)=16m>64$ with $m$ odd. Then $128\mid g$ and the simple primes together supply $g-1$ copies of $z$. A supplier is counted once regardless of $k_p=v_z(p+1)$. Call it internal if it lies in the tree of $z^g+1$. At least one supplier is external. [Fixed-layer balance](seed_valuation.md)

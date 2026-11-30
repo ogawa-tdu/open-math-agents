@@ -1,5 +1,7 @@
 # How much of the seed exponent can one simple prime supply?
 
+The subsequent [fixed-seed divisibility proof](multiplier_divisors.md#the-fixed-seed-exponent-is-a-multiple-of-8192) gives $8192\mid g$. The old thresholds at $g=128$ below describe the earlier relaxation. The inequalities in $g$ continue to apply.
+
 Write $g=v_z(n)$ and $k=v_z(p+1)$ for an odd simple prime $p$. In the fixed layer $a=v_2(n)=16m$, with $m$ odd and $a>64$, the [fixed-seed balance](seed_valuation.md) gives $z=65537$, $128\mid g$ and total simple-prime supply $g-1$.
 
 ## An elementary bound in the seed tree

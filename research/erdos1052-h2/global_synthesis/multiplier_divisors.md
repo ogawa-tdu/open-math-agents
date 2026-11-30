@@ -38,7 +38,31 @@ For $t=4$ the seed is $z=65537$. If $d\mid m$, then $m/d$ is odd, so $65536^d+1$
 
 For example $449\mid65536^7+1$, and $449\equiv2\pmod3$. For $d=3$, the simple prime $22253377$ divides $65536^3+1$ and $7\mid22253378$, which conflicts with the existing owner of 7. The factor data were located using the Cunningham Project's base-two plus tables. The divisibilities, all six required primality certificates, the shifts and completeness for primes below 97 are checked by Lean, using the repository's existing Lucas checker. [Cunningham tables](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126.txt) · [Lean certificates and `layer_four_multiplier_rough`](../H2MultiplierDivisors.lean)
 
-Consequently $m=1$ or $m\ge97$, so $a=16$ or $a\ge1552$. If $m$ is composite then $m\ge97^2$ and $a\ge150544$. Among positive odd integers, the fraction surviving just these tests is exactly $\prod_{3\le p<97}(1-1/p)=0.24314119\ldots$, with the product over primes. It is an upper bound on the upper density of actual multipliers, not an estimate for their frequency.
+Consequently $m=1$ or $m\ge97$. The existing theorem `Erdos1052H2Two.binary_lower` gives $a\ge22$ from the seven compulsory simple rows, whose shifts supply 23 copies of two in $2n$. This excludes $m=1$, so **$a\ge1552$ in the entire fixed layer**. If $m$ is composite then $m\ge97^2$ and $a\ge150544$. Among positive odd integers, the fraction surviving just these tests is exactly $\prod_{3\le p<97}(1-1/p)=0.24314119\ldots$, with the product over primes. It is an upper bound on the upper density of actual multipliers, not an estimate for their frequency.
+
+## The fixed seed exponent is a multiple of 8192
+
+For every candidate with $a=16m$ and $m$ odd, one has $8192\mid g=v_{65537}(n)$. The seed divides $n$, so $g\ge8192$. This strengthens the earlier $128\mid g$. The fixed-branch balance now gives at least $8191$ units supplied by simple rows, of which at least $8187$ come from $p>65537^2$ by the existing small-supplier count. These are lower bounds on valuations counted with multiplicity.
+
+Put $z=65537$ and $j=v_2(g)$. Since $g/2^j$ is odd, $z^{2^j}+1$ divides $z^g+1$ and hence $2n$. The following factors rule out every $0\le j\le12$.
+
+| $j$ | Factor of $z^{2^j}+1$ | Obstruction |
+| ---: | ---: | --- |
+| 0 | 11 | Two modulo three |
+| 1 | 8681 | Two modulo three |
+| 2 | 17 | Two modulo three |
+| 3 | 257 | Two modulo three |
+| 4 | 4365089 | Two modulo three |
+| 5 | 1409 | Two modulo three |
+| 6 | 641 | Two modulo three |
+| 7 | 14379237889 | Its shift is divisible by 5 |
+| 8 | 2478250459649 | Two modulo three |
+| 9 | 70657 | Its shift is divisible by 7 |
+| 10 | 341114881 | Its shift is divisible by 170557441, whose shift is divisible by 11 |
+| 11 | 730882049 | Two modulo three |
+| 12 | 4513793 | Two modulo three |
+
+Every direct witness is coprime to $10z$; some prime factor two modulo three would then be absent from the candidate support. The large bases used for shifted rows are certified simple. The small prime 11 is absent, and the contributions to 5 and 7 are already exhausted. The same Lean table also excludes $j=15,17,18,20,21,23$. No factorization of a full seed row is needed. The witness for $j=8$ was found by elliptic-curve factorization; the proof checks only a modular power, residue and gcd. The theorem `layer_four_seed_divisibility` starts at $1\mid g$, without assuming the old lower bound or the five-base list. [Lean proof and full certificate table](../H2SeedExponentDivisors.lean) · [Exact fixed-branch balance and height count](seed_valuation.md)
 
 ## What bounded seed exponent buys
 
@@ -50,13 +74,13 @@ This follows by retaining the binary row and the distinct simple root rows in th
 
 There is also a bound for *all descendants* of these components. Different simple roots and their complete subtrees have no common vertices, by uniqueness of the owner. The exact fixed-layer total across all simple rows is $g-1$, so at most $g-1$ noninitial components have any descendant or root supplying $z$. If $g$ stays bounded while $\tau(m)\to\infty$, arbitrarily many disjoint, nonempty component forests must be completely free of seed supply. When $m$ is prime, there is only one noninitial component and this argument gives no growth in their number. [Valuation balance](seed_valuation.md) · [Ownership proof](../SeedForestOwnership.lean)
 
-### A multiplier that forces at least 256 copies
+### A multiplier that forces a particular repeated base
 
 Write $R=3967$, $w_*=22531$, $M_j=2^j-1$ and define
 $$
  P=2R^{12}w_*^{24}M_{107}M_{127}z^{128}-1,\qquad d=(P-1)/192.
 $$
-The 2774-bit $P$ is prime, $d$ is an integer coprime to $96!$, and $65536^d\equiv-1\pmod P$. Thus the multiples of $d$ include infinitely many odd multipliers surviving all 23 small-prime tests, for example $d^j$ for $j\ge1$. Whenever an actual fixed-layer multiplier is divisible by $d$, its binary row contains the simple root $P$. Its shift contributes exactly 128 copies of $z$, in addition to the copy in the binary row. The budget and $128\mid g$ give $g\ge256$. The same shift gives $v_{22531}(n)\ge24$, forcing $w=22531$ and then $v_w(n)\ge32$ by $16\mid v_w(n)$. These are necessary conditions on the entire family of multiples.
+The 2774-bit $P$ is prime, $d$ is an integer coprime to $96!$, and $65536^d\equiv-1\pmod P$. Thus the multiples of $d$ include infinitely many odd multipliers surviving all 23 small-prime tests, for example $d^j$ for $j\ge1$. Whenever an actual fixed-layer multiplier is divisible by $d$, its binary row contains the simple root $P$. Its shift contributes exactly 128 copies of $z$, in addition to the copy in the binary row. The budget gives $g\ge129$, which is subsumed by the independent universal divisibility by 8192 above. The same shift gives $v_{22531}(n)\ge24$, forcing $w=22531$ and then $v_w(n)\ge32$ by $16\mid v_w(n)$. These are necessary conditions on the entire family of multiples.
 
 The [deterministic Python certificate](seed_leaf_certificate.py) computes in the quadratic algebra with $T^2-3T+1=0$. For every prime $r\mid P$, the discriminant is nonzero modulo $r$, so the algebra is a field of size $r^2$ or a product of two fields of size $r$. In either case the order of $T$ divides $r^2-1$. The script verifies $T^{P+1}=1$ and that the two coefficients of $T^{(P+1)/z}-1$ have no common prime factor with $P$. Hence $z^{128}$ divides the order at each $r$. Since $z$ is odd, $z^{128}$ divides $r-1$ or $r+1$. The verified inequality $(z^{128}-1)^2>P$ implies that every prime divisor exceeds $\sqrt P$, proving primality. The same script verifies the multiplier congruence by modular exponentiation; the large certificate is external to Lean.
 
@@ -134,11 +158,13 @@ At $t=4$, take a squarefree divisor $d>1$ of $m$ whose component spends neither 
 $$
  k\ge8192\quad\text{or}\quad (k=1\ \text{and}\ \omega(d)\ \text{is even}).
 $$
-Thus **when $g\le8192$, every $d$ with odd $\omega(d)$ among the squarefree divisors must spend $3967$ or $w$**. This applies in particular to every prime divisor of $m$, including when $m$ itself is prime. For $m>1$, writing $r=\omega(m)$, disjointness gives the unconditional fixed-layer bound
+Thus **when $g\le8192$, every $d$ with odd $\omega(d)$ among the squarefree divisors must spend $3967$ or $w$**. By the seed divisibility, $g=8192$ is the only value in this range that can occur. This applies in particular to every prime divisor of $m$, including when $m$ itself is prime. For $m>1$, writing $r=\omega(m)$, disjointness gives the unconditional fixed-layer bound
 $$
        2^{r-1}\le e+f+\left\lfloor (g-1)/8192\right\rfloor .
 $$
 A component that spends a repeated base is counted once even if its consumption is large.
+
+One can replace $g-1$ in the count by the total seed supply in the moving binary forests. These simple vertices are all exterior to the seed tree. In the historical $H=2$ exterior-supply branch, the binary row itself consumes one of the two units, so at most one is available to these forests. Hence every odd squarefree index must spend $3967$ or $w$, and so must all but at most one of the nontrivial squarefree indices altogether, irrespective of $g$. If the exception occurs, its index has even $\omega(d)$ and it uses the unique available seed unit. [Exterior supply balance](supplier_groups.md)
 
 **Normalization.** The previous result at $s=1$ rules out $k=0$. Suppose $k\le8191$ and put $j=k-(-1)^{\omega(d)}$, so $0\le j\le8192$. By the Möbius formula $\log G_d$ differs from $j\log(1+B^{-1})$ by an integer multiple of $\log2$ and an error smaller than $B^{-2}$. The integer is zero: a negative value would give $G_d<1$ and a positive value would give $G_d\ge2\exp(-B^{-2})>31/16$. Consequently
 $$

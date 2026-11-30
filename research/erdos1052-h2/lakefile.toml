@@ -26,6 +26,7 @@ roots = [
   "H2FermatSeedValuation",
   "H2SupplierConcentration",
   "H2MultiplierDivisors",
+  "H2SeedExponentDivisors",
   "SeedForestReceiver",
   "H2SeedReceiver",
   "H2PathArithmetic",
