@@ -20,6 +20,16 @@ Here \(D\) is a squarefree product from the fixed set \(T\), disjoint from the r
 
 The list of \(w\) is fixed. For each \(t\), the number of possibilities for \(z\) is at most \(\log_2 F_t\le2^t+1\), since \(z\) is a prime divisor of \(F_t\). Sum over \(t<K\), giving \(O_{C,T}(2^K X/(\log X)^4)\). The exponents with \(t\ge K\) are multiples of \(2^K\), at most \(X/2^K+1\) in the interval. Taking \(2^K\) between \((\log X)^2\) and \(2(\log X)^2\) proves the estimate. Dyadic summation gives the density assertion. Powers of two may be added to the exceptional set at a cost of at most one per dyadic interval; this ensures existence of a primitive simple factor at every remaining sufficiently large actual exponent.
 
+## A power saving with much larger primitive factors
+
+The same argument reaches a stretched exponential size interval. Fix positive \(\gamma,\beta\) with \(3\gamma+\beta<1\). The number of distinct exponents \(a\in[X,2X)\) for which an actual candidate has a primitive simple factor satisfying both
+\[
+    \log P\le a^\gamma,\qquad W_T(P)\le a^\beta
+\]
+is \(O_{T,\gamma,\beta}(X^{(1+3\gamma+\beta)/2})\), uniformly over all layers. Each of the three base exponents in the proof is now \(O(X^\gamma)\), and \(W_T(P)\) has \(O(X^\beta)\) choices. The two contributions to the count are therefore \(O(2^K X^{3\gamma+\beta})\) and \(O(X/2^K+1)\). Balance them by choosing \(2^K\) within a factor two of \(X^{(1-3\gamma-\beta)/2}\). At any one fixed layer the stronger bound \(O_{t,T,\gamma,\beta}(X^{3\gamma+\beta})\) follows directly.
+
+For example take \(\gamma=1/6\), \(\beta=1/4\). Outside at most \(O_T(X^{7/8})\) exponent values in the interval, every primitive simple factor of an actual candidate has either \(P>\exp(a^{1/6})\) or \(W_T(P)>a^{1/4}\). The product measures immediate children on the same shifted row. It may contain a single large prime. This result puts no restriction on how many of the ordinary exponents outside the exceptional set can satisfy this alternative.
+
 ## A uniform bound on a subfamily of the fixed layer
 
 Fix \(t\), a finite set \(D_0\) of rational primes, \(C>0\), and \(0<\epsilon<1\). Let \(H\) be the part of \(a\) supported on \(D_0\), including its full prime powers. If some primitive simple factor satisfies
