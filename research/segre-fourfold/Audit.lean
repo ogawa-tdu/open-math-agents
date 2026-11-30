@@ -22,6 +22,36 @@ import HodgeLineProductCap
 import HodgeQuadraticCycle
 import HodgeQuadraticDegree
 import HodgeQuadraticBridge
+import HodgeCellularSingular
+import HodgeIntegralChains
+import HodgeIntegralSingular
+import HodgeCellularRelative
+import HodgeCellularAttachments
+import HodgeCellularDisks
+import HodgeCellularBouquet
+import HodgeCellularBoundarySphere
+import HodgeCellularCube
+import HodgeSegreCWModel
+import HodgeChernFrames
+import HodgeChernLog
+import HodgeChernCocycle
+import HodgeSimplexFrames
+import HodgeChernPlane
+import HodgeTriangleWinding
+import HodgeChernLine
+import HodgeLineBundle
+import HodgeLineBundleFrames
+import HodgeLineBundlePullback
+import HodgeLineBundleSegre
+import HodgeCellularSurfaceMap
+import HodgeChernComparison
+import HodgeSparseCellBridge
+import HodgeChernGauge
+import HodgeChernIntegral
+import HodgeCircleLifts
+import HodgeCircleCoinvariants
+import HodgeCircleHomology
+import HodgeCellularSphereHomology
 
 #print axioms OMA.SegreChains.cocycle_four_vertices
 #print axioms OMA.SegreChains.normalizationEdge
@@ -304,3 +334,257 @@ import HodgeQuadraticBridge
 #print axioms OMA.SegreAssembly.named_plane_cap
 #print axioms OMA.SegreAssembly.named_embedded_caps
 #print axioms OMA.SegreAssembly.named_surfaces_span
+#print axioms OMA.SingularComparison.sing
+#print axioms OMA.SingularComparison.coeff
+#print axioms OMA.SingularComparison.standard
+#print axioms OMA.SingularComparison.simplexEquiv
+#print axioms OMA.SingularComparison.simplexEquiv_face
+#print axioms OMA.SingularComparison.freeIso
+#print axioms OMA.SingularComparison.freeIso_single
+#print axioms OMA.SingularComparison.chainEquiv
+#print axioms OMA.SingularComparison.chainEquiv_single
+#print axioms OMA.SingularComparison.chainEquiv_boundary
+#print axioms OMA.SingularComparison.degreeFour
+#print axioms OMA.SingularComparison.cycleEquiv
+#print axioms OMA.SingularComparison.cycleEquiv_boundaries
+#print axioms OMA.SingularComparison.supportedHomologyEquiv
+#print axioms OMA.IntegralChains.ZChain
+#print axioms OMA.IntegralChains.zBoundary
+#print axioms OMA.IntegralChains.zBoundary_single
+#print axioms OMA.IntegralChains.rat
+#print axioms OMA.IntegralChains.rat_apply
+#print axioms OMA.IntegralChains.rat_single
+#print axioms OMA.IntegralChains.rat_injective
+#print axioms OMA.IntegralChains.rat_boundary
+#print axioms OMA.IntegralChains.zBoundary_boundary
+#print axioms OMA.IntegralChains.clear_denominators
+#print axioms OMA.IntegralChains.cycles4
+#print axioms OMA.IntegralChains.intBoundary4
+#print axioms OMA.IntegralChains.intH4
+#print axioms OMA.IntegralChains.ratCycle
+#print axioms OMA.IntegralChains.ratClass
+#print axioms OMA.IntegralChains.ratClass_mk
+#print axioms OMA.IntegralChains.clear_class
+#print axioms OMA.IntegralChains.rationalGenerators
+#print axioms OMA.IntegralChains.rational_onto_of_integral_span
+#print axioms OMA.IntegralChains.supported_onto_of_integral_span
+#print axioms OMA.IntegralChains.supported_onto_of_integral_equiv
+#print axioms OMA.IntegralSingular.Zcoeff
+#print axioms OMA.IntegralSingular.standardZ
+#print axioms OMA.IntegralSingular.zFreeIso
+#print axioms OMA.IntegralSingular.zFreeIso_single
+#print axioms OMA.IntegralSingular.chainEquivZ
+#print axioms OMA.IntegralSingular.chainEquivZ_single
+#print axioms OMA.IntegralSingular.chainEquivZ_boundary
+#print axioms OMA.IntegralSingular.degreeFourZ
+#print axioms OMA.IntegralSingular.cycleEquivZ
+#print axioms OMA.IntegralSingular.integralHomologyEquiv
+#print axioms OMA.SegreSkeleton.relCycles
+#print axioms OMA.SegreSkeleton.relBoundaryMap
+#print axioms OMA.SegreSkeleton.RelH4
+#print axioms OMA.SegreSkeleton.toRelCycles
+#print axioms OMA.SegreSkeleton.toRel
+#print axioms OMA.SegreSkeleton.range_inclusion_eq_ker
+#print axioms OMA.SegreSkeleton.inclusion_surjective_of_rel_zero
+#print axioms OMA.SegreSkeleton.toRel_injective_of_absolute_zero
+#print axioms OMA.SegreSkeleton.skeleton
+#print axioms OMA.SegreSkeleton.skeleton_mono
+#print axioms OMA.SegreSkeleton.skeleton_eight
+#print axioms OMA.SegreSkeleton.skeleton_zero_subsingleton
+#print axioms OMA.SegreSkeleton.supportedH4_subsingleton
+#print axioms OMA.SegreSkeleton.skeleton_zero_homology
+#print axioms OMA.SegreSkeleton.step
+#print axioms OMA.SegreSkeleton.cellular_surjection_of_relative
+#print axioms OMA.SegreSkeleton.flagMap
+#print axioms OMA.SegreSkeleton.flagMap_continuous
+#print axioms OMA.SegreSkeleton.flagMap_range_iff
+#print axioms OMA.SegreSkeleton.productDiskMap
+#print axioms OMA.SegreSkeleton.productDiskMap_continuous
+#print axioms OMA.SegreSkeleton.productDiskMap_range
+#print axioms OMA.SegreSkeleton.productDiskMap_closed
+#print axioms OMA.SegreSkeleton.skeleton_disk_cover
+#print axioms OMA.SegreSkeleton.skeleton_closed
+#print axioms OMA.SegreSkeleton.productDiskMap_boundary_iff
+#print axioms OMA.SegreSkeleton.skeleton_compact
+#print axioms OMA.SegreSkeleton.stageDisks
+#print axioms OMA.SegreSkeleton.attach
+#print axioms OMA.SegreSkeleton.attach_continuous
+#print axioms OMA.SegreSkeleton.attach_surjective
+#print axioms OMA.SegreSkeleton.attach_quotient
+#print axioms OMA.SegreSkeleton.productDiskMap_interior_unique
+#print axioms OMA.SegreSkeleton.stageDisks_injective_off_skeleton
+#print axioms OMA.CellularDisks.contractible_singular_isZero
+#print axioms OMA.CellularDisks.product_disk_contractible
+#print axioms OMA.CellularDisks.product_disk_singular_isZero
+#print axioms OMA.CellularDisks.contractible_fills
+#print axioms OMA.CellularDisks.cyclesThree
+#print axioms OMA.CellularDisks.boundaryThree
+#print axioms OMA.CellularDisks.H₃
+#print axioms OMA.CellularDisks.connecting
+#print axioms OMA.CellularDisks.product_disk_boundary_iso
+#print axioms OMA.SegreSkeleton.collapse
+#print axioms OMA.SegreSkeleton.diskBoundary
+#print axioms OMA.SegreSkeleton.oldSkeleton
+#print axioms OMA.SegreSkeleton.attachingBoundaries
+#print axioms OMA.SegreSkeleton.SkeletonQuotient
+#print axioms OMA.SegreSkeleton.DiskBouquet
+#print axioms OMA.SegreSkeleton.skeletonQuotientHomeomorph
+#print axioms OMA.SegreSkeleton.skeletonQuotientHomeomorph_cell
+#print axioms OMA.SegreSkeleton.skeletonQuotientHomeomorph_old
+#print axioms OMA.CellularDisks.unitSphere
+#print axioms OMA.CellularDisks.realSphere
+#print axioms OMA.CellularDisks.realCoordinates
+#print axioms OMA.CellularDisks.radialSphereEquiv
+#print axioms OMA.CellularDisks.productBoundary
+#print axioms OMA.CellularDisks.productBoundarySphere
+#print axioms OMA.CellularDisks.productBoundarySphere_apply
+#print axioms OMA.CellularDisks.attachingBoundarySphere
+#print axioms OMA.CellularDisks.zero_cell_boundary_empty
+#print axioms OMA.CellularDisks.cubeCoordinates
+#print axioms OMA.CellularDisks.cubeCoordinates_norm
+#print axioms OMA.SegreSkeleton.segreCW
+#print axioms OMA.SegreSkeleton.segreCW_finite
+#print axioms OMA.SegreSkeleton.segreCW_cells
+#print axioms OMA.SegreSkeleton.segreCW_sparse
+#print axioms OMA.SegreSkeleton.segreCW_closedCell
+#print axioms OMA.Chern.SimplexFrame
+#print axioms OMA.Chern.SimplexFrame.pull
+#print axioms OMA.Chern.frameRatio
+#print axioms OMA.Chern.frameRatio_of_smul
+#print axioms OMA.Chern.frameRatio_smul
+#print axioms OMA.Chern.frameRatio_ne
+#print axioms OMA.Chern.frameRatio_trans
+#print axioms OMA.Chern.frameRatio_pull
+#print axioms OMA.Chern.exists_simplex_log
+#print axioms OMA.Chern.simplexLog
+#print axioms OMA.Chern.exp_simplexLog
+#print axioms OMA.Chern.logIncrement
+#print axioms OMA.Chern.logIncrement_of_log
+#print axioms OMA.Chern.logIncrement_mul
+#print axioms OMA.Chern.logIncrement_const
+#print axioms OMA.Chern.logIncrement_triangle
+#print axioms OMA.Chern.period
+#print axioms OMA.Chern.periodCoefficient
+#print axioms OMA.Chern.periodCoefficient_period
+#print axioms OMA.Chern.Supported
+#print axioms OMA.Chern.FrameSystem
+#print axioms OMA.Chern.face_supported
+#print axioms OMA.Chern.logIncrement_ratio_trans
+#print axioms OMA.Chern.triangleValue
+#print axioms OMA.Chern.triangleValue_frame
+#print axioms OMA.Chern.triangleValue_change_edges
+#print axioms OMA.Chern.chernCochain
+#print axioms OMA.Chern.chernCochain_eq
+#print axioms OMA.Chern.edgeValue
+#print axioms OMA.Chern.edgeValue_congr
+#print axioms OMA.Chern.chernCochain_closed
+#print axioms OMA.ProjectiveFrames.projectVector
+#print axioms OMA.ProjectiveFrames.project_self
+#print axioms OMA.ProjectiveFrames.overlap
+#print axioms OMA.ProjectiveFrames.overlap_self
+#print axioms OMA.ProjectiveFrames.transport_vector
+#print axioms OMA.ProjectiveFrames.lift_homotopy_end
+#print axioms OMA.ProjectiveFrames.exists_simplexFrame
+#print axioms OMA.Chern.planeFrameSystem
+#print axioms OMA.Chern.hyperplaneCochain
+#print axioms OMA.Chern.hyperplaneCochain_closed
+#print axioms OMA.LineWinding.boundaryCoordinate
+#print axioms OMA.LineWinding.line_boundary_winding
+#print axioms OMA.Chern.chern_value_line
+#print axioms OMA.Chern.hyperplaneCochain_normalized_line
+#print axioms OMA.HodgeLineBundle.Vec
+#print axioms OMA.HodgeLineBundle.fiber
+#print axioms OMA.HodgeLineBundle.fiber_projPt
+#print axioms OMA.HodgeLineBundle.chart
+#print axioms OMA.HodgeLineBundle.chart_open
+#print axioms OMA.HodgeLineBundle.chart_projPt
+#print axioms OMA.HodgeLineBundle.charts_cover
+#print axioms OMA.HodgeLineBundle.frame
+#print axioms OMA.HodgeLineBundle.frame_continuousOn
+#print axioms OMA.HodgeLineBundle.frame_projPt
+#print axioms OMA.HodgeLineBundle.frame_self
+#print axioms OMA.HodgeLineBundle.frame_mem
+#print axioms OMA.HodgeLineBundle.frame_expansion
+#print axioms OMA.HodgeLineBundle.fiberCoord
+#print axioms OMA.HodgeLineBundle.chartBase
+#print axioms OMA.HodgeLineBundle.chartTotal
+#print axioms OMA.HodgeLineBundle.chartTrivialization
+#print axioms OMA.HodgeLineBundle.transition
+#print axioms OMA.HodgeLineBundle.transition_change
+#print axioms OMA.HodgeLineBundle.transition_chain
+#print axioms OMA.HodgeLineBundle.transition_nonzero
+#print axioms OMA.HodgeLineBundle.binaryProduct_smul
+#print axioms OMA.HodgeLineBundle.binaryProduct_continuous
+#print axioms OMA.HodgeLineBundle.last_eq_zero
+#print axioms OMA.HodgeLineBundle.product_lift
+#print axioms OMA.HodgeLineBundle.productFrame
+#print axioms OMA.HodgeLineBundle.productFrame_spans
+#print axioms OMA.HodgeLineBundle.productFrame_ne
+#print axioms OMA.HodgeLineBundle.productFrame_change
+#print axioms OMA.HodgeLineBundle.productFrame_continuousOn
+#print axioms OMA.HodgeLineBundle.fiberTensorIso
+#print axioms OMA.HodgeLineBundle.fiberTensorIso_tmul
+#print axioms OMA.HodgeLineBundle.dual_product_transition
+#print axioms OMA.HodgeLineBundle.leftSimplex
+#print axioms OMA.HodgeLineBundle.rightSimplex
+#print axioms OMA.HodgeLineBundle.productSimplexFrame
+#print axioms OMA.HodgeLineBundle.productSimplexFrame_ratio
+#print axioms OMA.HodgeLineBundle.productSimplexFrame_pull
+#print axioms OMA.HodgeLineBundle.squareGauge
+#print axioms OMA.HodgeLineBundle.quadratic_chern_pullback
+#print axioms OMA.HodgeLineBundle.segreFrameSystem
+#print axioms OMA.HodgeLineBundle.segre_chern_eq_embedded
+#print axioms OMA.HodgeLineBundle.segre_chern_cap
+#print axioms OMA.SegreAssembly.middleCellOrder
+#print axioms OMA.SegreAssembly.surfaceFamily
+#print axioms OMA.SegreAssembly.cellSurfaceMap
+#print axioms OMA.SegreAssembly.cellSurfaceMap_basis
+#print axioms OMA.SegreAssembly.cellSurfaceMap_range
+#print axioms OMA.SegreAssembly.cellSurfaceMap_injective_of_independent
+#print axioms OMA.SegreAssembly.cellSurfaceMap_onto_of_upper
+#print axioms OMA.SegreAssembly.hyperplane_quadratic_pullback
+#print axioms OMA.SegreAssembly.hyperplane_plane_cap
+#print axioms OMA.SegreAssembly.hyperplaneCap
+#print axioms OMA.SegreAssembly.hyperplane_surface_caps
+#print axioms OMA.SegreAssembly.named_surface_independent
+#print axioms OMA.SegreAssembly.cellSurfaceMap_injective
+#print axioms OMA.SegreAssembly.cellSurfaceMap_image_dimension
+#print axioms OMA.SegreAssembly.alternating_surface_primitive
+#print axioms OMA.SegreAssembly.primitive_in_cellular_image
+#print axioms OMA.SegreAssembly.cellSurfaceMap_surjective_of_relative
+#print axioms OMA.SegreAssembly.SparseIntegralComparison
+#print axioms OMA.SegreAssembly.cellSurfaceMap_surjective_of_sparse_comparison
+#print axioms OMA.SegreAssembly.primitive_of_sparse_comparison
+#print axioms OMA.Chern.changeFrameOne
+#print axioms OMA.Chern.chernCochain_change
+#print axioms OMA.Chern.endpointLog
+#print axioms OMA.Chern.exp_logIncrement
+#print axioms OMA.Chern.triangleValue_integral
+#print axioms OMA.Chern.endpointOne
+#print axioms OMA.Chern.integralCochain
+#print axioms OMA.Chern.integralCochain_eval
+#print axioms OMA.Chern.chernCochain_integral
+#print axioms OMA.Chern.integralCochain_closed
+#print axioms OMA.CircleCover.project
+#print axioms OMA.CircleCover.shift
+#print axioms OMA.CircleCover.project_shift
+#print axioms OMA.CircleCover.exists_lift
+#print axioms OMA.CircleCover.lift
+#print axioms OMA.CircleCover.project_lift
+#print axioms OMA.CircleCover.exists_shift
+#print axioms OMA.CircleCover.equiv
+#print axioms OMA.CircleCover.equiv_symm
+#print axioms OMA.CircleCover.equiv_project
+#print axioms OMA.CircleCover.equiv_shift
+#print axioms OMA.CircleCoinvariants.shiftDifference
+#print axioms OMA.CircleCoinvariants.shiftDifference_injective
+#print axioms OMA.CircleCoinvariants.range_shiftDifference
+#print axioms OMA.CircleCoinvariants.projection_surjective
+#print axioms OMA.CircleCover.circle_fills
+#print axioms OMA.CircleCover.supported_circle_fills
+#print axioms OMA.CircleCover.circle_H3_subsingleton
+#print axioms OMA.CellularDisks.threeHomologyOfHomeomorph
+#print axioms OMA.CellularDisks.supportedThreeEquiv
+#print axioms OMA.CellularDisks.relativeToSphereH3
+#print axioms OMA.CellularDisks.realSphereTwoCircle
+#print axioms OMA.CellularDisks.relative_two_cell_zero
