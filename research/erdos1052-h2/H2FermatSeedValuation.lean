@@ -1,3 +1,4 @@
+import H2MixedExponentSixteen
 import H2SeedForest
 import PairModThree
 import Mathlib.NumberTheory.Multiplicity
@@ -234,6 +235,91 @@ theorem candidate_shift_forces_seed_square {n t m z x : ℕ} (cand : n ∈ candi
   have := all z hv
   omega
 
+/-- A repeated w-row supplying the exceptional prime must meet the
+Wieferich congruence at z, even when the layer and z both vary. -/
+theorem candidate_repeated_supplier_wieferich {n t m w z : ℕ}
+    (cand : n ∈ candidates) (ht : 1<t) (ha : padicValNat 2 n=2^t*m) (hm : Odd m)
+    (hs : ∀ q, q ∈ ({3967,w,z} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
+    (wm : w%3=1) (zm : z%3=2) (zd : z ∣ Nat.fermatNumber t)
+    (hit : z ∣ w^(n.factorization w)+1) : w^(z-1) ≡ 1 [MOD z^2] := by
+  obtain ⟨wp,w2,wsq⟩ := (hs w).mp (by simp)
+  obtain ⟨zp,z2,_⟩ := (hs z).mp (by simp)
+  let : Fact z.Prime := ⟨zp⟩
+  let u : ZMod z := w
+  let f := n.factorization w
+  have neg : (-1 : ZMod z) ≠ 1 := by
+    intro e
+    have two : (2 : ZMod z)=0 := by linear_combination -e
+    have dv := (ZMod.natCast_eq_zero_iff 2 z).mp (by simpa using two)
+    exact z2 ((Nat.prime_dvd_prime_iff_eq zp Nat.prime_two).mp dv)
+  have nonzero : u ≠ 0 := by
+    intro e
+    have same := (Nat.prime_dvd_prime_iff_eq zp wp).mp ((ZMod.natCast_eq_zero_iff w z).mp e)
+    omega
+  have hitField : u^f = -1 := by
+    have h := (ZMod.natCast_eq_zero_iff _ _).mpr hit
+    push_cast at h
+    exact eq_neg_of_add_eq_zero_left h
+  have divides := orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one nonzero)
+  have ordPos := Nat.pos_of_dvd_of_pos divides (show 0<z-1 by have := zp.two_le; omega)
+  let d := f % orderOf u
+  let k := f / orderOf u
+  have hitD : u^d = -1 := (pow_mod_orderOf u f).trans hitField
+  have nonzeroD : d ≠ 0 := fun e => neg (by simpa [e] using hitD.symm)
+  have twice : u^(2*d) = 1 := by rw [Nat.mul_comm 2 d,pow_mul,hitD]; norm_num
+  have ordEq : 2*d = orderOf u := Nat.eq_of_dvd_of_lt_two_mul
+    (by omega) (orderOf_dvd_of_pow_eq_one twice) (by have := Nat.mod_lt f ordPos; dsimp [d]; omega)
+  have fk : f=d*(2*k+1) := calc
+    f = d + orderOf u*k := (Nat.mod_add_div f (orderOf u)).symm
+    _ = d + (2*d)*k := congrArg (fun v => d+v*k) ordEq.symm
+    _ = _ := by ring
+  have four : 4 ∣ f := dvd_trans (by decide : 4 ∣ 16)
+    (Erdos1052H2Sieve.candidate_sixteen_dvd_w_exponent cand hs zm)
+  have fourD : 4 ∣ d := by
+    have mod4 : ((d%4)*((2*k+1)%4))%4=0 := by
+      rw [← Nat.mul_mod,← fk]; exact Nat.mod_eq_zero_of_dvd four
+    have test : ∀ a b : Fin 4, a.val*b.val%4=0 → b.val%2=1 → a.val=0 := by decide
+    exact Nat.dvd_of_mod_eq_zero (test ⟨d%4,Nat.mod_lt _ (by decide)⟩
+      ⟨(2*k+1)%4,Nat.mod_lt _ (by decide)⟩ mod4 (by dsimp; omega))
+  have fourth : w^4 ≡ 1 [MOD 60] := by
+    have n2 : ¬2 ∣ w := fun h => w2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two wp).mp h).symm
+    have n5 : ¬5 ∣ w := fun h => by
+      have := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 5) wp).mp h
+      omega
+    have test : ∀ a : Fin 60, a.val%2≠0 → a.val%3=1 → a.val%5≠0 →
+        a.val^4%60=1 := by decide
+    change w^4%60=1
+    rw [Nat.pow_mod]
+    exact test ⟨w%60,Nat.mod_lt _ (by decide)⟩ (by dsimp; omega) (by dsimp; omega) (by dsimp; omega)
+  have wd : w^d%60=1 := by
+    obtain ⟨j,hj⟩ := fourD
+    rw [hj,pow_mul]
+    simpa only [Nat.ModEq,one_pow] using fourth.pow j
+  have row : w^d+1 ∣ 2*n := by
+    have perf := (candidate_data cand).1
+    have pn := (dvd_pow_self w (by decide : 2 ≠ 0)).trans wsq
+    have mem := Nat.mem_primeFactors.mpr ⟨wp,pn,perf.2.ne'⟩
+    have full := Finset.dvd_prod_of_mem (fun q => 1+q^n.factorization q) mem
+    rw [perf.1,Nat.add_comm 1] at full
+    apply dvd_trans _ full
+    change w^d+1 ∣ w^f+1
+    rw [fk,pow_mul]
+    simpa only [one_pow] using (show Odd (2*k+1) from ⟨k,rfl⟩).nat_add_dvd_pow_add_pow (w^d) 1
+  have seed : z ∣ w^d+1 := by
+    apply (ZMod.natCast_eq_zero_iff _ _).mp
+    simpa only [Nat.cast_add,Nat.cast_pow,Nat.cast_one] using
+      (show u^d+1=0 by rw [hitD]; simp)
+  have sq := candidate_shift_forces_seed_square cand ht ha hm zp zm zd wd row seed
+  have lift : (w : ZMod (z^2))^d = -1 := by
+    have zero := (ZMod.natCast_eq_zero_iff _ _).mpr sq
+    push_cast at zero
+    exact eq_neg_of_add_eq_zero_left zero
+  have period : 2*d ∣ z-1 := ordEq.symm ▸ divides
+  obtain ⟨j,hj⟩ := period
+  have result : (w : ZMod (z^2))^(z-1)=1 := by
+    rw [hj,pow_mul,Nat.mul_comm 2 d,pow_mul,lift]; simp
+  exact (ZMod.natCast_eq_natCast_iff _ _ _).mp (by simpa only [Nat.cast_pow,Nat.cast_one] using result)
+
 private theorem no_repeated_row {n m w h f : ℕ} (cand : n ∈ candidates)
     (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
     (first : (w : ZMod 65537)^(2^h) = -1)
@@ -372,6 +458,7 @@ theorem fixed_supply_window_tables :
       decide (0 < b → q ≤ 65537^2 → q%3=1 → q ∉ smallSupplyHits → ¬q.Prime)) = true := by
   decide +kernel
 
+#print axioms candidate_repeated_supplier_wieferich
 #print axioms candidate_shift_forces_seed_square
 #print axioms exists_stable_binary_seed
 #print axioms candidate_binary_seed_valuation

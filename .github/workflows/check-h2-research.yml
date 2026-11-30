@@ -115,6 +115,7 @@ jobs:
           run_cmd do
             let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
             for decl in [``Erdos1052LayerCuts.candidate_binary_seed_valuation,
+                         ``Erdos1052LayerCuts.candidate_repeated_supplier_wieferich,
                          ``Erdos1052LayerCuts.layer_four_simple_supply,
                          ``Erdos1052LayerCuts.layer_four_external_simple,
                          ``Erdos1052LayerCuts.fixed_supply_window_tables,
