@@ -137,6 +137,7 @@ theorem layer_four_two_suppliers {n m w : ℕ} (cand : n ∈ Erdos1052H2Audit.ca
       (f:=v) (fun p hp => show v p ≤ h-1 by have := small p hp; omega)
     simp only [Finset.sum_const,nsmul_eq_mul] at bound
     have count := Nat.mul_le_mul_right (h-1) (show S.card≤2 from few)
+    have limit : (∑ p∈S,v p) ≤ 2*(h-1) := bound.trans count
     omega
   obtain ⟨p,hp,high⟩ := big
   obtain ⟨ps,hit⟩ := Finset.mem_filter.mp hp
