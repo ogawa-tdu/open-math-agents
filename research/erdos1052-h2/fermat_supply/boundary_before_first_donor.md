@@ -62,6 +62,19 @@ These odd valuations must occur before any positive donor on their actual seed-t
 
 A second consequence of Step 1 concerns a minimum donor that is a leaf. Then $M\ge c_*$ and $p_*+1=zc_*$, so $\limsup\log_z p_*\le3/2$ on any escaping leaf subfamily.
 
+## Separating donor-free direct roots from the side branches
+
+Write $D_0=D_{\rm dir}D_{\rm side}$, where $D_{\rm dir}$ contains the donor-free direct roots of the seed row and $D_{\rm side}$ contains the other visible boundary roots. Let $J$ be the sum of **all** labels in those direct-root trees containing at least one odd label. In the large regular branch,
+$
+ \log D_{\rm dir}<5+\frac{aJ}{g},\qquad
+ \liminf\left(\frac{\log(D_{\rm side}/s_*)}{a}+\frac Jg\right)\ge\delta_K
+$
+for the second inequality under the fixed label bound $K$.
+
+Indeed, let $C_P$ be the product of the actual cofactors in the tree of direct root $P$, and $K_P$ its total label. The [seed resultant estimate](../SeedRootSupply.md) gives $g\log C_P\ge(ad-1)K_P$ with $d=2$ for trees with only even labels, and $d=1$ for the others. The same large-branch estimate gives $\sum_P\log C_P<2a$. The bearing trees therefore cost at least $[(2a-1)(g-2)-aJ]/g$. In each donor-free direct tree, cancellation gives $P\le C_P$. Subtracting the bearing costs leaves $\log D_{\rm dir}<1+(4a-2)/g+aJ/g<5+aJ/g$. Subtract this upper bound from the lower bound on $D_0/s_*$. Thus direct roots with no donors cannot by themselves explain the required boundary mass if the trees carrying odd labels account for a vanishing fraction of the total seed supply.
+
+There must also be an individually large visible boundary prime when labels are bounded. If all visible boundary primes are at most $X$, choose one leaf in the disjoint subtree of each such prime. The chosen leaves are distinct and at most $X$. They have distinct shifts of the form $2^b R^i w^j$, so their number is at most $(1+\log(X+1))^3$. Hence $\log D_0\le(1+\log(X+1))^4$. In particular polynomial height in $a$ for all these boundary primes is incompatible with escape. This observation does not supply a polynomial upper bound.
+
 ## Scope and reproduction
 
 The forest argument and its asymptotic corollaries are paper proofs. The exact one-path natural-number bound is formalized as `prefixMajorant_bound` in [H2FermatBoundaryGap.lean](../H2FermatBoundaryGap.lean). The [finite check](check_prefix_paths.mjs) tests every continuation choice in ordered unary/binary examples with one through four zero rows and two choices each for the cofactor and side factor. It also checks the sharp all-two paths through length 64. These test inputs are abstract trees. The missing global estimate is an upper bound on $D_0/s_*$ strong enough to contradict the lower limit, or a separate argument for escaping sequences with increasingly large individual labels.
