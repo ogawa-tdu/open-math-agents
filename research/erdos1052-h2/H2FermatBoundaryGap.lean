@@ -258,4 +258,38 @@ theorem Cut.least_donor_unit {a g p k d : ℕ} (cut : Cut (2 ^ a + 1) g)
 #print axioms Cut.least_lt_twice
 #print axioms Cut.least_donor_unit
 
+
+/-- Absolute-value majorant for a signed path, listed from its top row to
+the terminal donor. Each multiplier includes the majorants of side branches. -/
+def prefixMajorant : List ℕ → ℕ
+  | [] => 1
+  | x :: xs => x * prefixMajorant xs + 1
+
+/-- The majorant divided by the multiplier product is at most
+2 - 1/2^length. The integer form retains the endpoint correction. -/
+theorem prefixMajorant_bound (xs : List ℕ) (h : ∀ x ∈ xs, 2 ≤ x) :
+    2 ^ xs.length ≤ xs.prod ∧
+    2 ^ xs.length * prefixMajorant xs + xs.prod ≤ 2 * (2 ^ xs.length * xs.prod) := by
+  induction xs with
+  | nil => decide
+  | cons x xs ih =>
+    have hx : 2 ≤ x := h x (by simp)
+    obtain ⟨hp, hy⟩ := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
+    have grow : 2 ^ xs.length * 2 ≤ x * xs.prod := by
+      rw [Nat.mul_comm (2 ^ xs.length) 2]
+      exact Nat.mul_le_mul hx hp
+    simp only [List.length_cons, List.prod_cons, pow_succ, prefixMajorant]
+    refine ⟨grow, ?_⟩
+    calc
+      _ = 2*x*(2^xs.length * prefixMajorant xs) +
+          (2^xs.length*2 + x*xs.prod) := by ring
+      _ ≤ 2*x*(2^xs.length * prefixMajorant xs) +
+          (x*xs.prod + x*xs.prod) :=
+        Nat.add_le_add_left (Nat.add_le_add_right grow _) _
+      _ = (2*x)*(2^xs.length * prefixMajorant xs + xs.prod) := by ring
+      _ ≤ (2*x)*(2*(2^xs.length * xs.prod)) := Nat.mul_le_mul_left _ hy
+      _ = _ := by ring
+
+#print axioms prefixMajorant_bound
+
 end Erdos1052FermatBoundary
