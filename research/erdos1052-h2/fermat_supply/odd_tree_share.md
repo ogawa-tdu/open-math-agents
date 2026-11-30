@@ -78,4 +78,15 @@ Here $\log Q=o(a)$ and $w$ can be fixed on a subsequence since its admissible li
 
 The remaining possibility includes a linear fraction of total label in the unit-bearing trees even with very few unit donors. Another immediate consequence is that some such direct root has $K_P\ge J/L$ and hence $P\ge z^{J/L}$ by the [actual tree contraction](../SeedRootSupply.md). Counting the unit donors alone does not bound $K_P$ in their trees.
 
+## A version with unrestricted labels
+
+Keep the regular Fermat seed and $H=2$ but drop the cap $k_p\le2$. Now $g$ need not equal $a$. Let $N$ be the total number of positive donors, and $J$ the sum of all labels in trees containing an odd label. For $N>0$ put $T=N[-\log(1-2^{-a/N})]$. Then
+$$
+ T+\log D_{\rm dir}<5+2aJ/g+\log(a+3).
+$$
+Thus along a family with $\liminf N/a\ge\kappa>0$,
+$\liminf J/g\ge-(\kappa/2)\log(1-2^{-1/\kappa})>0$, regardless of the largest individual label.
+
+To see the constant-term bound without counting leaves, use the disjoint paths in [the preceding cut](boundary_before_first_donor.md). Its proof gives $|F(0)|\le C_{\rm top}D_0\prod_j(2-2^{-\ell_j})$. Here $C_{\rm top}D_0\,2^N\le2C$ by disjointness of the donor rows and the visible donor-free subtrees. Jensen and $u+N\le a$ then give $|F(0)|\le 2C\,2^{-T}$, so $|h|\le3\,2^{a-T}$. In any direct subtree with cofactor product $C_P$, $|V_P(0)|\le C_P-1$. For a donor this follows from its constant term $-1$, and for a zero-label leaf from $c_p-1$. At a zero-label internal row use $c_p\prod(C_q-1)+1\le c_p\prod C_q-1$. Thus $|o|\le C_o$. By the product rule a linear term originates at a unit donor with all strict ancestors of label zero. For a specified such donor the derivative contribution follows its unique path, multiplying the cofactors on that path and the constant values of disjoint side trees and of the donor's children. Its size is at most $C_o$, so $|d|\le a C_o$. The same odd multiple gives $z\le(|h|+a)C_o\le(a+3)2^{a-T}C_o$ since $T\le N\le a$. Finally the $d=2$ resultant estimate on the even-label donor-bearing trees and $g\ge a$ give $\log(C_oD_{\rm dir})<5+2aJ/g$ exactly as before. This extension leaves open sparse donor sequences with unbounded individual labels.
+
 **Verification.** The share and side-branch estimates above are paper results. The new Lean lemmas are `first_order_forest_carry` and `forest_evaluations_force_carry`. The [independent finite check](check_odd_tree_share.py) multiplies exact polynomials for ordered unary/binary trees through five vertices, checks two-root products through total size four, tests signed two-digit data, and verifies the numerical thresholds with rational arithmetic. These examples check the intermediate arithmetic only.
