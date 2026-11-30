@@ -87,3 +87,18 @@ $$
    =1.000062579798\ldots <1.000069971853\ldots=R .
 $$
 This eliminates $H=5$. Consequently **$H\ge6$ in the fixed layer**, and at least **five** units come from exterior simple rows. The four-prime low-height screen then gives a large exterior supplier directly. This last exclusion is a paper proof with a [standalone exact certificate](fixed_five_window.py) for the finite list and rational comparisons. Its application to the actual forest has not been checked by Lean.
+
+## The fixed-layer lower bound reaches eight
+
+The same inside-product argument excludes both six and seven. For each of $H=5,6,7$ enumerate $M=2^B3967^iw^j\le2z^H$ for the five upstream bases and the sixteen group choices. Retain the two abundance comparisons and the necessary bound $B\ge1+\sum_{p\in I}v_2(p+1)$ from the seed and the compulsory inside shifts. With $j=0$ the value of $w$ plays no role. The exact enumeration leaves the following rows.
+
+| Exterior supply | Exponents $(B,i,j)$ | Inside groups | Additional restriction |
+| --- | --- | --- | --- |
+| $5,6,7$ | $(16H-11,1,0)$ | A, B | Any of the five bases |
+| $7$ | $(29,1,5)$ | A, D | $w=21031$ |
+
+For the first row, the least of the three required inside ratios is $R_7=1.000039452838\ldots$, and the greatest is below $1+1/14291$. Use the same least-missing-prime argument with $U=2^{24}$. Even here $U/2<223^3$, so only two odd factors need be tested. The exact table has 17 possible primes. Using all of them, at most 101 further factors above $U$, and the seed factor gives an upper bound $1.000036680978\ldots<R_7$.
+
+For the second row take $I=\{3,5,19,607,19423,7933,63463\}$. Its shifts and the seed consume 20 of the 29 factors of two. Every further shift has at most nine factors of two and there are at most nine further vertices. The required ratio is $1.000070415800\ldots<1+1/14201$. The available compulsory odd factors of any additional shift are now $19423$ and $63463$. The repeated factors available are $3967,21031,65537$. All other odd factors are smaller extra inside primes. At $U=2^{21}$, the odd cofactor is at most $U/2<3967^2$. Testing the forms $2^b x-1$, $1\le b\le9$, by the same least-missing-prime argument gives ten possible primes. Including all ten and allowing nine more above $U$ gives at most $1.000067492050\ldots$, below the required ratio.
+
+Consequently **$H\ge8$ for the fixed layer**. At least seven exterior simple valuation units are needed. The four-prime low-height screen accounts for at most four, so at least three units must come from exterior simple primes above $65537^2$. This last count allows repeated contributions from one prime. The [exact certificate](fixed_five_window.py) uses integer primality tests and rational comparisons; the forest-to-window arguments for $H=5,6,7$ are paper proofs.

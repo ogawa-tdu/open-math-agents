@@ -163,7 +163,7 @@ theorem compulsory_groups_inside {n : ℕ} (c : n∈candidates)
     31∉inside n 65537 ∧
       ∀ G∈compulsoryGroups, ∀ p∈G, (p∈inside n 65537 ↔ G.headD 0∈inside n 65537) := by
   have perf := (candidate_data c).1
-  have zp := ((hs 65537).mp (by simp)).1
+  have zp : Nat.Prime 65537 := by norm_num
   have zm := Nat.mem_primeFactors.mpr ⟨zp,(dvd_pow_self 65537 (by decide : 2≠0)).trans sq,perf.2.ne'⟩
   have pair (p q : ℕ) (pm : p∈31::compulsoryGroups.flatten)
       (qm : q∈31::compulsoryGroups.flatten) (ne : q≠65537) (dv : p∣q+1) :
@@ -487,6 +487,17 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
   have h : exterior n∈([2,3,4] : List ℕ) := by simp [exterior]; omega
   exact Bool.noConfusion (L.fits.symm.trans (fixed_exterior_gain_gap h hw L.allowed L.lower L.upper))
 
+private theorem five_cut_arithmetic {p : ℕ}
+    (h : (2^69*3967)*((p+1)*shiftedProduct [31,8191,16381,7933,63463])
+      ≤ 2*(65537^5*(p*([31,8191,16381,7933,63463] : List ℕ).prod))) : 292897<p := by
+  norm_num [shiftedProduct] at h
+  omega
+
+private theorem clear_gain_bound {a b c d : ℕ}
+    (pos : 0<b*d) (h : (↑a : ℚ≥0)*↑c/(↑b*↑d) ≤ 2) : a*c≤2*(b*d) := by
+  have hz : (0:ℚ≥0)<↑b*↑d := by exact_mod_cast pos
+  exact_mod_cast (div_le_iff₀ hz).mp h
+
 set_option maxRecDepth 16000 in
 /-- At exterior supply five every extra exterior simple prime exceeds 292897. -/
 theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
@@ -503,7 +514,7 @@ theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
     (show exterior n∈([2,3,4,5] : List ℕ) by simp [five]) hw L.allowed L.lower L.upper L.fits
   have ratio := L.ratio
   rw [five,B,i,j] at ratio
-  change gain n S=(↑(2^69*3967:ℕ):ℚ≥0)/↑(65537^5:ℕ) at ratio
+  simp only [pow_one,pow_zero,mul_one] at ratio
   have smallO : ∀ q∈O, q∈31::compulsoryGroups.flatten ∧
       q∉([[3,5,19,607,19423],[7,223]] : List (List ℕ)).flatten ∧ q≠65537 := by
     intro q hq
@@ -546,13 +557,9 @@ theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
   rw [ratio,list_gain (p::O) (List.nodup_cons.mpr ⟨other,by decide⟩) simpleO,div_mul_div_comm] at bound
   have ppos := (Nat.prime_of_mem_primeFactors (mem_simple ps).1).pos
   have op : 0<O.prod := by decide
-  have den : (0:ℚ≥0)<↑(65537^5:ℕ)*↑((p::O).prod) := by
-    exact_mod_cast Nat.mul_pos (by decide : 0<(65537:ℕ)^5) (Nat.mul_pos ppos op)
-  have capNat : (2^69*3967)*shiftedProduct (p::O) ≤ 2*(65537^5*(p::O).prod) := by
-    exact_mod_cast (div_le_iff₀ den).mp bound
-  change (2^69*3967)*((p+1)*shiftedProduct O) ≤ 2*(65537^5*(p*O.prod)) at capNat
-  norm_num [O,shiftedProduct] at capNat
-  omega
+  have pos : 0<(65537^5)*(p::O).prod :=
+    Nat.mul_pos (by decide : 0<(65537:ℕ)^5) (Nat.mul_pos ppos op)
+  exact five_cut_arithmetic (clear_gain_bound pos bound)
 
 private theorem fixed_simple_data {n : ℕ} (c : n∈candidates)
     (extra : ({7933,8191,16381,19423,63463} : Finset ℕ) ⊆ simple n) :
