@@ -51,7 +51,7 @@ jobs:
           "$HOME/.elan/bin/lean" --version
       - name: Restore pinned Mathlib artifacts and build the theorem
         run: |
-          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean global_synthesis/*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
           lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean +H2SeedForest:olean +PairModThree:olean

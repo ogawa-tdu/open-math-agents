@@ -1,5 +1,6 @@
 import H2SeedForest
 import PairModThree
+import Mathlib.NumberTheory.Multiplicity
 import Mathlib.NumberTheory.Fermat
 
 /-! Fermat-layer exclusions for the full H2 candidate set. -/
@@ -29,6 +30,7 @@ theorem small_divisor_prime {t d : ℕ} (ht : 1 < t) (hd : 1 < d)
   exact (Nat.not_le_of_lt bound) le
 
 private structure Support (n t : ℕ) where
+  binary : 2^(padicValNat 2 n)+1 ∣ 2*n
   layer : Nat.fermatNumber t ∣ 2*n
   seed : ℕ
   lower_seed : lower t ≤ seed
@@ -50,15 +52,18 @@ private theorem layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 < 
     (qp.dvd_mul.mp hd).resolve_left (fun h => q2 ((Nat.prime_dvd_prime_iff_eq qp Nat.prime_two).mp h))
   have exc (q : ℕ) (qp : q.Prime) (hd : q ∣ 2*n) (q2 : q ≠ 2) (q5 : q ≠ 5) (qm : q%3=2) :
       q=z := only_seed perf hS eq wm sevenIn qp (to_n qp q2 hd) q2 q5 qm
-  have layer : Nat.fermatNumber t ∣ 2*n := by
+  have binary : 2^(padicValNat 2 n)+1 ∣ 2*n := by
     clear * - perf ha odd
     have hpos : 0 < padicValNat 2 n := by rw [ha]; exact Nat.mul_pos (by positivity) (Nat.pos_of_ne_zero (fun hm => (by decide : ¬Odd (0:ℕ)) (hm ▸ odd)))
     have fpos : 0 < n.factorization 2 := by rwa [Nat.factorization_def n Nat.prime_two]
     have htwo : 2 ∈ n.primeFactors := Nat.mem_primeFactors.mpr
       ⟨Nat.prime_two,(Nat.prime_two.dvd_iff_one_le_factorization perf.2.ne').mpr fpos,perf.2.ne'⟩
     have full := Finset.dvd_prod_of_mem (fun q => 1+q^n.factorization q) htwo
-    rw [perf.1,Nat.factorization_def n Nat.prime_two,ha,Nat.add_comm] at full
-    apply dvd_trans _ full
+    rw [perf.1,Nat.factorization_def n Nat.prime_two,Nat.add_comm] at full
+    exact full
+  have layer : Nat.fermatNumber t ∣ 2*n := by
+    apply dvd_trans _ binary
+    rw [ha]
     simpa [Nat.fermatNumber,pow_mul] using odd.nat_add_dvd_pow_add_pow (2^(2^t)) 1
   have f3 : Nat.fermatNumber t % 3 = 2 := by
     clear * - ht
@@ -79,7 +84,7 @@ private theorem layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 < 
   have rz := exc r rp (rd.trans layer) (by clear * - big; omega) (by clear * - big; omega) rm
   have wz : w ≤ 44089 := of_decide_eq_true (List.all_eq_true.mp
     (by decide : Erdos1052MixedCandidates.survivors.all (fun u => decide (u ≤ 44089)) = true) w mem)
-  refine ⟨⟨layer,z,rz ▸ lr,zm,exc,?_,?_⟩⟩
+  refine ⟨⟨binary,layer,z,rz ▸ lr,zm,exc,?_,?_⟩⟩
   · intro p pp pd big pm
     have pout : p ∉ S := by rw [eq]; clear * - big pm zm wz; simp only [Finset.mem_insert,Finset.mem_singleton]; omega
     have p2 : p ≠ 2 := by clear * - big; omega
@@ -91,6 +96,87 @@ private theorem layer_support {n t m : ℕ} (cand : n ∈ candidates) (ht : 1 < 
     by_cases q2 : q=2
     · exact Or.inl q2
     · exact hsmall q qp (to_n qp q2 qd) qsmall
+
+/-- Under the unique exceptional prime condition, an odd cofactor exponent
+cannot introduce an additional copy of that prime into the binary row. -/
+theorem candidate_binary_seed_valuation {n t m z : ℕ} (cand : n ∈ candidates)
+    (ht : 1 < t) (ha : padicValNat 2 n = 2^t*m) (hm : Odd m)
+    (zp : z.Prime) (zm : z%3=2) (zd : z ∣ Nat.fermatNumber t) :
+    ¬ z ∣ m ∧ padicValNat z (2^(padicValNat 2 n)+1) = padicValNat z (Nat.fermatNumber t) := by
+  obtain ⟨s⟩ := layer_support cand ht ha hm
+  have lo := factor_lower ht zp zd
+  have big : 5 < z := by
+    have h : 2^3 ≤ (2:ℕ)^(t+2) := Nat.pow_le_pow_right (by decide) (by omega)
+    unfold lower at lo
+    omega
+  have ident := s.exceptional z zp (zd.trans s.layer) (by omega) (by omega) zm
+  let b : ℕ := 2^(2^t)
+  change z ∣ b+1 at zd
+  have nb : ¬ z ∣ b := fun h => zp.not_dvd_one ((Nat.dvd_add_iff_right h).mp zd)
+  letI : Fact z.Prime := ⟨zp⟩
+  have zo := zp.odd_of_ne_two (by omega)
+  have stable : ¬z ∣ m := by
+    rintro ⟨k,hk⟩
+    have ko : Odd k := by
+      apply Nat.odd_iff.mpr
+      by_contra h
+      have ek : 2 ∣ k := by omega
+      have : 2 ∣ m := hk ▸ ek.trans (dvd_mul_left k z)
+      obtain ⟨j,hj⟩ := hm
+      omega
+    have inner : b^z+1 ∣ 2*n := by
+      apply dvd_trans _ s.binary
+      rw [ha,hk,pow_mul,pow_mul]
+      simpa [b] using ko.nat_add_dvd_pow_add_pow (b^z) 1
+    obtain ⟨D,hd⟩ : b+1 ∣ b^z+1 := by simpa using zo.nat_add_dvd_pow_add_pow b 1
+    have Dpos : D ≠ 0 := by intro e; simp [e] at hd
+    have Dn : D ∣ 2*n := (hd ▸ dvd_mul_left D (b+1)).trans inner
+    have Dval : padicValNat z D = 1 := by
+      have v := padicValNat.pow_add_pow zo zd nb zo
+      simp only [one_pow, padicValNat_self] at v
+      rw [hd,padicValNat.mul (by positivity) Dpos] at v
+      omega
+    have vz : z ∣ D := dvd_of_one_le_padicValNat (by omega)
+    have noSq : ¬z^2 ∣ D := fun sq => by
+      have := (padicValNat_dvd_iff_le Dpos).mp sq
+      omega
+    have sh : b = 16^(2^(t-2)) := by
+      dsimp [b]
+      conv_lhs => rw [show t = 2+(t-2) by omega, pow_add, pow_mul]
+      rfl
+    have residue (M : ℕ) (h : 16 ≡ 1 [MOD M]) : 2 ≡ 2*D [MOD M] := by
+      have u : b ≡ 1 [MOD M] := by simpa only [sh,one_pow] using h.pow (2^(t-2))
+      calc
+        2 ≡ b^z+1 [MOD M] := by simpa using ((u.pow z).add_right 1).symm
+        _ = (b+1)*D := hd
+        _ ≡ 2*D [MOD M] := by simpa using (u.add_right 1).mul_right D
+    have a3 := residue 3 (by decide)
+    have a5 := residue 5 (by decide)
+    change 2%3 = (2*D)%3 at a3
+    change 2%5 = (2*D)%5 at a5
+    have no2 : ¬2 ∣ D := by
+      intro evenD
+      have evenRow := evenD.trans (hd ▸ dvd_mul_left D (b+1))
+      have eb : 2 ∣ b := dvd_pow_self 2 (by positivity : 2^t ≠ 0)
+      have ep : 2 ∣ b^z := eb.trans (dvd_pow_self b zp.ne_zero)
+      omega
+    have all := (all_divisors_one_iff_not_sq_dvd (by omega : D%3=1) zm
+      (fun q qp qD q3 => (s.exceptional q qp (qD.trans Dn) (fun e => no2 (e ▸ qD))
+        (fun e => (by omega : ¬5 ∣ D) (e ▸ qD)) q3).trans ident.symm)).2 noSq
+    have := all z vz
+    omega
+  refine ⟨stable,?_⟩
+  rw [ha,pow_mul]
+  simpa only [one_pow,padicValNat.eq_zero_of_not_dvd stable,add_zero,b,Nat.fermatNumber] using
+    padicValNat.pow_add_pow zo zd nb hm
+
+theorem layer_four_binary_valuation {n m : ℕ} (cand : n ∈ candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m) :
+    ¬65537 ∣ m ∧ padicValNat 65537 (2^(padicValNat 2 n)+1) = 1 := by
+  letI : Fact (Nat.Prime 65537) := ⟨by norm_num⟩
+  have h := candidate_binary_seed_valuation cand (by decide : 1 < 4) ha hm
+    (Fact.out : Nat.Prime 65537) (by decide) (dvd_refl 65537 : 65537 ∣ Nat.fermatNumber 4)
+  exact ⟨h.1,h.2.trans (padicValNat_self (p := 65537))⟩
 
 private theorem Support.divisors_one {n t u : ℕ} (s : Support n t) (un : u ∣ 2*n)
     (uodd : ¬2 ∣ u) (u5 : ¬5 ∣ u) (u3 : u%3=1) (cap : u < (2^(t+2)+1)^2) :
@@ -324,6 +410,8 @@ theorem binary_residue_progression {M : ℕ} (cop : Nat.Coprime 2 M) (t j : ℕ)
   rw [ex,pow_add,Nat.fermatNumber]
   simpa using ((Nat.ModEq.refl (2^(2^t))).mul step).add_right 1
 
+#print axioms candidate_binary_seed_valuation
+#print axioms layer_four_binary_valuation
 #print axioms h2_iff_bounded_layers
 #print axioms h2_iff_remaining_layers
 #print axioms all_divisors_one_iff_not_sq_dvd
