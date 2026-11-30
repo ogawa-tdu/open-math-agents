@@ -1,3 +1,5 @@
+import HodgeSegreGeneralCase
+import HodgeSegreFlagIdentification
 import HodgeSegreHodgeCase
 import HodgeSegreCurveBasis
 
@@ -51,3 +53,47 @@ run_cmd liftTermElabM do
   let proved := (← getConstInfo ``OMA.SegreAssembly.segre_hodge_case).type
   unless ← isDefEq specialized proved do
     throwError "The Segre theorem does not match the specialized official statement."
+
+#print axioms OMA.ProjectiveCW.projectiveCW
+#print axioms OMA.ProjectiveCW.projectiveCW_finite
+#print axioms OMA.ProjectiveCW.closedCell_iff
+#print axioms OMA.FiniteCWProduct.productCW
+#print axioms OMA.FiniteCWProduct.productCW_finite
+#print axioms OMA.FiniteCWProduct.product_closedCell
+#print axioms OMA.ProjectiveProduct.projectiveProductCW
+#print axioms OMA.ProjectiveProduct.skeleton_coordinates
+#print axioms OMA.FiniteCWImage.imageCW
+#print axioms OMA.FiniteCWImage.image_skeleton_eq
+#print axioms OMA.RectangularSegre.minors_iff_outer_product
+#print axioms OMA.RectangularSegre.coordinateCarrier_projAlg
+#print axioms OMA.RectangularSegre.carrier_iff
+#print axioms OMA.RectangularSegre.productHomeomorph
+#print axioms OMA.RectangularSegre.flagSupport_coordinates
+#print axioms OMA.RectangularSegre.flagSupport_smallSupport
+#print axioms OMA.RectangularSegre.tensor_skeleton_eq_flagSupport
+#print axioms OMA.RectangularSegre.embedded_skeleton_eq_flagSupport
+#print axioms OMA.RectangularSegre.embedded_skeleton_eq_flagSupport_half
+#print axioms OMA.RectangularSegre.flagSupport_eq_carrier_of_le
+#print axioms OMA.RectangularSegre.embeddedCW
+#print axioms OMA.RectangularSegre.embeddedCW_finite
+#print axioms OMA.RectangularSegre.embedded_skeleton_image
+#print axioms OMA.RectangularSegre.product_skeleton_mapsTo_flagSupport
+#print axioms OMA.RectangularSegre.embedded_skeleton_subset
+#print axioms OMA.RectangularSegre.all_even_cycle_support
+#print axioms OMA.RectangularSegre.segre_hodge_case
+
+
+open Lean Meta Elab Command
+
+run_cmd liftTermElabM do
+  let official := (← getConstInfo ``OMA.S_wp_hodge_conjecture.main).type
+  let proved := (← getConstInfo ``OMA.RectangularSegre.segre_hodge_case).type
+  withLocalDeclD `m (mkConst ``Nat) fun m =>
+    withLocalDeclD `n (mkConst ``Nat) fun n => do
+      let N := mkApp2 (mkConst ``OMA.RectangularSegre.ambient) m n
+      let d := mkApp2 (mkConst ``Nat.add) m n
+      let X := mkApp2 (mkConst ``OMA.RectangularSegre.carrier) m n
+      let expected ← instantiateForall official #[N, d, X]
+      let actual ← instantiateForall proved #[m, n]
+      unless ← isDefEq actual expected do
+        throwError "The general Segre theorem differs from the official specialization."

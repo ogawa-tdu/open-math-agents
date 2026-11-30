@@ -326,6 +326,9 @@
     "sha256": "63b7f8093a906438faede5b1019b6d717cb22cb438b449791acd192a3a399640",
     "sibling": "segre-fourfold"
   },
+  "HodgeFiniteCWImage": {
+    "sha256": "bff2072bdeb80919b83e42857ef241d0175745c95f8051826f7c0861d6e0a4f9"
+  },
   "HodgeFourfold": {
     "sha256": "bfde70f90c7550fdf35622e168b0d7ae38faef289d303850e24edc973eb5529f",
     "sibling": "segre-fourfold"
@@ -378,6 +381,9 @@
     "sha256": "6982a723f33a4d408c98ee205911f444db6af2373533928bf28060f13f4d6306",
     "sibling": "segre-fourfold"
   },
+  "HodgeProjectiveCW": {
+    "sha256": "9c267b36dca008a3b4adcb6095e4dc6748c0ef4acaf1d49660681bc26cab8991"
+  },
   "HodgeProjectiveLineCycle": {
     "sha256": "d3beb79dce723925bedec92110b6352a04f202cb96deeb19d44f35fc6ad96424",
     "sibling": "segre-fourfold"
@@ -393,6 +399,9 @@
   "HodgeQuadraticCycle": {
     "sha256": "bb369dc602ff1391e7e0c4b762295cd4ff4a66b623c832e073ef92cdec699bc0",
     "sibling": "segre-fourfold"
+  },
+  "HodgeRectangularSegre": {
+    "sha256": "3084e4eb4a5998777831f84c8e156b22f16c531f124af186586e1ef6d35c0d84"
   },
   "HodgeRulingClasses": {
     "sha256": "0c5e0cf1799b6f399070c53c90ab0fc5db8d868591aee753cd868cb337f452f1",
@@ -418,9 +427,15 @@
   "HodgeSegreCurveBasis": {
     "sha256": "9e00e74aef2f5ca19098047da0b80cde24f0abfd7b0fa311fd333c46091a54ca"
   },
+  "HodgeSegreFlagIdentification": {
+    "sha256": "248395c115986d40702d9e04af5aeeb2bac5d11228069272e689f29be687092c"
+  },
   "HodgeSegreFourfold": {
     "sha256": "570be95d1440ccc8bdbe7a6abf6a6e3491dd8f6f5181bd1ea83e478b4a90d8fc",
     "sibling": "segre-fourfold"
+  },
+  "HodgeSegreGeneralCase": {
+    "sha256": "1d5f459377a844054e12475662e63988ebc85bda42b8ddfb1608d7f45947bfde"
   },
   "HodgeSegreHodgeCase": {
     "sha256": "91f284853f5cb60849f7ac32328e1a255500815b0ad86d1d086918308feca747"
@@ -428,6 +443,12 @@
   "HodgeSegreHyperplane": {
     "sha256": "816e51de0ce9f0c10677f28a01693f209685056a888b4e3f91aaf9782552455e",
     "sibling": "segre-fourfold"
+  },
+  "HodgeSegreProductCW": {
+    "sha256": "19089644661690eac553ead5ccbf5bf8ab0b928adefb89edf54d8ac37e1684ca"
+  },
+  "HodgeSegreProjectorEmbedding": {
+    "sha256": "2249a654dc83b0efd233e4b361a1ab457087395d3758ea14052cdb7e3c56e546"
   },
   "HodgeSegreSpanning": {
     "sha256": "dab04be20cf80663d6ee00694a87a578eeffa5b89b74ad86af41bdb73b026026",
