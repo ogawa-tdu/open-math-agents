@@ -1,4 +1,4 @@
-import H2SeedForest
+import H2FermatSeedValuation
 import SeedForestReceiver
 
 /-! Fixed-seed forest cancellation and exact abundance windows for its exterior supply. -/
@@ -98,7 +98,7 @@ theorem fixed_forest_cancellation {n w : ℕ} (c : n∈candidates)
       have p2 : p≠2 := by intro eq; exact pa (by simp [A,eq])
       have pn := (pp.dvd_mul.mp (nd.trans dvdAll)).resolve_left
         (fun d => p2 ((Nat.prime_dvd_prime_iff_eq pp Nat.prime_two).mp d))
-      have outside : p∉({3967,w,65537} : Finset ℕ) := fun h => pa (Finset.mem_insert_of_mem 2 h)
+      have outside : p∉({3967,w,65537} : Finset ℕ) := fun h => pa (Finset.mem_insert.mpr (Or.inr h))
       have ps := simple_of_dvd perf.2.ne' hs pp p2 pn outside
       exact Finset.mem_union_right _ ((iffS ps).mp nd)
   have dis : Disjoint A T := Finset.disjoint_left.mpr (by
@@ -113,7 +113,7 @@ theorem fixed_forest_cancellation {n w : ℕ} (c : n∈candidates)
     have ps := simpleVisits_subset n z pt
     have info := mem_simple ps
     have pos := (Nat.prime_of_mem_primeFactors info.1).factorization_pos_of_dvd nz ((iffS ps).mpr pt)
-    have le := (Nat.factorization_le_iff_dvd nz (show 2*n≠0 by have hp := perf.2; positivity)).mpr dvdAll p
+    have le := (Nat.factorization_le_iff_dvd nz (Nat.mul_ne_zero (by decide : (2:ℕ)≠0) perf.2.ne')).mpr dvdAll p
     rw [Nat.factorization_mul (by decide) perf.2.ne',Finsupp.add_apply,Nat.prime_two.factorization,
       Finsupp.single_eq_of_ne info.2.1,info.2.2] at le
     omega
@@ -143,7 +143,7 @@ theorem fixed_forest_cancellation {n w : ℕ} (c : n∈candidates)
     have n2 : 2≠w := by omega
     have nr : 3967≠w := by omega
     have nw : w≠z := by dsimp [z]; omega
-    simp [A,z,Finset.prod_insert,n2,nr,nw,z,show w≠65537 by omega,mul_assoc]
+    simp [A,z,Finset.prod_insert,n2,nr,nw,mul_assoc]
   have tp : (∏ p∈T,f p)=∏ p∈T,p := Finset.prod_congr rfl (fun p hp => by simp [f,ones p hp])
   rw [Finset.prod_union dis,az,tp] at full
   refine ⟨N.factorization 2,N.factorization 3967,N.factorization w,?_⟩
@@ -198,8 +198,21 @@ theorem compulsory_groups_inside {n : ℕ} (c : n∈candidates)
     rcases mem with rfl | rfl | rfl | rfl
     all_goals simp only [List.mem_cons,List.not_mem_nil,or_false] at hp
     all_goals simp only [List.headD_cons]
-    · rcases hp with rfl | rfl | rfl | rfl | rfl <;> tauto
-    all_goals rcases hp with rfl | rfl <;> tauto
+    · rcases hp with rfl | rfl | rfl | rfl | rfl
+      · rfl
+      · exact a.symm
+      · exact (a.trans b).symm
+      · exact ((a.trans b).trans d).symm
+      · exact (((a.trans b).trans d).trans e).symm
+    · rcases hp with rfl | rfl
+      · rfl
+      · exact f.symm
+    · rcases hp with rfl | rfl
+      · rfl
+      · exact g.symm
+    · rcases hp with rfl | rfl
+      · rfl
+      · exact h.symm
 
 private def shiftedProduct (L : List ℕ) := (L.map (·+1)).prod
 
@@ -216,44 +229,45 @@ private def gainBases : List ℕ := [20809,21031,22531,23011,24391]
 private def gainTest (h w i j B : ℕ) : Bool :=
   let Z := 65537^h
   let T := 2^B * 3967^i * w^j
-  if Z ≤ T ∧ T ≤ 2*Z then !(compulsoryGroups.sublists.any (fitsGain Z T))
+  if Z ≤ T ∧ T ≤ 2*Z then compulsoryGroups.sublists.all (fun G =>
+    decide (fitsGain Z T G=true → h=5 ∧ B=69 ∧ i=1 ∧ j=0 ∧ G=[[3,5,19,607,19423],[7,223]]))
   else true
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 24000000 in
 private theorem gain_table :
-    ([2,3,4] : List ℕ).all (fun h => gainBases.all (fun w =>
-    (List.range 6).all (fun i => (List.range 6).all (fun j =>
-    (List.range 66).all (fun B => gainTest h w i j B))))) = true := by decide +kernel
+    ([2,3,4,5] : List ℕ).all (fun h => gainBases.all (fun w =>
+    (List.range 7).all (fun i => (List.range 7).all (fun j =>
+    (List.range 82).all (fun B => gainTest h w i j B))))) = true := by decide +kernel
 
-/-- The fixed-layer cancellation identity cannot fit any of the 16 compulsory
-group patterns at exterior exponent 2, 3 or 4. The three smooth exponents
-are unrestricted natural numbers. -/
-theorem fixed_exterior_gain_gap {h w i j B : ℕ} {G : List (List ℕ)}
-    (hh : h ∈ ([2,3,4] : List ℕ)) (hw : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
+/-- Complete projection through exterior supply five, with unrestricted
+natural smooth exponents. -/
+theorem fixed_small_exterior_unique {h w i j B : ℕ} {G : List (List ℕ)}
+    (hh : h ∈ ([2,3,4,5] : List ℕ)) (hw : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
     (hg : G∈compulsoryGroups.sublists)
     (lower : 65537^h ≤ 2^B*3967^i*w^j)
-    (upper : 2^B*3967^i*w^j ≤ 2*65537^h) :
-    fitsGain (65537^h) (2^B*3967^i*w^j) G = false := by
-  have h4 : h≤4 := by simp only [List.mem_cons,List.not_mem_nil,or_false] at hh; omega
+    (upper : 2^B*3967^i*w^j ≤ 2*65537^h)
+    (fit : fitsGain (65537^h) (2^B*3967^i*w^j) G = true) :
+    h=5 ∧ B=69 ∧ i=1 ∧ j=0 ∧ G=[[3,5,19,607,19423],[7,223]] := by
+  have h5 : h≤5 := by simp only [List.mem_cons,List.not_mem_nil,or_false] at hh; omega
   have wl : 3967≤w := by simp only [List.mem_cons,List.not_mem_nil,or_false] at hw; omega
-  have lim := Nat.pow_le_pow_right (by decide : 0<65537) h4
-  have cap : 2^B*3967^i*w^j ≤ 2*65537^4 := upper.trans (Nat.mul_le_mul_left 2 lim)
+  have lim := Nat.pow_le_pow_right (by decide : 0<65537) h5
+  have cap : 2^B*3967^i*w^j ≤ 2*65537^5 := upper.trans (Nat.mul_le_mul_left 2 lim)
   have wp : 0<w^j := pow_pos (by omega) _
   have rp : 0<(3967:ℕ)^i := by positivity
   have bp : 0<(2:ℕ)^B := by positivity
-  have bsmall : B<66 := by
+  have bsmall : B<82 := by
     by_contra! bad
     have powB := Nat.pow_le_pow_right (by decide : 0<2) bad
     have bd : 2^B ≤ 2^B*3967^i*w^j := (Nat.le_mul_of_pos_right _ rp).trans (Nat.le_mul_of_pos_right _ wp)
-    have clash : (2:ℕ)^66 ≤ 2*65537^4 := powB.trans (bd.trans cap)
+    have clash : (2:ℕ)^82 ≤ 2*65537^5 := powB.trans (bd.trans cap)
     norm_num at clash
-  have threshold : 2*65537^4 < (3967:ℕ)^6 := by norm_num
-  have ib : i<6 := by
+  have threshold : 2*65537^5 < (3967:ℕ)^7 := by norm_num
+  have ib : i<7 := by
     by_contra! bad
     have bd : 3967^i ≤ 2^B*3967^i*w^j := (Nat.le_mul_of_pos_left _ bp).trans (Nat.le_mul_of_pos_right _ wp)
     exact threshold.not_ge ((Nat.pow_le_pow_right (by decide : 0<3967) bad).trans (bd.trans cap))
-  have jb : j<6 := by
+  have jb : j<7 := by
     by_contra! bad
     have bd : w^j ≤ 2^B*3967^i*w^j := Nat.le_mul_of_pos_left _ (Nat.mul_pos bp rp)
     exact threshold.not_ge ((Nat.pow_le_pow_right (by decide : 0<3967) bad).trans
@@ -263,12 +277,32 @@ theorem fixed_exterior_gain_gap {h w i j B : ℕ} {G : List (List ℕ)}
   have c := List.all_eq_true.mp b i (List.mem_range.mpr ib)
   have d := List.all_eq_true.mp c j (List.mem_range.mpr jb)
   have e := List.all_eq_true.mp d B (List.mem_range.mpr bsmall)
+  simp only [gainTest,if_pos (And.intro lower upper)] at e
+  exact of_decide_eq_true (List.all_eq_true.mp e G hg) fit
+
+theorem fixed_exterior_gain_gap {h w i j B : ℕ} {G : List (List ℕ)}
+    (hh : h ∈ ([2,3,4] : List ℕ)) (hw : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
+    (hg : G∈compulsoryGroups.sublists)
+    (lower : 65537^h ≤ 2^B*3967^i*w^j)
+    (upper : 2^B*3967^i*w^j ≤ 2*65537^h) :
+    fitsGain (65537^h) (2^B*3967^i*w^j) G = false := by
+  have h5 : h∈([2,3,4,5] : List ℕ) := by
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hh ⊢
+    rcases hh with eq | eq | eq
+    · exact Or.inl eq
+    · exact Or.inr (Or.inl eq)
+    · exact Or.inr (Or.inr (Or.inl eq))
   cases ok : fitsGain (65537^h) (2^B*3967^i*w^j) G with
   | false => rfl
   | true =>
-    have hit : compulsoryGroups.sublists.any (fitsGain (65537^h) (2^B*3967^i*w^j)) = true :=
-      List.any_eq_true.mpr ⟨G,hg,ok⟩
-    simp [gainTest,lower,upper,hit] at e
+    have eq := (fixed_small_exterior_unique h5 hw hg lower upper ok).1
+    simp [eq] at hh
+
+/-- In the only surviving H=5 ledger, even one extra exterior simple prime
+at most 292897 would make the combined abundance exceed two. -/
+theorem gain_five_exterior_cut :
+    2*65537^5*([31,8191,16381,7933,63463] : List ℕ).prod*292897 <
+      2^69*3967*shiftedProduct [31,8191,16381,7933,63463]*(292897+1) := by decide +kernel
 
 /-- Five is the first exterior exponent to pass these particular windows. -/
 theorem gain_five_survives :
@@ -308,13 +342,34 @@ private theorem list_gain {n : ℕ} (L : List ℕ) (nodup : L.Nodup) (sm : ∀ p
     simp only [shiftedProduct,List.map_cons,List.prod_cons,Nat.cast_mul,weight,ps,pow_one,
       Nat.add_comm 1 p,mul_div_mul_comm]
 
-/-- The fixed-branch classification supplies the repeated support and the
-twelve compulsory simple primes. Their actual forest has exterior supply >=5. -/
-theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
+private theorem total_gain {n : ℕ} (perf : ByUnitaryProduct n) : gain n n.primeFactors=2 := by
+  rw [gain_ratio,perf.1,←Nat.prod_primeFactors_pow_factorization perf.2.ne']
+  have pos : (0:ℚ≥0)<↑n := by exact_mod_cast perf.2
+  push_cast
+  field_simp
+
+/-- The exterior exponent is the seed valuation not supplied by the complete simple forest. -/
+noncomputable def exterior (n : ℕ) : ℕ :=
+  n.factorization 65537-∑ p∈inside n 65537,k 65537 p
+
+private structure Ledger (n w : ℕ) where
+  B : ℕ
+  i : ℕ
+  j : ℕ
+  groups : List (List ℕ)
+  allowed : groups∈compulsoryGroups.sublists
+  membership : ∀ p, p∈groups.flatten ↔ p∈31::compulsoryGroups.flatten ∧ p∈inside n 65537
+  ratio : gain n (insert 65537 (inside n 65537)) =
+    (↑(2^B*3967^i*w^j : ℕ) : ℚ≥0)/↑(65537^exterior n : ℕ)
+  lower : 65537^exterior n≤2^B*3967^i*w^j
+  upper : 2^B*3967^i*w^j≤2*65537^exterior n
+  fits : fitsGain (65537^exterior n) (2^B*3967^i*w^j) groups=true
+
+private theorem actual_ledger {n w : ℕ} (c : n∈candidates)
     (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
     (hw : w∈([20809,21031,22531,23011,24391] : List ℕ))
     (oddR : Odd (n.factorization 3967)) (sm : ∀ p∈31::compulsoryGroups.flatten, p∈simple n) :
-    (∑ p∈inside n 65537,k 65537 p)+5 ≤ n.factorization 65537 := by
+    Nonempty (Ledger n w) := by
   classical
   let z : ℕ := 65537
   let T := inside n z
@@ -328,9 +383,6 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
   have zm := Nat.mem_primeFactors.mpr ⟨zp,(dvd_pow_self z (by decide : 2≠0)).trans sq,perf.2.ne'⟩
   have outside := candidate_outside_two c zp z2 sq (by decide : z%3=2)
   change K+2≤n.factorization z at outside
-  change K+5≤n.factorization z
-  by_contra! small
-  have hh : H∈([2,3,4] : List ℕ) := by simp [H]; omega
   have gh : n.factorization z = K+H := by dsimp [H]; omega
   have binary : ∀ p∈T,n.factorization p=1 := fun p hp => (mem_simple (simpleVisits_subset n z hp)).2.2
   have zt : z∉T := by
@@ -361,7 +413,12 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
     ext p
     simp only [Finset.mem_inter,Finset.mem_insert,List.mem_toFinset,memG,S]
     have nf : z∉F := by decide
-    aesop
+    constructor
+    · rintro ⟨eq | pt,pf⟩
+      · exact (nf (eq ▸ pf)).elim
+      · exact ⟨pf,pt⟩
+    · rintro ⟨pf,pt⟩
+      exact ⟨Or.inr pt,pf⟩
   obtain ⟨B,i,j,rows⟩ := fixed_forest_cancellation c hs hw
   let M : ℕ := 2^B*3967^i*w^j
   change (∏ p∈S,(1+p^n.factorization p))=M*z^K*(∏ p∈T,p) at rows
@@ -375,11 +432,7 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
     have zpos : (0:ℚ≥0)<↑z := by norm_num [z]
     have tpos : (0:ℚ≥0)<↑(∏ p∈T,p) := by exact_mod_cast nzT
     field_simp <;> ring
-  have whole : gain n n.primeFactors=2 := by
-    rw [gain_ratio,perf.1,←Nat.prod_primeFactors_pow_factorization perf.2.ne']
-    have pos : (0:ℚ≥0)<↑n := by exact_mod_cast perf.2
-    push_cast
-    field_simp
+  have whole := total_gain perf
   have ns : G.flatten.Nodup := by
     have test : compulsoryGroups.sublists.all (fun L => decide L.flatten.Nodup)=true := by decide
     exact of_decide_eq_true (List.all_eq_true.mp test G gs)
@@ -393,7 +446,7 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
     Finset.prod_union_inter
   have upper : gain n S*gain n F.toFinset ≤ 2*gain n G.flatten.toFinset := by
     rw [←joint,meet]
-    exact mul_le_mul_right' cap _
+    exact mul_le_mul_of_nonneg_right cap (zero_le _)
   have fp : 0<F.prod := by decide
   have ip : 0<G.flatten.prod := by
     have test : compulsoryGroups.sublists.all (fun L => decide (0<L.flatten.prod))=true := by decide
@@ -419,6 +472,172 @@ theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
     exact_mod_cast (by simpa only [one_mul] using (le_div_iff₀ zz).mp lowG : (↑(z^H):ℚ≥0)≤↑M)
   have high : M≤2*z^H := by exact_mod_cast (div_le_iff₀ zz).mp highG
   have fit : fitsGain (z^H) M G=true := decide_eq_true ⟨lowerNat,natUpper⟩
-  exact Bool.noConfusion (fit.symm.trans (fixed_exterior_gain_gap hh hw gs low high))
+  exact ⟨⟨B,i,j,G,gs,memG,ratio,low,high,fit⟩⟩
+
+/-- The classified fixed seed requires five exterior units. -/
+theorem fixed_exterior_five {n w : ℕ} (c : n∈candidates)
+    (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
+    (hw : w∈([20809,21031,22531,23011,24391] : List ℕ))
+    (oddR : Odd (n.factorization 3967)) (sm : ∀ p∈31::compulsoryGroups.flatten, p∈simple n) :
+    (∑ p∈inside n 65537,k 65537 p)+5 ≤ n.factorization 65537 := by
+  obtain ⟨L⟩ := actual_ledger c hs hw oddR sm
+  obtain ⟨zp,z2,sq⟩ := (hs 65537).mp (by simp)
+  have outside := candidate_outside_two c zp z2 sq (by decide)
+  by_contra! small
+  have h : exterior n∈([2,3,4] : List ℕ) := by simp [exterior]; omega
+  exact Bool.noConfusion (L.fits.symm.trans (fixed_exterior_gain_gap h hw L.allowed L.lower L.upper))
+
+/-- At exterior supply five every extra exterior simple prime exceeds 292897. -/
+theorem five_exterior_prime_cut {n w p : ℕ} (c : n∈candidates)
+    (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
+    (hw : w∈([20809,21031,22531,23011,24391] : List ℕ))
+    (oddR : Odd (n.factorization 3967)) (sm : ∀ q∈31::compulsoryGroups.flatten, q∈simple n)
+    (five : exterior n=5) (ps : p∈simple n) (out : p∉inside n 65537)
+    (other : p∉([31,8191,16381,7933,63463] : List ℕ)) : 292897<p := by
+  classical
+  let O := [31,8191,16381,7933,63463]
+  let S := insert 65537 (inside n 65537)
+  obtain ⟨L⟩ := actual_ledger c hs hw oddR sm
+  obtain ⟨_,B,i,j,groups⟩ := fixed_small_exterior_unique
+    (show exterior n∈([2,3,4,5] : List ℕ) by simp [five]) hw L.allowed L.lower L.upper L.fits
+  have ratio := L.ratio
+  rw [five,B,i,j] at ratio
+  change gain n S=(↑(2^69*3967:ℕ):ℚ≥0)/↑(65537^5:ℕ) at ratio
+  have smallO : ∀ q∈O, q∈31::compulsoryGroups.flatten ∧
+      q∉([[3,5,19,607,19423],[7,223]] : List (List ℕ)).flatten ∧ q≠65537 := by decide
+  have dis : Disjoint S (p::O).toFinset := Finset.disjoint_left.mpr (by
+    intro q qi ql
+    rcases List.mem_cons.mp (List.mem_toFinset.mp ql) with rfl | qo
+    · rcases Finset.mem_insert.mp qi with pe | pi
+      · have rep := ((hs 65537).mp (by simp)).2.2
+        have pp : Nat.Prime 65537 := by norm_num
+        have v := (pp.pow_dvd_iff_le_factorization (candidate_data c).1.2.ne').mp rep
+        have one := (mem_simple ps).2.2
+        rw [pe] at one
+        omega
+      · exact out pi
+    · obtain ⟨pf,notin,ne⟩ := smallO q qo
+      rcases Finset.mem_insert.mp qi with eq | pt
+      · exact ne eq
+      · have mem := (L.membership q).mpr ⟨pf,pt⟩
+        exact notin (groups ▸ mem))
+  have simpleO : ∀ q∈p::O, q∈simple n := by
+    intro q h
+    rcases List.mem_cons.mp h with rfl | qo
+    · exact ps
+    · exact sm q (smallO q qo).1
+  have si : S⊆n.primeFactors := by
+    apply Finset.insert_subset
+    · obtain ⟨pp,_,sq⟩ := (hs 65537).mp (by simp)
+      exact Nat.mem_primeFactors.mpr ⟨pp,(dvd_pow_self 65537 (by decide : 2≠0)).trans sq,
+        (candidate_data c).1.2.ne'⟩
+    · exact fun q h => (mem_simple (simpleVisits_subset n 65537 h)).1
+  have subset : S∪(p::O).toFinset⊆n.primeFactors := Finset.union_subset si
+    (fun q h => (mem_simple (simpleO q (List.mem_toFinset.mp h))).1)
+  have bound := (gain_monotone subset (Finset.Subset.refl _)).trans_eq (total_gain (candidate_data c).1)
+  change (∏ q∈S∪(p::O).toFinset,weight n q)≤2 at bound
+  rw [Finset.prod_union dis] at bound
+  change gain n S*gain n (p::O).toFinset≤2 at bound
+  rw [ratio,list_gain (p::O) (List.nodup_cons.mpr ⟨other,by decide⟩) simpleO,div_mul_div_comm] at bound
+  have ppos := (Nat.prime_of_mem_primeFactors (mem_simple ps).1).pos
+  have op : 0<O.prod := by decide
+  have den : (0:ℚ≥0)<↑(65537^5:ℕ)*↑((p::O).prod) := by
+    exact_mod_cast Nat.mul_pos (by decide : 0<(65537:ℕ)^5) (Nat.mul_pos ppos op)
+  have capNat : (2^69*3967)*shiftedProduct (p::O) ≤ 2*(65537^5*(p::O).prod) := by
+    exact_mod_cast (div_le_iff₀ den).mp bound
+  change (2^69*3967)*((p+1)*shiftedProduct O) ≤ 2*(65537^5*(p*O.prod)) at capNat
+  norm_num [O,shiftedProduct] at capNat
+  omega
+
+private theorem fixed_simple_data {n : ℕ} (c : n∈candidates)
+    (extra : ({7933,8191,16381,19423,63463} : Finset ℕ) ⊆ simple n) :
+    Odd (n.factorization 3967) ∧ ∀ p∈31::compulsoryGroups.flatten, p∈simple n := by
+  have oddR : Odd (n.factorization 3967) := by
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hR,_⟩ := c
+    exact hR
+  have sevenIn := (candidate_data c).2.1
+  have tab : (31::compulsoryGroups.flatten).all (fun p =>
+    decide (p∈seven ∨ p∈({7933,8191,16381,19423,63463}:Finset ℕ)))=true := by decide
+  have sm (p : ℕ) (hp : p∈31::compulsoryGroups.flatten) : p∈simple n :=
+    (of_decide_eq_true (List.all_eq_true.mp tab p hp)).elim (fun h => sevenIn h) (fun h => extra h)
+  exact ⟨oddR,sm⟩
+
+/-- In the upstream fixed branch, the binary row accounts for exactly one
+of the five exterior units. The remaining four come from exterior simple rows. -/
+theorem layer_four_external_simple_four {n m w : ℕ} (c : n∈candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
+    (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
+    (hw : w∈([20809,21031,22531,23011,24391] : List ℕ))
+    (extra : ({7933,8191,16381,19423,63463} : Finset ℕ) ⊆ simple n) :
+    4 ≤ ∑ p∈simple n \ inside n 65537,k 65537 p := by
+  obtain ⟨oddR,sm⟩ := fixed_simple_data c extra
+  have five := fixed_exterior_five c hs hw oddR sm
+  have total := Erdos1052LayerCuts.layer_four_simple_balance c ha hm hs hw
+  change (∑ p∈simple n,k 65537 p)+1=n.factorization 65537 at total
+  have split := Finset.sum_sdiff (simpleVisits_subset n 65537) (f:=k 65537)
+  change (∑ p∈simple n \ inside n 65537,k 65537 p)+(∑ p∈inside n 65537,k 65537 p)=_ at split
+  omega
+
+
+/-- One and the same supplier is exterior and above the square of the seed.
+The low-height support screen is an explicit input from the fixed-window analysis. -/
+theorem large_exterior_of_low_screen {n m w : ℕ} (c : n∈candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
+    (hs : ∀ q, q∈({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2∣n)
+    (hw : w∈([20809,21031,22531,23011,24391] : List ℕ))
+    (extra : ({7933,8191,16381,19423,63463} : Finset ℕ) ⊆ simple n)
+    (screen : ∀ p∈simple n, p≤65537^2 → 65537∣p+1 →
+      p∈({262147,1073758207,4159764463,4295032831} : Finset ℕ)) :
+    ∃ p∈simple n, p∉inside n 65537 ∧ 65537^2<p ∧ 65537∣p+1 := by
+  classical
+  let T := inside n 65537
+  let E := simple n \ T
+  let D := E.filter (fun p => 0<k 65537 p)
+  let W : Finset ℕ := {262147,1073758207,4159764463,4295032831}
+  have zp : Nat.Prime 65537 := by norm_num
+  by_contra! no
+  have data (p : ℕ) (hp : p∈D) : p∈W ∧ k 65537 p=1 := by
+    obtain ⟨pe,hit⟩ := Finset.mem_filter.mp hp
+    obtain ⟨ps,po⟩ := Finset.mem_sdiff.mp pe
+    have dv := (zp.pow_dvd_iff_le_factorization (by omega : p+1≠0)).mpr (show 1≤k 65537 p from hit)
+    rw [pow_one] at dv
+    have low : p≤65537^2 := by
+      by_contra! high
+      exact no p ps po high dv
+    refine ⟨screen p ps low dv,?_⟩
+    by_contra! notOne
+    have sq := (zp.pow_dvd_iff_le_factorization (by omega : p+1≠0)).mpr (show 2≤k 65537 p by omega)
+    obtain ⟨x,hx⟩ := sq
+    have evenP := simple_shift_even ps
+    norm_num at hx low
+    omega
+  have sub : D⊆W := fun p hp => (data p hp).1
+  have eq : (∑ p∈E,k 65537 p)=D.card := by
+    have same : (∑ p∈D,k 65537 p)=∑ p∈E,k 65537 p := by
+      apply Finset.sum_subset (Finset.filter_subset _ _)
+      intro p pe miss
+      by_contra! nz
+      exact miss (Finset.mem_filter.mpr ⟨pe,by omega⟩)
+    rw [←same]
+    calc
+      _ = ∑ _p∈D,(1:ℕ) := Finset.sum_congr rfl (fun p hp => (data p hp).2)
+      _ = D.card := by simp
+  have four := layer_four_external_simple_four c ha hm hs hw extra
+  change 4≤∑ p∈E,k 65537 p at four
+  rw [eq] at four
+  have wc : W.card=4 := by decide
+  have all : D=W := Finset.eq_of_subset_of_card_le sub (by rw [wc]; exact four)
+  have ext : exterior n=5 := by
+    have bal := Erdos1052LayerCuts.layer_four_simple_balance c ha hm hs hw
+    change (∑ p∈simple n,k 65537 p)+1=n.factorization 65537 at bal
+    have split := Finset.sum_sdiff (simpleVisits_subset n 65537) (f:=k 65537)
+    change (∑ p∈E,k 65537 p)+(∑ p∈T,k 65537 p)=_ at split
+    change n.factorization 65537-(∑ p∈T,k 65537 p)=5
+    rw [all,wc] at eq
+    omega
+  have bad : 262147∈D := by rw [all]; decide
+  obtain ⟨ps,po⟩ := Finset.mem_sdiff.mp (Finset.mem_filter.mp bad).1
+  obtain ⟨oddR,sm⟩ := fixed_simple_data c extra
+  exact (by decide : ¬292897<262147) (five_exterior_prime_cut c hs hw oddR sm ext ps po (by decide))
 
 end Erdos1052FixedForestGain

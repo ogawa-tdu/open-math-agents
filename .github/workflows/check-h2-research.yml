@@ -120,8 +120,12 @@ jobs:
             let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
             for decl in [``Erdos1052SeedRowSplitting.exterior_factor_count,
                          ``Erdos1052SeedRowSplitting.exterior_lt_four_forces_power_of_two,
+                         ``Erdos1052FixedForestGain.fixed_small_exterior_unique,
+                         ``Erdos1052FixedForestGain.gain_five_exterior_cut,
                          ``Erdos1052FixedForestGain.fixed_exterior_gain_gap,
                          ``Erdos1052FixedForestGain.fixed_exterior_five,
+                         ``Erdos1052FixedForestGain.layer_four_external_simple_four,
+                         ``Erdos1052FixedForestGain.large_exterior_of_low_screen,
                          ``Erdos1052FixedForestGain.gain_five_survives,
                          ``Erdos1052LayerCuts.layer_four_seed_divisibility,
                          ``Erdos1052LayerCuts.layer_four_raised_simple_supply,
