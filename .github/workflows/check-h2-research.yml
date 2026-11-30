@@ -7,6 +7,7 @@ on:
       - .github/workflows/check-h2-research.yml
       - research/erdos1052-h2/*.lean
       - research/erdos1052-h2/global_synthesis/TwoPathWindow.lean
+      - research/erdos1052-h2/global_synthesis/TerminalLayer.lean
       - research/erdos1052-h2/lean-toolchain
       - research/erdos1052-h2/lakefile.toml
       - research/erdos1052-h2/lake-manifest.json
@@ -54,6 +55,7 @@ jobs:
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean global_synthesis/TwoPathWindow.lean
+          lake env lean global_synthesis/TerminalLayer.lean
           lake env lean --stdin <<'LEAN'
           import H2WTerminalSixteen
           import H2FirstDefectDigits
