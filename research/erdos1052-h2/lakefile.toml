@@ -24,6 +24,7 @@ roots = [
   "FermatShallowLedger",
   "H2SeedForest",
   "H2FermatSeedValuation",
+  "H2SupplierConcentration",
   "SeedForestReceiver",
   "H2SeedReceiver",
   "H2PathArithmetic",

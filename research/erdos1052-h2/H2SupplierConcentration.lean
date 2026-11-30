@@ -1,0 +1,113 @@
+import H2FermatSeedValuation
+
+/-! Individual contributions along a simple-prime tree below a shifted power. -/
+
+namespace Erdos1052SupplierConcentration
+open Erdos1052H2Supply Erdos1052H2Supply.Support Erdos1052SeedFactors
+open Erdos1052SeedRecursion Erdos1052SeedActual Erdos1052H2SeedForest
+
+/-- A vertex below X+1 gives X+D = L*(p+1), with a small positive D.
+The cofactor at the first vertex continues to divide L. -/
+theorem visit_row {n X p : ℕ}
+    (hp : p ∈ visits (kids n) (children n (X+1))) :
+    ∃ P ∈ children n (X+1), ∃ C L D : ℕ,
+      X+1 = P*C ∧ C ∣ L ∧ 0 < D ∧ D ≤ 2*L ∧ X+D = L*(p+1) := by
+  have descend {C : ℕ} (fuel x L D : ℕ) (hx : x ∈ simple n)
+      (div : C ∣ L) (pos : 0 < D) (cap : D ≤ 2*L) (eq : X+D = L*(x+1))
+      (vis : p ∈ occurrences (kids n) fuel x) :
+      ∃ M E : ℕ, C ∣ M ∧ 0 < E ∧ E ≤ 2*M ∧ X+E = M*(p+1) := by
+    induction fuel generalizing x L D with
+    | zero => simp [occurrences] at vis
+    | succ f ih =>
+      simp only [occurrences,List.mem_cons,List.mem_flatMap,Finset.mem_toList] at vis
+      rcases vis with rfl | ⟨y,hy,more⟩
+      · exact ⟨L,D,div,pos,cap,eq⟩
+      · obtain ⟨c,hc⟩ := child_dvd hy
+        have lt := child_lt hx hy
+        have c2 : 2 ≤ c := by
+          by_contra! small
+          interval_cases c <;> simp_all <;> omega
+        have le : 2*L ≤ L*c := by simpa [Nat.mul_comm] using Nat.mul_le_mul_left L c2
+        refine ih y (L*c) (D+L*c) (child_simple hy) (dvd_mul_of_dvd_left div _) (by omega)
+          (by omega) ?_ more
+        calc
+          X + (D+L*c) = (X+D)+L*c := by omega
+          _ = L*(y*c)+L*c := by rw [eq,hc]
+          _ = (L*c)*(y+1) := by ring
+  simp only [visits,List.mem_flatMap,Finset.mem_toList] at hp
+  obtain ⟨P,hP,visit⟩ := hp
+  obtain ⟨C,hC⟩ := child_dvd hP
+  have cpos : 0 < C := by by_contra! bad; simp [show C=0 by omega] at hC
+  obtain ⟨L,D,div,pos,cap,eq⟩ := descend (P+1) P C (C+1) (child_simple hP)
+    (dvd_refl C) (by omega) (by omega) (by nlinarith only [hC]) visit
+  exact ⟨P,hP,C,L,D,hC,div,pos,cap,eq⟩
+
+private theorem square_lt_of_row {X p L D u : ℕ}
+    (divX : u ∣ X) (divP : u ∣ p+1) (u4 : u%4=1) (large : 1<u)
+    (ep : 2 ∣ p+1) (el : 2 ∣ L) (pos : 0<D) (cap : D≤2*L)
+    (row : X+D=L*(p+1)) : u^2<X := by
+  have divD := (Nat.dvd_add_right divX).mp
+    (show u ∣ X+D by rw [row]; exact dvd_mul_of_dvd_right divP L)
+  have small := Nat.le_of_dvd pos divD
+  obtain ⟨j,hj⟩ := el
+  have gap : u+3 ≤ 2*L := by omega
+  obtain ⟨c,hc⟩ := divP
+  have c2 : 2 ≤ c := by
+    by_contra! bad
+    interval_cases c <;> simp_all <;> omega
+  have lower := Nat.mul_le_mul_left L (Nat.mul_le_mul_left u c2)
+  obtain ⟨v,hv⟩ := Nat.exists_eq_add_of_le (show 2≤u by omega)
+  rw [hv] at lower gap hc ⊢
+  have both := Nat.mul_le_mul_right (v+1) gap
+  rw [hc] at row
+  nlinarith only [lower,both,cap,row]
+
+/-- A positive contribution by one vertex below its own shifted prime power
+is strictly less than half the exponent for every z congruent to one mod four. -/
+theorem inside_strict_half {n z p : ℕ} (perf : ByUnitaryProduct n) (zp : z.Prime)
+    (z4 : z%4=1) (hp : p ∈ inside n z) (hit : 0 < (p+1).factorization z) :
+    2*(p+1).factorization z < n.factorization z := by
+  let k := (p+1).factorization z
+  let g := n.factorization z
+  have ps := simpleVisits_subset n z hp
+  have budget := partial_budget (z:=z) perf (by omega) {p} (Finset.singleton_subset_iff.mpr ps)
+  have kg : k ≤ g := by simpa [k,g] using budget
+  have vis : p ∈ visits (kids n) (children n (z^g+1)) := List.mem_toFinset.mp hp
+  obtain ⟨P,hP,C,L,D,hC,div,pos,cap,row⟩ := visit_row vis
+  have zmod : z ≡ 1 [MOD 4] := z4
+  have pow4 (e : ℕ) : z^e % 4 = 1 := by
+    have h : z^e ≡ 1 [MOD 4] := by simpa only [one_pow] using zmod.pow e
+    exact h
+  have evenX : 2 ∣ z^g+1 := by have := pow4 g; omega
+  have evenC : 2 ∣ C := by
+    rw [hC] at evenX
+    apply (Nat.prime_two.dvd_mul.mp evenX).resolve_left
+    exact fun h => (mem_simple (child_simple hP)).2.1
+      ((Nat.prime_dvd_prime_iff_eq Nat.prime_two (Nat.prime_of_mem_primeFactors
+        (mem_simple (child_simple hP)).1)).mp h).symm
+  have uk : 1 < z^k := by
+    have h := Nat.pow_le_pow_right zp.pos (show 1≤k from hit)
+    rw [pow_one] at h
+    exact lt_of_lt_of_le zp.one_lt h
+  have sq := square_lt_of_row (pow_dvd_pow z kg)
+    ((zp.pow_dvd_iff_le_factorization (by omega : p+1≠0)).mpr (le_refl k))
+    (pow4 k) uk (simple_shift_even ps) (evenC.trans div) pos cap row
+  change 2*k < g
+  by_contra! bad
+  have cmp := Nat.pow_le_pow_right zp.pos bad
+  rw [Nat.mul_comm 2 k,pow_mul] at cmp
+  exact sq.not_ge cmp
+
+/-- Uniform over all classified Fermat layers t >= 2. -/
+theorem candidate_layer_inside_strict_half {n t z p : ℕ}
+    (cand : n ∈ Erdos1052H2Audit.candidates) (ht : 1<t) (zp : z.Prime)
+    (zd : z ∣ Nat.fermatNumber t) (hp : p ∈ inside n z)
+    (hit : 0 < (p+1).factorization z) :
+    2*(p+1).factorization z < n.factorization z := by
+  obtain ⟨j,hj⟩ := Nat.fermat_primeFactors_one_lt t z ht zp zd
+  have four : 4 ∣ 2^(t+2) := by rw [pow_add]; exact dvd_mul_left _ _
+  obtain ⟨v,hv⟩ := four
+  have h : z=4*(j*v)+1 := by rw [hj,hv]; ring
+  exact inside_strict_half (candidate_data cand).1 zp (by omega) hp hit
+
+end Erdos1052SupplierConcentration
