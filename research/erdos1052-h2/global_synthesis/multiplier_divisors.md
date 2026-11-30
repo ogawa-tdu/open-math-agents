@@ -92,20 +92,72 @@ For a simple vertex $q$ consider the following three alternatives.
 
 Start at each binary root in the component at $d>1$ and descend while the current vertex has a unique child $u$ and satisfies $q=2u-1$. If a vertex satisfying an alternative is encountered, its value is $1\bmod d$, since every root is $1\bmod d$ and $d$ is odd. In particular it is at least $2d+1$. Otherwise the entire forest consists of disjoint doubling chains with distinct leaves $2^h-1$. Each $h$ is an odd prime: the leaf 3 cannot be one modulo $d>1$ odd. Every such leaf has $d\mid2^{h-1}-1$.
 
-**If all chains have this form, one leaf is exactly $2B^s-1$, where $s=d/\operatorname{rad}(d)$.** In particular $bs+1$ must be prime and the least prime factor of $d$ must divide $B-1$.
+**More strongly, every forest that spends no repeated odd prime ($C_d=1$) must contain the leaf $2B^s-1$, where $s=d/\operatorname{rad}(d)$.** This assertion allows arbitrary branching and arbitrary dyadic factors. At every vertex that has children, retain one child edge and delete the others. Each resulting path starts at an original leaf: every former nonleaf retained a child, and every simple child had at most one owner. All vertices are still covered exactly once. A leaf is $2^h-1$ with $h$ prime. Along a path each successive prime is at least twice the preceding prime minus one. Thus a path with $k$ further vertices has abundancy at most that of the successive integers $2^i(2^h-2)+1$, $0\le i\le k$. Their factors telescope to $2^{h+k}/(2^k(2^h-2)+1)\le(1-2^{1-h})^{-1}$. Each $h$ occurs at most once across the forest.
 
-Indeed $C_d=1$, so $\omega(d)$ is odd and $\log G_d=-V_d$. In the Möbius sum every index other than $s$ is an odd multiple of $s$ at least $3s$. With $x=B^s=2^{bs}$ this gives
+Since $C_d=1$, the even case is impossible and $\log G_d=-V_d$. In the Möbius sum every index other than $s$ is an odd multiple of $s$ at least $3s$. With $x=B^s=2^{bs}$ this gives
 $$
  \left|\log G_d-\log(1+x^{-1})\right|
  \le \frac{1}{x^2(x-1)} < x^{-2}.
 $$
-A chain of length $k$ beyond its leaf has total factor $2^{h+k}/(2^k(2^h-2)+1)\le (1-2^{1-h})^{-1}$. If any $h<bs+1$ then $h\le bs-1$ by parity. Its leaf alone gives $\log G_d>\log(1+2/x)\ge 2/(x+2)>1/x+1/x^2$, a contradiction. If all $h>bs+1$, then $h\ge bs+3$. Each $h$ occurs at most once, so summing $-\log(1-y)\le y/(1-y)$ over all integers $h\ge bs+3$ gives $\log G_d\le2/(4x-1)$. But $\log G_d\ge1/(x+1)-1/x^2>2/(4x-1)$ for $x\ge16$. This proves the required leaf exists.
+If any $h<bs+1$, then $h\le bs-1$: $bs$ is even and at least 16, and $h$ is prime. Its leaf alone gives $\log G_d>\log(1+2/x)\ge 2/(x+2)>1/x+1/x^2$, a contradiction. If all $h>bs+1$, primality gives $h\ge bs+3$. Summing the path upper bounds with $-\log(1-y)\le y/(1-y)$ over all integers $h\ge bs+3$ yields $\log G_d\le2/(4x-1)$. But $\log G_d\ge1/(x+1)-1/x^2>2/(4x-1)$ for $x\ge16$. Hence a leaf has $h=bs+1$.
 
-Now $d\mid2^{bs}-1=B^s-1$. For the least prime $\ell\mid d$, every prime of $s$ is at least $\ell$, so $\gcd(s,\ell-1)=1$. The order of $B$ modulo $\ell$ divides both numbers and must be one. This proves $\ell\mid B-1$. Also, for *any* layer and fixed $s$, at most one divisor $d>1$ with this $s$ can have a forest of pure chains: two would use the same simple leaf. In particular at most one squarefree nontrivial divisor can have such a forest.
+If, in addition, the original forest consists only of exact single-child doubling steps, then $d\mid2^{bs}-1=B^s-1$ by transport down the chain. For the least prime $\ell\mid d$, every prime of $s$ is at least $\ell$, so $\gcd(s,\ell-1)=1$. The order of $B$ modulo $\ell$ divides both numbers and must be one. Thus $\ell\mid B-1$.
+
+**Counting the odd factors consumed.** For any actual layer and given $s$, at most one divisor $d>1$ with this $s$ can have $C_d=1$, since two would use the same simple leaf. There are $\tau(m/\operatorname{rad}(m))$ possible $s$ as $d$ runs through the divisors of $m$: a prime of exponent $v$ in $m$ permits exponents $0,\ldots,v-1$ in $s$. Thus
+$$
+ \tau(m)-1-\tau(m/\operatorname{rad}(m))\le e+f+g,
+ \qquad 2^{\omega(m)}-2\le e+f+g .
+$$
+The second inequality uses only squarefree divisors. At fixed $g$, all but at most $g$ of the forests counted on the left must spend $3967$ or $w$.
+
+**In layer four every component with $s\equiv1\pmod5$ spends a repeated odd prime, even with unrestricted branching.** Suppose otherwise and put $x=65536^s$. Its least leaf is then $L=2x-1$. The first successor on its selected path, if present, is $cL-1$ for a positive even $c$. For $c=2,4,6$ these numbers are composite: $11\mid4x-3$ since $65536\equiv9\pmod{11}$ and $9^5\equiv1$; $3\mid8x-5$ and $5\mid12x-7$ since $x\equiv1\pmod{15}$. Each number exceeds its indicated divisor. The three congruences for all $s$ in this class are in the Lean lemma `layer_four_leaf_successors`. Hence $c\ge8$. The sum of reciprocals from that successor onward is at most $2/(8L-2)$ by geometric growth of $p-1$. Every other leaf has odd exponent $h\ge16s+3$. Summing the earlier path bounds only over odd $h$ gives
+$$
+ \log G_d\le \frac1{2x-1}+\frac2{16x-10}
+             +\frac4{3(4x-1)}
+       < \frac1{x+1}-\frac1{x^2},
+$$
+contradicting the Möbius lower bound. For the strict comparison multiply by $x$: at $x\ge1000$ the three terms on the left are bounded above by $501/1000,126/1000,334/1000$, whereas the right is greater than $998/1000$.
+
+For each $\ell^v\parallel m$ choose the exponent of $\ell$ in $d$ to be zero or a positive integer congruent to one modulo four. Since $5\nmid m$, all such divisors have $s\equiv1\pmod5$. Excluding $d=1$ and summing the disjoint costs proves
+$$
+ \boxed{\ \prod_{\ell^v\parallel m}\big(1+\lceil v/4\rceil\big)-1\le e+f+g\ }.
+$$
+In particular every nontrivial squarefree divisor must spend a repeated odd prime, $\Omega(m)\le4(e+f+g)$ counting factors with multiplicity, and $\tau(m)\le(1+e+f+g)^4$. These bounds constrain the shape of $m$ independently of the sizes of its prime factors. They still allow a single arbitrarily large prime divisor.
 
 ### All multiplier divisors in the fixed layer
 
 At $t=4$ one has $B-1=65535=3\cdot5\cdot17\cdot257$. The first three primes are excluded by the certified roughness theorem. For $257$ the witness is $82241\mid65536^{257}+1$, with $82241\equiv2\bmod3$ and $\gcd(82241,10\cdot65537)=1$ (Lean theorem `layer_four_no_257`). The necessary condition on the least prime is therefore impossible. **For every $d>1$ dividing an actual multiplier, its forest contains a vertex satisfying an alternative, congruent to one modulo $d$ and at least $2d+1$.** These vertices are distinct for different $d$, even if $m$ is a prime power. In particular the largest such vertex is at least $2m+1$ when $m>1$. This conclusion is independent of $g$. The Möbius sum, forest cancellation and chain estimates in this argument are paper proofs. The discrete comparison with the next power of two is also isolated in Lean as `component_spends_odd`.
+
+### If a prime component spends only the seed
+
+Let $d=\ell$ be a prime divisor of $m$ at $t=4$. If its forest avoids both $3967$ and $w$, write $C_\ell=z^k$ with $z=B+1=65537$. Then
+$$
+                 k\in\{12,13\}\quad\text{or}\quad k\ge8192 .
+$$
+When $g\le8192$ one has $k\le g-1$, so only 12 and 13 remain. Such a component must contain the same two simple primes $8191$ and $16381$, so there is at most one of them. Every other prime divisor of $m$ has a component spending $3967$ or $w$. This includes the smallest admissible seed exponent $g=128$. The counts 12 and 13 are necessary possibilities, not examples realized by candidates.
+
+**Proof.** The squarefree result gives $k\ge1$. Assume $k\le8191$. From $\Phi_{2\ell}(B)=(B^\ell+1)/(B+1)$, the ratio $G_\ell$ is a dyadic power times $(1+B^{-1})^{k+1}/(1+B^{-\ell})$. The latter lies strictly between one and $\exp(1/8)<2$. Since $1<G_\ell\le31/16$, and twice the latter ratio exceeds two, the dyadic power is one. Thus
+$$
+ (k+1)/(B+1)-B^{-\ell}\le\log G_\ell<(k+1)/B\le1/8.
+$$
+
+Partition the vertices into paths by retaining one child per nonleaf as before. Now each leaf is $2^u z^v-1$, $u\ge1$, $v\ge0$. For $v=0$, no Mersenne leaf of exponent below 13 is possible: 3 and 7 alone exceed the log cap $1/8$; 31 lies outside the forest, 127 is excluded by the small-prime support, and $2^{11}-1$ is composite. Excluding the possible leaf $8191$ for a moment, the paths with $v=0$ contribute at most
+$$
+ U=1/(2B-1)+2/(16B-10)+4/[3(4B-1)]
+$$
+to the log, by the successor calculation for the possible $131071$ path and the sum for all larger odd exponents. This upper bound still holds when one of those paths is absent.
+
+For $v=1$, $u$ must be even: the leaf exceeds 5, is simple and is $1\bmod3$, while $z\equiv-1\bmod3$. Summing the log bound $2/(2^u z^v-2)$ for each distinct possible leaf gives at most $4/[3(2z-1)]$ for $v=1$. For $v\ge2$, sum over all $u\ge1$, using $1-2/(2^u z^v)\ge1-z^{-2}$ and geometric series in $u,v$. All the $v>0$ paths together contribute at most
+$$
+ S=4/[3(2z-1)]+2/[(1-z^{-2})z(z-1)].
+$$
+Here $U+S<2/z-B^{-2}$. Hence the lower bound for $k\ge1$ forces the leaf $8191$.
+
+This prime is owned by the compulsory simple prime $16381$ in the fixed branch, and cannot be a binary root in this component. Its path therefore contains both vertices, since $16381+1=2\cdot8191$ has a unique simple child. The next vertex, if present, is at least $8\cdot16381-1$: the values $c\cdot16381-1$ at $c=2,4,6$ have factors $181,3,5$. The log contribution of this path is at most
+$$
+ T=1/8191+1/16381+2/(8\cdot16381-2).
+$$
+The two compulsory factors alone give $\log G_\ell\ge1/8192+1/16382>12/B$, while $U+S+T<15/z-B^{-2}$. Applying the two-sided log bound forces $12\le k\le13$. For scale, $B(U+S)<1.626$ and $B(U+S+T)<14.627$. The exact rational comparisons and small successor divisors appear in Lean as `fixed_layer_leaf_caps`; the path sums and the conclusion for $k$ use the paper argument above. [Fixed-branch support and ownership](high_window.md)
 
 ### A finiteness criterion for every fixed layer
 

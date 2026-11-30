@@ -121,6 +121,8 @@ jobs:
                          ``Erdos1052LayerCuts.layer_four_no_base_minus_one_factor,
                          ``Erdos1052LayerCuts.component_spends_odd,
                          ``Erdos1052LayerCuts.leaf_base_modEq,
+                         ``Erdos1052LayerCuts.layer_four_leaf_successors,
+                         ``Erdos1052LayerCuts.fixed_layer_leaf_caps,
                          ``Erdos1052LayerCuts.binary_tail_prime,
                          ``Erdos1052LayerCuts.binary_root_budget,
                          ``Erdos1052LayerCuts.binary_multiplier_no_common_prime,

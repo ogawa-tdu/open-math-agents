@@ -73,6 +73,41 @@ theorem leaf_base_modEq {B s p : ℕ} (pp : p.Prime) (positive : 0<s)
   rw [Nat.eq_one_of_dvd_one div,pow_one] at eq
   exact (ZMod.natCast_eq_natCast_iff B 1 p).mp (by simpa only [x,Nat.cast_one] using eq)
 
+/-- In the layer-four leaf estimate with s = 1 mod 5, each of the first
+three even multiples of the required leaf, less one, has a proper divisor. -/
+theorem layer_four_leaf_successors (s : ℕ) (res : s%5=1) :
+    11 ∣ 4*65536^s-3 ∧ 3 ∣ 8*65536^s-5 ∧ 5 ∣ 12*65536^s-7 := by
+  let x := 65536^s
+  change 11 ∣ 4*x-3 ∧ 3 ∣ 8*x-5 ∧ 5 ∣ 12*x-7
+  have eleven : x ≡ 9 [MOD 11] := by
+    have hs : s=5*(s/5)+1 := by omega
+    have step : (65536:ℕ)^5 ≡ 1 [MOD 11] := by decide
+    have last : 65536 ≡ 9 [MOD 11] := by decide
+    calc
+      x = ((65536:ℕ)^5)^(s/5)*65536 := by
+        dsimp only [x]
+        conv_lhs => rw [hs,pow_succ,pow_mul]
+      _ ≡ 9 [MOD 11] := by simpa only [one_pow,one_mul] using (step.pow (s/5)).mul last
+  have fifteen : x ≡ 1 [MOD 15] := by
+    simpa only [x,one_pow] using (show 65536 ≡ 1 [MOD 15] by decide).pow s
+  change x%11=9 at eleven
+  change x%15=1 at fifteen
+  have a := Nat.mod_add_div x 11
+  have b := Nat.mod_add_div x 15
+  exact ⟨⟨4*(x/11)+3,by omega⟩,⟨40*(x/15)+1,by omega⟩,⟨36*(x/15)+1,by omega⟩⟩
+
+/-- Exact comparisons for the ordinary and seed-bearing leaf paths in the
+fixed layer. The possible 8191 path also contains its unique owner 16381. -/
+theorem fixed_layer_leaf_caps :
+    (181 ∣ (2*16381-1 : ℕ) ∧ 3 ∣ (4*16381-1 : ℕ) ∧ 5 ∣ (6*16381-1 : ℕ)) ∧
+    (let B : ℚ := 65536
+     let z := B+1
+     let U := 1/(2*B-1)+2/(16*B-10)+4/(3*(4*B-1))
+     let S := 4/(3*(2*z-1))+2/((1-1/z^2)*z*(z-1))
+     let T : ℚ := 1/8191+1/16381+2/(8*16381-2)
+     U+S < 2/z-1/B^2 ∧ U+S+T < 15/z-1/B^2 ∧ 12/B < 1/8192+1/16382) := by
+  decide +kernel
+
 /-- The only possible small Mersenne leaf index above the roughness
 threshold is itself forbidden in the fixed layer. -/
 theorem layer_four_no_257 {n m : ℕ} (cand : n∈candidates)
@@ -324,7 +359,7 @@ theorem layer_four_no_base_minus_one_factor {n m d : ℕ} (cand : n∈candidates
       omega
     · have := Nat.le_of_dvd (by decide : 0<17) h
       omega
-  · have eq := (Nat.prime_dvd_prime_iff_eq dp (by decide : Nat.Prime 257)).mp last
+  · have eq := (Nat.prime_dvd_prime_iff_eq dp (by decide +kernel : Nat.Prime 257)).mp last
     exact layer_four_no_257 cand ha hm (eq ▸ dm)
 
 theorem layer_four_multiplier_gap {n m : ℕ} (cand : n ∈ candidates)
