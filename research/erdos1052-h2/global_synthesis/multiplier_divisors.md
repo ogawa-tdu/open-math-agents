@@ -128,36 +128,41 @@ In particular every nontrivial squarefree divisor must spend a repeated odd prim
 
 At $t=4$ one has $B-1=65535=3\cdot5\cdot17\cdot257$. The first three primes are excluded by the certified roughness theorem. For $257$ the witness is $82241\mid65536^{257}+1$, with $82241\equiv2\bmod3$ and $\gcd(82241,10\cdot65537)=1$ (Lean theorem `layer_four_no_257`). The necessary condition on the least prime is therefore impossible. **For every $d>1$ dividing an actual multiplier, its forest contains a vertex satisfying an alternative, congruent to one modulo $d$ and at least $2d+1$.** These vertices are distinct for different $d$, even if $m$ is a prime power. In particular the largest such vertex is at least $2m+1$ when $m>1$. This conclusion is independent of $g$. The Möbius sum, forest cancellation and chain estimates in this argument are paper proofs. The discrete comparison with the next power of two is also isolated in Lean as `component_spends_odd`.
 
-### If a prime component spends only the seed
+### Every odd squarefree component needs 3967 or w at the smallest seed exponent
 
-Let $d=\ell$ be a prime divisor of $m$ at $t=4$. If its forest avoids both $3967$ and $w$, write $C_\ell=z^k$ with $z=B+1=65537$. Then
+At $t=4$, take a squarefree divisor $d>1$ of $m$ whose component spends neither $3967$ nor $w$. Then $C_d=z^k$ and $k\ge1$. The possibilities satisfy
 $$
-                 k\in\{12,13\}\quad\text{or}\quad k\ge8192 .
+ k\ge8192\quad\text{or}\quad (k=1\ \text{and}\ \omega(d)\ \text{is even}).
 $$
-When $g\le8192$ one has $k\le g-1$, so only 12 and 13 remain. Such a component must contain the same two simple primes $8191$ and $16381$, so there is at most one of them. Every other prime divisor of $m$ has a component spending $3967$ or $w$. This includes the smallest admissible seed exponent $g=128$. The counts 12 and 13 are necessary possibilities, not examples realized by candidates.
+Thus **when $g\le8192$, every $d$ with odd $\omega(d)$ among the squarefree divisors must spend $3967$ or $w$**. This applies in particular to every prime divisor of $m$, including when $m$ itself is prime. For $m>1$, writing $r=\omega(m)$, disjointness gives the unconditional fixed-layer bound
+$$
+       2^{r-1}\le e+f+\left\lfloor (g-1)/8192\right\rfloor .
+$$
+A component that spends a repeated base is counted once even if its consumption is large.
 
-**Proof.** The squarefree result gives $k\ge1$. Assume $k\le8191$. From $\Phi_{2\ell}(B)=(B^\ell+1)/(B+1)$, the ratio $G_\ell$ is a dyadic power times $(1+B^{-1})^{k+1}/(1+B^{-\ell})$. The latter lies strictly between one and $\exp(1/8)<2$. Since $1<G_\ell\le31/16$, and twice the latter ratio exceeds two, the dyadic power is one. Thus
+**Normalization.** The previous result at $s=1$ rules out $k=0$. Suppose $k\le8191$ and put $j=k-(-1)^{\omega(d)}$, so $0\le j\le8192$. By the Möbius formula $\log G_d$ differs from $j\log(1+B^{-1})$ by an integer multiple of $\log2$ and an error smaller than $B^{-2}$. The integer is zero: a negative value would give $G_d<1$ and a positive value would give $G_d\ge2\exp(-B^{-2})>31/16$. Consequently
 $$
- (k+1)/(B+1)-B^{-\ell}\le\log G_\ell<(k+1)/B\le1/8.
+ jB/(B+1)-1/B<B\log G_d<j+1/B,\qquad \log G_d<1/8+B^{-2}.
 $$
+Here $B=65536$ and $z=B+1$. Every leaf is $2^u z^v-1$. For $v=0$ no leaf below $8191$ is possible. The leaves 3 and 7 would individually exceed the log bound (already $\log(8/7)\ge 1/7-1/98$); 31 is owned by $3967$, 127 is excluded by small-prime support, and $2^{11}-1$ is composite. For $v>0$ the leaf is larger than $8191$. Every vertex is therefore at least $8191$.
 
-Partition the vertices into paths by retaining one child per nonleaf as before. Now each leaf is $2^u z^v-1$, $u\ge1$, $v\ge0$. For $v=0$, no Mersenne leaf of exponent below 13 is possible: 3 and 7 alone exceed the log cap $1/8$; 31 lies outside the forest, 127 is excluded by the small-prime support, and $2^{11}-1$ is composite. Excluding the possible leaf $8191$ for a moment, the paths with $v=0$ contribute at most
-$$
- U=1/(2B-1)+2/(16B-10)+4/[3(4B-1)]
-$$
-to the log, by the successor calculation for the possible $131071$ path and the sum for all larger odd exponents. This upper bound still holds when one of those paths is absent.
+**All vertices through $X=2^{26}$.** Two simple children, or a simple child together with $z$, already make the shift exceed $X+1$. This also holds for $z^2$. Hence each $p\le X$ has $p=2^u c-1$, where $1\le u\le26$ and $c=1,z$, or a smaller simple prime in the same forest. Such primes are $1\bmod3$. If $c=8191$, the compulsory owner gives $p=16381$. Induction in increasing prime order gives the following upper support. The list is allowed to overcount simultaneous membership.
 
-For $v=1$, $u$ must be even: the leaf exceeds 5, is simple and is $1\bmod3$, while $z\equiv-1\bmod3$. Summing the log bound $2/(2^u z^v-2)$ for each distinct possible leaf gives at most $4/[3(2z-1)]$ for $v=1$. For $v\ge2$, sum over all $u\ge1$, using $1-2/(2^u z^v)\ge1-z^{-2}$ and geometric series in $u,v$. All the $v>0$ paths together contribute at most
-$$
- S=4/[3(2z-1)]+2/[(1-z^{-2})z(z-1)].
-$$
-Here $U+S<2/z-B^{-2}$. Hence the lower bound for $k\ge1$ forces the leaf $8191$.
+| Type | Possible vertices through $2^{26}$ |
+| --- | --- |
+| Leaves | 8191, 131071, 262147, 524287 |
+| Other vertices | 16381, 1048573, 4194271, 16777183, 33548287, 33554167, 67108351 |
 
-This prime is owned by the compulsory simple prime $16381$ in the fixed branch, and cannot be a binary root in this component. Its path therefore contains both vertices, since $16381+1=2\cdot8191$ has a unique simple child. The next vertex, if present, is at least $8\cdot16381-1$: the values $c\cdot16381-1$ at $c=2,4,6$ have factors $181,3,5$. The log contribution of this path is at most
+For every listed predecessor and every permitted $u$, a next value passing the necessary conditions either appears in the table or has a checked proper factor. This is the finite closure lemma `seed_only_prefix_closed`. [Lean tables and bounds](../H2MultiplierDivisors.lean) · [Ownership of 8191](high_window.md)
+
+**The whole tail.** Partition the forest into paths by retaining one child per nonleaf. From a first vertex $p$ onward, the reciprocal sum on the path is at most $2/(p-1)$ because successive values of $p-1$ at least double. At most four paths start at leaves through $X$. For higher Mersenne leaves sum over all exponents $u\ge27$. For higher leaves $2^u z-1$, $u$ is even by reduction modulo three and satisfies $u\ge10$. For $v\ge2$ sum over all $u\ge1$, using $1-2/(2^u z^v)\ge1-z^{-2}$. The resulting log tail bound is
 $$
- T=1/8191+1/16381+2/(8\cdot16381-2).
+ T=\frac8{X-1}+\frac4{2^{27}-2}+\frac8{3(2^{10}z-2)}
+        +\frac2{(1-z^{-2})z(z-1)} .
 $$
-The two compulsory factors alone give $\log G_\ell\ge1/8192+1/16382>12/B$, while $U+S+T<15/z-B^{-2}$. Applying the two-sided log bound forces $12\le k\le13$. For scale, $B(U+S)<1.626$ and $B(U+S+T)<14.627$. The exact rational comparisons and small successor divisors appear in Lean as `fixed_layer_leaf_caps`; the path sums and the conclusion for $k$ use the paper argument above. [Fixed-branch support and ownership](high_window.md)
+Let $P$ be the sum of reciprocals of all eleven table entries. The exact rational checks give $B(P+T)<12.98$ and $B(P+T-1/8191-1/16381)<0.98$. If 8191 is absent, 16381 is also absent because its shift requires 8191. Then $B\log G_d<0.98$, excluding every $j\ge1$. If 8191 is present, its unique owner 16381 also lies in the forest (8191 cannot be a binary root there). Their factors give $B\log G_d\ge B(1/8192+1/16382)>12+1/B$. This excludes $j\le12$, and the full upper bound $12.98$ excludes $j\ge13$. Therefore only $j=0$ can survive, which gives the stated parity and $k=1$. The closure arithmetic and the rational separation are checked in Lean. The forest induction, geometric tail, and application to $g$ are paper arguments.
+
+The same window also constrains arbitrarily large $k$. Put $r_k$ equal to the least nonnegative residue of $(k-(-1)^{\omega(d)})\log(1+B^{-1})$ modulo $\log2$. If $13/B\le r_k\le1/8$, then $\log G_d$ must be within $B^{-2}$ of $r_k$; adding or subtracting another $\log2$ contradicts $1<G_d\le31/16$. The same eleven-prime bound then gives both $B\log G_d>13-1/B$ and $B\log G_d<12.98$, a contradiction. This condition on the seed multiplicity needs no upper bound on $g$.
 
 ### A finiteness criterion for every fixed layer
 

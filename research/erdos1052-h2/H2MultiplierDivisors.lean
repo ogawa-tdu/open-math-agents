@@ -108,6 +108,66 @@ theorem fixed_layer_leaf_caps :
      U+S < 2/z-1/B^2 ∧ U+S+T < 15/z-1/B^2 ∧ 12/B < 1/8192+1/16382) := by
   decide +kernel
 
+/-- Upper support in a seed-only squarefree component when its abundance
+excludes the small leaves. Nonmembers in the height window have checked factors. -/
+def seedOnlyPrefix : List ℕ :=
+  [8191,16381,131071,262147,524287,1048573,4194271,16777183,33548287,33554167,67108351]
+
+def seedOnlyLeaves : List ℕ := [8191,131071,262147,524287]
+
+private def prefixFactors : List ℕ := [5,7,11,13,17,19,31,47,53,71,181,233,397,2017,3079]
+
+private def nextLabel (c : ℕ) := if c=1 ∨ c=65537 then seedOnlyLeaves else seedOnlyPrefix
+
+private def prefixTest (c u : ℕ) :=
+  let p := 2^u*c-1
+  decide (0<u ∧ 8191≤p ∧ p≤2^26 ∧ p%3=1 ∧ (c=8191 → p=16381) →
+    p∈nextLabel c ∨ prefixFactors.any (fun f => decide (1<f ∧ f<p ∧ f∣p)) = true)
+
+private theorem prefixChecked :
+    (1 :: 65537 :: seedOnlyPrefix).all (fun c => (List.range 27).all (prefixTest c)) = true := by
+  decide +kernel
+
+theorem seed_only_prefix_closed {c u : ℕ} (hc : c∈1 :: 65537 :: seedOnlyPrefix) (hu : u<27)
+    (pos : 0<u) (low : 8191≤2^u*c-1) (hi : 2^u*c-1≤2^26)
+    (res : (2^u*c-1)%3=1) (owner : c=8191 → 2^u*c-1=16381) (pp : (2^u*c-1).Prime) :
+    2^u*c-1 ∈ (if c=1 ∨ c=65537 then seedOnlyLeaves else seedOnlyPrefix) := by
+  have outer := List.all_eq_true.mp prefixChecked c hc
+  have data := of_decide_eq_true (List.all_eq_true.mp outer u (List.mem_range.mpr hu))
+  rcases data ⟨pos,low,hi,res,owner⟩ with hit | composite
+  · exact hit
+  · obtain ⟨f,_,hf⟩ := List.any_eq_true.mp composite
+    obtain ⟨proper,small,div⟩ := of_decide_eq_true hf
+    exact (Nat.not_prime_of_dvd_of_lt div (by clear * - proper; omega) small pp).elim
+
+/-- Rational bounds for the two possible abundance intervals at height 2^26. -/
+theorem seed_only_prefix_gap :
+    (let B : ℚ := 65536
+     let z := B+1
+     let X : ℚ := 2^26
+     let tail := 8/(X-1)+4/(2^27-2)+8/(3*(2^10*z-2))+2/((1-1/z^2)*z*(z-1))
+     let windowSum := (seedOnlyPrefix.map (fun p => 1/(p:ℚ))).sum
+     B*(windowSum+tail) < 1298/100 ∧
+       B*(windowSum+tail-1/8191-1/16381) < 98/100 ∧
+       12+1/B < B*(1/8192+1/16382)) := by decide +kernel
+
+/-- Neither allowed abundance interval can realize a positive normalized
+integer exponent, with both analytic error terms retained. -/
+theorem seed_only_integer_gap {j : ℕ} {L : ℝ}
+    (lo : (j:ℝ)*65536/65537-1/65536 < L)
+    (hi : L < (j:ℝ)+1/65536)
+    (bands : L < 98/100 ∨ (12+1/65536 < L ∧ L < 1298/100)) : j=0 := by
+  rcases bands with small | ⟨above,below⟩
+  · by_contra nonzero
+    have nj : 1≤j := by omega
+    have rj : (1:ℝ)≤j := by exact_mod_cast nj
+    linarith
+  · by_cases nj : j≤12
+    · have rj : (j:ℝ)≤12 := by exact_mod_cast nj
+      linarith
+    · have rj : (13:ℝ)≤j := by exact_mod_cast (show 13≤j by omega)
+      linarith
+
 /-- The only possible small Mersenne leaf index above the roughness
 threshold is itself forbidden in the fixed layer. -/
 theorem layer_four_no_257 {n m : ℕ} (cand : n∈candidates)

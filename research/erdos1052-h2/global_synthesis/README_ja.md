@@ -39,7 +39,7 @@ $t=4$ では、**すべての** $d\mid m$, $d>1$ について、その木に $q\
 
 この葉は、枝分かれを許しても、木全体で重複奇素数を一度も使わなければ必ず現れる。同じ葉を別の木が共有できないことから、$e=v_{3967}(n)$, $f=v_w(n)$, $g=v_z(n)$ に対して全層で $2^{\omega(m)}-2\le e+f+g$ が従う。固定層で $s\equiv1\pmod5$ のときは、この葉の直後の三つの候補を合同式で排除でき、重複度込みの素因数の個数について $\Omega(m)\le4(e+f+g)$ が従う。[約数ごとの重複奇素数の収支](multiplier_divisors.md#the-only-possible-leaf-size-in-a-forest-of-doubling-chains)
 
-特に $t=4$, $g=128$ では、素数 $\ell\mid m$ の木が $3967,w$ をともに使わないなら、その木が使う $65537$ はちょうど12個か13個である。いずれも同じ二つの頂点 $8191,16381$ を必要とするので、このような $\ell$ は高々一つである。[固定枝の供給量と二つの頂点の証明](multiplier_divisors.md#if-a-prime-component-spends-only-the-seed)
+$t=4$ で $g\le8192$、特に最小値 $g=128$ の場合、$m$ の平方因子を持たない約数 $d$ が奇数個の異なる素因数を持てば、その木は必ず $3967$ または $w$ を使う。素数 $m$ にもそのまま適用できる。$g$ が任意の場合も $m>1$ なら $2^{\omega(m)-1}\le e+f+\lfloor(g-1)/8192\rfloor$ である。$2^{26}$ 以下の11個の候補の閉包と有理数の大小は Lean、全森林への適用は紙上の証明である。[11個の候補と打切り後の明示上界](multiplier_divisors.md#every-odd-squarefree-component-needs-3967-or-w-at-the-smallest-seed-exponent)
 
 固定した奇数法 $M$ では、無限に多くの奇数 $m=1+2j\varphi(M)$ が $2^{16m}+1\equiv65537\bmod M$ を満たす。合同式で区別できない指数が実際に候補に現れるかは別の問題である。[固定法の限界と未排除の添字](fermat_layer_cuts.md)
 
