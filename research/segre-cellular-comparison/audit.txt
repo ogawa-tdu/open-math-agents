@@ -1,0 +1,215 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release) 
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+[1/144] Excision.Fin.Vec
+[2/144] Excision.Finsupp.Basic
+[3/144] Excision.ConvexSpace.AffineMap
+[4/144] Excision.Fin.Prod
+[5/144] Excision.HomotopyCategory.HomotopyEquivalences
+[6/144] Excision.HomologicalComplex.NullHomotopy
+[7/144] Excision.HomotopyCategory.ChainComplex
+[8/144] Excision.Preadditive.HasZeroObject
+[9/144] Excision.SimplexCategory.Basic
+[10/144] Excision.Limits.SigmaConst
+[11/144] Excision.Perm.EquivSucc
+[12/144] Excision.Topology.LebesgueNumber
+[13/144] Excision.SingularHomology.Basic
+[14/144] Excision.SimplicialSet.ULift
+[15/144] Hatcher.Algebra.Homology.Augment
+[16/144] Excision.SingularHomology.NatTrans
+[17/144] Excision.ConvexSpace.StdSimplex
+[18/144] Excision.SingularHomology.ULift
+[19/144] Hatcher.Appendix.CellBoundaryCollar
+[20/144] Hatcher.Appendix.ClassicalCellArrowIso
+[21/144] Excision.ConvexSpace.ToSSet
+[22/144] Hatcher.Appendix.SubcomplexIntersection
+[23/144] Hatcher.Appendix.SuccessorSkeletonQuotient
+[24/144] Hatcher.Appendix.CompactSubspaceFiniteSubcomplex
+[25/144] Excision.ConvexSpace.Top
+[26/144] Excision.ConvexSpace.AffineChains
+[27/144] Hatcher.Singular.Homology
+[28/144] Hatcher.Appendix.RegularNeighborhood
+[29/144] Excision.ConvexSpace.Diameter
+[30/144] Hatcher.Singular.SigmaPair
+[31/144] Hatcher.Singular.Reduced
+[32/144] Excision.SingularHomology.Subdivision
+[33/144] Hatcher.Sphere.ZeroSphere
+[34/144] Hatcher.Topology.StrongDeformationRetract
+[35/144] Hatcher.VanKampen.ConeAttachment
+[36/144] Hatcher.VanKampen.PointedWedge
+[37/144] Hatcher.Sphere.ZeroSphereHomology
+[38/144] Hatcher.VanKampen.PointedWedgeUniversal
+[39/144] Hatcher.Sphere.HemisphereCharts
+[40/144] HomologicalComplexKernels
+[41/144] Hatcher.VanKampen.WellPointedWedgeCover
+[42/144] HodgeFiniteCWImage
+[43/144] Hatcher.Appendix.RegularNeighborhoodDeformation
+[44/144] MathlibTopology
+[45/144] OMAStatements.S_wp_hodge_conjecture
+[46/144] MathlibCompactSpaceStdSimplex
+[47/144] Hatcher.VanKampen.ConeAttachmentDeformation
+[48/144] Hatcher.Singular.GoodPair
+[49/144] SSetPair
+[50/144] Hatcher.Sphere.PuncturedStereographic
+[51/144] Relative
+[52/144] Excision.SimplicialSet.Homology
+[53/144] Excision.SimplicialSet.RelativeHomology
+[54/144] HodgeFourfold
+[55/144] Hatcher.Singular.Relative
+[56/144] Excision.SimplicialSet.Devissage
+[57/144] HodgeRectangularSegre
+[58/144] Excision.SmallSimplices
+[59/144] Hatcher.Singular.RelativeIsomorphism
+[60/144] Hatcher.Singular.ReducedRelative
+[61/144] Excision.Excision
+[62/144] Hatcher.Singular.GoodPairNeighborhoodHomology
+[63/144] Hatcher.Excision.BinaryCover
+[64/144] Hatcher.Singular.PointedRelative
+[65/144] Hatcher.Singular.ContractibleAmbientRelative
+[66/144] HodgeSegreFourfold
+[67/144] Hatcher.Singular.PointQuotient
+[68/144] Hatcher.Singular.PointedRelativeNaturality
+[69/144] Hatcher.Singular.SigmaPointedPair
+[70/144] HodgeChernFrames
+[71/144] Hatcher.Singular.PointQuotientTopology
+[72/144] Hatcher.Singular.SigmaGoodPair
+[73/144] Hatcher.Singular.GoodPairNeighborhoodQuotient
+[74/144] HodgeIntegralChains
+[75/144] Hatcher.Singular.GoodPairExcisionDiagram
+[76/144] Hatcher.Singular.PointedWedgePointQuotient
+[77/144] Hatcher.Singular.PointQuotientNeighborhoodContraction
+[78/144] Hatcher.Singular.PointQuotientNeighborhoodExcision
+[79/144] Hatcher.Singular.PointQuotientNeighborhoodHomology
+[80/144] Hatcher.Singular.SigmaRelativeChains
+[81/144] HodgeChernLog
+[82/144] Hatcher.Singular.GoodPairPointQuotientHomology
+[83/144] Hatcher.VanKampen.ConeAttachmentDisk
+[84/144] HodgeChernCocycle
+[85/144] Hatcher.Singular.GoodPairPointQuotientNaturality
+[86/144] Hatcher.Sphere.HomologyRecurrence
+[87/144] HodgeNormalizeTwo
+[88/144] Hatcher.Singular.SigmaRelativeHomology
+[89/144] Hatcher.Sphere.Homology
+[90/144] HodgeCurveEvaluation
+[91/144] HodgePlaneCells
+[92/144] Hatcher.Singular.PointedWedgeAdditivity
+[93/144] HodgeSegreProjectorEmbedding
+[94/144] HodgeSurfaceClasses
+[95/144] HodgeSegreSpanning
+[96/144] Hatcher.Singular.CellularPairBasis
+[97/144] HodgeEmbeddedCaps
+[98/144] HodgeSegreHyperplane
+[99/144] HodgePullOnCarrier
+[100/144] HodgeSurfaceCarriers
+[101/144] Hatcher.Singular.CellularStability
+[102/144] HodgeSimplexFrames
+[103/144] HodgeRulingClasses
+[104/144] HodgeMiddleProjections
+[105/144] HodgeChernPlane
+[106/144] HodgeProjectiveLineCycle
+[107/144] HodgeLineBundleSegre
+[108/144] Hatcher.Singular.PointedWedgeHomology
+[109/144] HodgeQuadraticCycle
+[110/144] HodgeTriangleWinding
+[111/144] HodgeShufflePaths
+[112/144] HodgeShuffleHomology
+[113/144] HodgeChernLine
+[114/144] HodgeLineBundle
+[115/144] HodgeProductCapClasses
+[116/144] HodgeProductAssembly
+[117/144] HodgeSurfaceIndependence
+[118/144] HodgeLineProductCap
+[119/144] HodgeSegreBridge
+[120/144] HodgeQuadraticBridge
+[121/144] HodgeCellularSingular
+[122/144] HodgeLineBundleFrames
+[123/144] HodgeCellularSurfaceMap
+[124/144] HodgeCellularRelative
+[125/144] HodgeLineBundlePullback
+[126/144] HodgeIntegralSingular
+[127/144] HodgeCellularAttachments
+[128/144] HodgeChernComparison
+[129/144] HodgeSkeletalSupport
+[130/144] HodgeCellularBouquet
+[131/144] HodgeCellularDisks
+[132/144] HodgeCellularBoundarySphere
+[133/144] HodgeCellularCube
+[134/144] HodgeSegreCWModel
+[135/144] HodgeProjectiveCW
+[136/144] HodgeSparseCellBridge
+[137/144] HodgeSegreAlgebraicSkeleton
+[138/144] HodgeSegreProductCW
+[139/144] HodgeSegreBasis
+[140/144] HodgeSegreHodgeCase
+[141/144] HodgeSegreGeneralCase
+[142/144] HodgeSegreFlagIdentification
+[143/144] HodgeSegreAllDegrees
+[144/144] HodgeSegreCurveBasis
+'Hatcher.Sphere.reducedHomology_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.PointedWedge.reducedHomologyCoproductMap_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.skeletonRelativeHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.skeletonToSpaceHomologyStability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.cellularHomologyComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.homologyCellBasisOfSparseCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.integral_sparse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.integralSegreCellBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.hyperplane_surface_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.cellSurfaceMap_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.named_surface_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.cellSurfaceMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.three_surfaces_span_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.segre_four_cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.surfaceBasisEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.fourth_betti_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.unique_surface_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.full_primitive_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SkeletalSupport.rational_chain_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SkeletalSupport.skeleton_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreSkeleton.flagSupport_smallSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreSkeleton.skeleton_subset_flagSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.cycle_support_of_algebraic_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.segre_all_even_cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.segre_hodge_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.rulingUnion_smallSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.two_rulings_span_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.rulingBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.hyperplaneCap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.hyperplaneCap_comp_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.segre_two_cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.standardIntegralEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.rationalBasisOfIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.segreIntegralCellBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.segreRationalCellBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.segreBettiTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.supportedHomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.supportedSegreCellBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.supportedSegreBettiTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAllDegrees.segreSupportedBoundingChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveCW.projectiveCW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveCW.projectiveCW_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveCW.closedCell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteCWProduct.productCW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteCWProduct.productCW_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteCWProduct.product_closedCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveProduct.projectiveProductCW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveProduct.skeleton_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteCWImage.imageCW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteCWImage.image_skeleton_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.minors_iff_outer_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.coordinateCarrier_projAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.carrier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.productHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.flagSupport_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.flagSupport_smallSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.tensor_skeleton_eq_flagSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.embedded_skeleton_eq_flagSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.embedded_skeleton_eq_flagSupport_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.flagSupport_eq_carrier_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.embeddedCW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.embeddedCW_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.embedded_skeleton_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.product_skeleton_mapsTo_flagSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.embedded_skeleton_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.all_even_cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.RectangularSegre.segre_hodge_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 144 source modules and 67 axiom audits.
