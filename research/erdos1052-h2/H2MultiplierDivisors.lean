@@ -17,7 +17,7 @@ theorem divisor_binary_dvd {b m d : ℕ} (hm : Odd m) (dm : d ∣ m) :
     have em : 2 ∣ m := hk ▸ dvd_mul_of_dvd_right ek d
     obtain ⟨j,hj⟩ := hm
     omega
-  rw [hk,←Nat.mul_assoc,pow_mul]
+  rw [hk,←Nat.mul_assoc,pow_mul 2 (b*d) k]
   simpa using ko.nat_add_dvd_pow_add_pow (2^(b*d)) 1
 
 theorem LayerSupport.divisor_row {n t m d : ℕ} (s : LayerSupport n t)
@@ -39,6 +39,28 @@ theorem forbidden_multiplier {n t m d q : ℕ} (s : LayerSupport n t)
     (fun h => two (h ▸ rd)) (fun h => five (h ▸ rd)) rm
   exact rp.not_dvd_one (cop.gcd_eq_one ▸ Nat.dvd_gcd rd (eq ▸ s.seed_dvd))
 
+/-- The product of a forest with only dyadic terminal factors cannot lie
+between one and 2 / (32 / 31) if its denominator is just above a power of two. -/
+theorem component_spends_odd {N A L C : ℕ} (above : 2^A < N)
+    (near : 31*N < 32*2^A) (gain : N < 2^L*C)
+    (cap : 32*(2^L*C) ≤ 62*N) : C ≠ 1 := by
+  rintro rfl
+  simp only [Nat.mul_one] at gain cap
+  have al : A<L := by
+    by_contra! h
+    have := Nat.pow_le_pow_right (by decide : 0<2) h
+    omega
+  have step := Nat.pow_le_pow_right (by decide : 0<2) (show A+1≤L by omega)
+  rw [pow_succ] at step
+  omega
+
+/-- The only possible small Mersenne leaf index above the roughness
+threshold is itself forbidden in the fixed layer. -/
+theorem layer_four_no_257 {n m : ℕ} (cand : n∈candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m) : ¬257 ∣ m := by
+  obtain ⟨s⟩ := candidate_layer_support cand (by decide : 1<4) ha hm
+  apply forbidden_multiplier (q:=82241) s ha hm <;> decide +kernel
+
 private theorem simple_row_bound {n p X : ℕ} (perf : ByUnitaryProduct n)
     (ps : p∈simple n) (Xpos : 0<X) (row : X ∣ 2*n) : X.factorization p ≤ 1 := by
   have hn := perf.2.ne'
@@ -54,21 +76,27 @@ theorem binary_tail_prime {n t m D p : ℕ} (cand : n∈candidates) (ht : 1<t)
     (pp : p.Prime) (pd : p ∣ D) :
     p∈simple n ∧ ¬p ∣ Nat.fermatNumber t ∧ D.factorization p=1 := by
   obtain ⟨s⟩ := candidate_layer_support cand ht ha hm
-  have Fn : Nat.fermatNumber t ≠ 0 := by unfold Nat.fermatNumber; omega
+  have Fn : Nat.fermatNumber t ≠ 0 := Nat.succ_ne_zero _
   have Dn : D≠0 := by intro e; simp [e] at split
   have vd := pp.factorization_pos_of_dvd Dn pd
   have row : p ∣ 2^(padicValNat 2 n)+1 := by rw [split]; exact dvd_mul_of_dvd_right pd _
   have parts := congrArg (fun x : ℕ => x.factorization p) split
-  dsimp only at parts
   rw [Nat.factorization_mul Fn Dn,Finsupp.add_apply] at parts
   have ne : p≠s.seed := by
     rintro rfl
     have eq := (candidate_binary_seed_valuation cand ht ha hm pp s.seed_mod s.seed_dvd).2
-    rw [←Nat.factorization_def _ pp,←Nat.factorization_def _ pp] at eq
+    simp only [Nat.factorization_def _ pp] at parts vd
+    clear * - parts vd eq
     omega
   have ps := s.simple_binary p pp row ne
-  have cap := simple_row_bound (candidate_data cand).1 ps (by omega) s.binary
-  exact ⟨ps,fun h => by have := pp.factorization_pos_of_dvd Fn h; omega,by omega⟩
+  have cap := simple_row_bound (candidate_data cand).1 ps (Nat.succ_pos (2^(padicValNat 2 n))) s.binary
+  refine ⟨ps,?_,?_⟩
+  · intro h
+    have vf := pp.factorization_pos_of_dvd Fn h
+    clear * - vd vf parts cap
+    omega
+  · clear * - vd parts cap
+    omega
 
 /-- No prime of the odd multiplier can lie in the binary row. Otherwise
 Frobenius and exponent lifting would give two copies at a simple prime. -/
@@ -80,7 +108,7 @@ theorem binary_multiplier_no_common_prime {n t m p : ℕ} (cand : n∈candidates
   · subst p
     exact (candidate_binary_seed_valuation cand ht ha hm s.seed_prime s.seed_mod s.seed_dvd).1
   have ps := s.simple_binary p pp pd seed
-  have cap := simple_row_bound (candidate_data cand).1 ps (by omega) s.binary
+  have cap := simple_row_bound (candidate_data cand).1 ps (Nat.succ_pos (2^(padicValNat 2 n))) s.binary
   rw [Nat.factorization_def _ pp] at cap
   rintro ⟨k,hk⟩
   letI : Fact p.Prime := ⟨pp⟩
@@ -98,7 +126,7 @@ theorem binary_multiplier_no_common_prime {n t m p : ℕ} (cand : n∈candidates
     rwa [ZMod.pow_card] at zero
   have oddp := pp.odd_of_ne_two (mem_simple ps).2.1
   have nb : ¬p ∣ x := fun h => pp.not_dvd_one ((Nat.dvd_add_right h).mp dx)
-  have base := pp.factorization_pos_of_dvd (by omega : x+1≠0) dx
+  have base := pp.factorization_pos_of_dvd (Nat.succ_ne_zero x) dx
   rw [Nat.factorization_def _ pp] at base
   have lift := padicValNat.pow_add_pow oddp dx nb oddp
   simp only [one_pow,padicValNat_self] at lift
@@ -253,7 +281,13 @@ theorem layer_four_multiplier_rough {n m d : ℕ} (cand : n ∈ candidates)
     rcases reason with rfl | rfl | ⟨qp,lo,ne2,ne3,ne5,ne7,ne19,ne31⟩
     · exact five dv
     · exact seven dv
-    · rcases s.small q qp (dv.trans pn) lo with h|h|h|h|h|h <;> contradiction
+    · rcases s.small q qp (dv.trans pn) lo with h|h|h|h|h|h
+      · exact ne2 h
+      · exact ne3 h
+      · exact ne5 h
+      · exact ne7 h
+      · exact ne19 h
+      · exact ne31 h
 
 theorem layer_four_multiplier_gap {n m : ℕ} (cand : n ∈ candidates)
     (ha : padicValNat 2 n = 2^4*m) (hm : Odd m) : m=1 ∨ 97≤m := by

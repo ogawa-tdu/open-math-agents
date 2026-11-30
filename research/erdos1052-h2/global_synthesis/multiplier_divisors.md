@@ -60,6 +60,40 @@ The 2774-bit $P$ is prime, $d$ is an integer coprime to $96!$, and $65536^d\equi
 
 The [deterministic Python certificate](seed_leaf_certificate.py) computes in the quadratic algebra with $T^2-3T+1=0$. For every prime $r\mid P$, the discriminant is nonzero modulo $r$, so the algebra is a field of size $r^2$ or a product of two fields of size $r$. In either case the order of $T$ divides $r^2-1$. The script verifies $T^{P+1}=1$ and that the two coefficients of $T^{(P+1)/z}-1$ have no common prime factor with $P$. Hence $z^{128}$ divides the order at each $r$. Since $z$ is odd, $z^{128}$ divides $r-1$ or $r+1$. The verified inequality $(z^{128}-1)^2>P$ implies that every prime divisor exceeds $\sqrt P$, proving primality. The same script verifies the multiplier congruence by modular exponentiation; the large certificate is external to Lean.
 
+## Which component forests must spend a repeated odd prime
+
+For each $d\mid m$, $d>1$, let $\mathcal F_d$ comprise the simple roots of $\Phi_{2d}(B)$ and all their simple descendants. For a vertex $p$, children are the simple primes dividing $p+1$. Each child has one owner; distinct roots and components therefore have disjoint forests. Put $L_d=\sum_{p\in\mathcal F_d}v_2(p+1)$, and let $C_d$ be the product of the repeated odd prime factors of all $p+1$ in this forest, counted with multiplicity. Cancelling every simple nonroot once gives the exact identity
+$$
+ G_d=\prod_{p\in\mathcal F_d}(1+1/p)
+     =\frac{2^{L_d}C_d}{\Phi_{2d}(B)} .
+$$
+The simple prime 31 is owned by the row of $3967$ and lies outside every binary forest. Its factor $32/31$ in the unitary abundancy product gives $1<G_d\le 2\cdot31/32$. [Compulsory support and ownership of 31](two_path_window.md)
+
+**Every $d>1$ with an even number of distinct prime factors has $C_d>1$, in every actual layer.** To prove this let $s=d/\operatorname{rad}(d)$ and $b=2^t$, so $B=2^b$. Möbius inversion gives
+$$
+ V_d=\log\frac{\Phi_{2d}(B)}{B^{\varphi(d)}}=
+ \sum_{j\mid d}\mu(d/j)\log(1+B^{-j}).
+$$
+The smallest index with nonzero coefficient is $s$, with sign $(-1)^{\omega(d)}$. Its absolute contribution exceeds $B^{-s}/2$, while all larger terms together have absolute sum at most $B^{-s}/(B-1)$. Also $|V_d|\le 1/(B-1)<\log(32/31)$, since $B\ge65536$. Thus for even $\omega(d)$ one has $B^{\varphi(d)}<\Phi_{2d}(B)<(32/31)B^{\varphi(d)}$. If $C_d=1$, then $G_d>1$ forces $L_d\ge b\varphi(d)+1$, giving $G_d>2\cdot31/32$, a contradiction. For odd $\omega(d)$, $C_d=1$ instead forces $L_d=b\varphi(d)$ and $\log G_d=-V_d$.
+
+Writing $e=v_{3967}(n)$, $f=v_w(n)$, $g=v_z(n)$, the disjointness and the global valuation budgets give
+$$
+ E(m)=\frac{\tau(m)+\prod_{\ell^u\parallel m}(1-u)}{2}-1\ \le\ e+f+g .
+$$
+Here the product runs over prime powers with exact exponent $u$. Its expansion is the sum of $(-1)^{\omega(d)}$ over divisors, so $E(m)$ counts precisely the nontrivial even groups. At least $E(m)-g$ of them spend $3967$ or $w$. Restricting to squarefree divisors gives $2^{\omega(m)-1}-1\le e+f+g$ for $m>1$.
+
+### A vertex forced even for prime multipliers
+
+In layer four, for **every prime** $\ell\mid m$, the forest at $d=\ell$ contains a vertex $q\equiv1\pmod\ell$ meeting at least one of the following conditions: $q+1$ has a repeated odd base of the candidate as a factor; $q$ has at least two simple children; or $q$ has a single simple child $u$ and $q+1\ne2u$. In particular every such prime index forces its own vertex $q\ge2\ell+1$. This is a paper consequence of the certified sieve and the cancellation identity.
+
+Starting at each root $P\equiv1\pmod\ell$, follow the unique child $u$ as long as $P=2u-1$. Divisibility of $P-1$ by $\ell$ persists. If no required vertex is encountered, all the resulting forests are disjoint chains starting at distinct leaves $2^h-1$ and ending at binary roots, with only these doubling steps between them. Primality of a leaf forces $h$ prime, and $\ell\mid 2^{h-1}-1$. For $h\le17$ and $\ell\ge97$ the sole arithmetic possibility is $h=17,\ell=257$. In fact $82241\mid65536^{257}+1$, $82241\equiv2\bmod3$, and $\gcd(82241,10\cdot65537)=1$, so this multiplier divisor is excluded by the same general obstruction. Thus $h\ge19$ in every chain.
+
+For a chain of length $k$ beyond the leaf, its entire abundancy factor is $2^{h+k}/(2^k(2^h-2)+1)\le(1-2^{1-h})^{-1}$. Each $h$ occurs at most once. Summing $-\log(1-x)\le x/(1-x)$ over all integers $h\ge19$ gives $\log G_\ell\le 2/(2^{18}-1)$. On the other hand $C_\ell=1$ in this case, and
+$$
+ G_\ell=\frac{1+B^{-1}}{1+B^{-\ell}}.
+$$
+Since $\ell\ge97$, its log is at least $1/(B+1)-B^{-2}>2/(2^{18}-1)$ at $B=65536$. This proves the claim, including the case where $m$ itself is prime. A branching vertex may occur with no seed supply, so this result does not yet bound $m$ at fixed $g$.
+
 ## Excluded divisors beyond every finite sieve
 
 Fix any $t\ge2$ and any positive modulus $M$. There exist infinitely many distinct odd $d>1$ coprime to $M$ for which every odd multiplier divisible by $d$ is excluded in layer $t$. This is a paper consequence of the general Lean obstruction and the Chebotarev density theorem.

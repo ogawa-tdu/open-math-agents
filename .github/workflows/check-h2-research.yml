@@ -117,6 +117,8 @@ jobs:
             let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
             for decl in [``Erdos1052LayerCuts.forbidden_multiplier,
                          ``Erdos1052LayerCuts.layer_four_multiplier_gap,
+                         ``Erdos1052LayerCuts.layer_four_no_257,
+                         ``Erdos1052LayerCuts.component_spends_odd,
                          ``Erdos1052LayerCuts.binary_tail_prime,
                          ``Erdos1052LayerCuts.binary_root_budget,
                          ``Erdos1052LayerCuts.binary_multiplier_no_common_prime,
