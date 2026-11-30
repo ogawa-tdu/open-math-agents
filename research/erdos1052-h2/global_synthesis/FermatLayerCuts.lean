@@ -112,8 +112,8 @@ theorem candidate_binary_seed_valuation {n t m z : ℕ} (cand : n ∈ candidates
   have ident := s.exceptional z zp (zd.trans s.layer) (by omega) (by omega) zm
   let b : ℕ := 2^(2^t)
   change z ∣ b+1 at zd
-  have nb : ¬ z ∣ b := fun h => zp.not_dvd_one ((Nat.dvd_add_iff_right h).mp zd)
-  letI : Fact z.Prime := ⟨zp⟩
+  have nb : ¬ z ∣ b := fun h => zp.not_dvd_one ((Nat.dvd_add_iff_right h).mpr zd)
+  let : Fact z.Prime := ⟨zp⟩
   have zo := zp.odd_of_ne_two (by omega)
   have stable : ¬z ∣ m := by
     rintro ⟨k,hk⟩
@@ -173,10 +173,162 @@ theorem candidate_binary_seed_valuation {n t m z : ℕ} (cand : n ∈ candidates
 theorem layer_four_binary_valuation {n m : ℕ} (cand : n ∈ candidates)
     (ha : padicValNat 2 n = 2^4*m) (hm : Odd m) :
     ¬65537 ∣ m ∧ padicValNat 65537 (2^(padicValNat 2 n)+1) = 1 := by
-  letI : Fact (Nat.Prime 65537) := ⟨by norm_num⟩
+  let : Fact (Nat.Prime 65537) := ⟨by norm_num⟩
   have h := candidate_binary_seed_valuation cand (by decide : 1 < 4) ha hm
     (Fact.out : Nat.Prime 65537) (by decide) (dvd_refl 65537 : 65537 ∣ Nat.fermatNumber 4)
   exact ⟨h.1,h.2.trans (padicValNat_self (p := 65537))⟩
+
+/-- When a power of two gives -1 in the prime field, every exponent giving
+-1 is that same power of two times an odd integer. -/
+private theorem odd_multiple_of_hit {u : ZMod 65537} {h f : ℕ}
+    (first : u^(2^h) = -1) (hit : u^f = -1) : ∃ k, Odd k ∧ f=2^h*k := by
+  have neg : (-1 : ZMod 65537) ≠ 1 := by decide
+  have whole : u^(2^(h+1))=1 := by rw [pow_succ,pow_mul,first]; norm_num
+  have ord : orderOf u = 2^(h+1) := orderOf_eq_prime_pow (first ▸ neg) whole
+  have twice : u^(f*2)=1 := by rw [pow_mul,hit]; norm_num
+  have dv := orderOf_dvd_of_pow_eq_one twice
+  rw [ord,pow_succ] at dv
+  obtain ⟨k,eq⟩ := dv
+  have fk : f=2^h*k := by
+    rw [Nat.mul_right_comm (2^h) 2 k] at eq
+    omega
+  refine ⟨k,?_,fk⟩
+  apply Nat.odd_iff.mpr
+  by_contra b
+  obtain ⟨j,hj⟩ : 2 ∣ k := by omega
+  rw [fk,pow_mul,first,hj,pow_mul] at hit
+  exact neg (by simpa using hit.symm)
+
+private theorem field_hit {w f : ℕ} (hit : 65537 ∣ w^f+1) :
+    (w : ZMod 65537)^f = -1 := by
+  have zero := (ZMod.natCast_eq_zero_iff _ _).mpr hit
+  push_cast at zero
+  exact eq_neg_of_add_eq_zero_left zero
+
+private theorem no_repeated_row {n w h f : ℕ} (s : Support n 4) (ident : s.seed=65537)
+    (first : (w : ZMod 65537)^(2^h) = -1)
+    (res : w^(2^h) % 60 = 1) (nosq : ¬65537^2 ∣ w^(2^h)+1)
+    (row : w^f+1 ∣ 2*n) : ¬65537 ∣ w^f+1 := by
+  intro hit
+  obtain ⟨k,ko,fk⟩ := odd_multiple_of_hit first (field_hit hit)
+  let x := w^(2^h)
+  have small : x+1 ∣ 2*n := by
+    apply dvd_trans _ row
+    rw [fk,pow_mul]
+    simpa only [one_pow,x] using ko.nat_add_dvd_pow_add_pow x 1
+  have inX : 65537 ∣ x+1 := by
+    apply (ZMod.natCast_eq_zero_iff _ _).mp
+    push_cast
+    change (w : ZMod 65537)^(2^h)+1=0
+    rw [first]; simp
+  let D := (x+1)/2
+  change x%60=1 at res
+  have split : x+1=2*D := by dsimp [D]; omega
+  have sub : D ∣ x+1 := split ▸ dvd_mul_left D 2
+  have hv : 65537 ∣ D := by
+    rw [split] at inX
+    exact ((show Nat.Prime 65537 by norm_num).dvd_mul.mp inX).resolve_left (by decide)
+  have D3 : D%3=1 := by dsimp [D]; omega
+  have D2 : ¬2 ∣ D := by dsimp [D]; omega
+  have D5 : ¬5 ∣ D := by dsimp [D]; omega
+  have all := (all_divisors_one_iff_not_sq_dvd D3 (by decide : 65537%3=2)
+    (fun q qp qD q3 => (s.exceptional q qp (qD.trans (sub.trans small))
+      (fun e => D2 (e ▸ qD)) (fun e => D5 (e ▸ qD)) q3).trans ident)).2
+      (fun sq => nosq (sq.trans sub))
+  exact (by decide : ¬65537%3=1) (all 65537 hv)
+
+/-- All five repeated bases in the upstream fixed-seed child supply zero,
+for every exponent whose shifted row occurs in the candidate. -/
+theorem layer_four_no_w_supply {n m w f : ℕ} (cand : n ∈ candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
+    (wlist : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
+    (row : w^f+1 ∣ 2*n) : ¬65537 ∣ w^f+1 := by
+  obtain ⟨s⟩ := layer_support cand (by decide : 1<4) ha hm
+  have ident : s.seed=65537 := (s.exceptional 65537 (by norm_num)
+    ((dvd_refl 65537 : 65537 ∣ Nat.fermatNumber 4).trans s.layer)
+    (by decide) (by decide) (by decide)).symm
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at wlist
+  rcases wlist with rfl|rfl|rfl|rfl|rfl
+  · exact no_repeated_row (h:=15) s ident (by reduce_mod_char <;> decide) (by decide +kernel) (by decide +kernel) row
+  · exact no_repeated_row (h:=14) s ident (by reduce_mod_char <;> decide) (by decide +kernel) (by decide +kernel) row
+  · exact no_repeated_row (h:=15) s ident (by reduce_mod_char <;> decide) (by decide +kernel) (by decide +kernel) row
+  · exact no_repeated_row (h:=8) s ident (by reduce_mod_char <;> decide) (by decide +kernel) (by decide +kernel) row
+  · exact no_repeated_row (h:=15) s ident (by reduce_mod_char <;> decide) (by decide +kernel) (by decide +kernel) row
+
+private theorem no_3967_supply {f : ℕ} (odd : Odd f) : ¬65537 ∣ 3967^f+1 := by
+  intro hit
+  obtain ⟨k,_,eq⟩ := odd_multiple_of_hit
+    (by reduce_mod_char <;> decide : (3967 : ZMod 65537)^(2^15) = -1) (field_hit hit)
+  obtain ⟨j,hj⟩ := odd
+  omega
+
+/-- The exact total from simple rows, with the repeated support and five-base
+list named as in the upstream fixed-seed reduction. -/
+theorem layer_four_simple_balance {n m w : ℕ} (cand : n ∈ candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
+    (hs : ∀ q, q ∈ ({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2 ∣ n)
+    (wlist : w ∈ ([20809,21031,22531,23011,24391] : List ℕ)) :
+    (∑ p ∈ simple n, (p+1).factorization 65537) + 1 = n.factorization 65537 := by
+  have perf := (candidate_data cand).1
+  have zp : Nat.Prime 65537 := by norm_num
+  have htwo : 2 ∈ n.primeFactors := by
+    have pos : 0 < n.factorization 2 := by
+      rw [Nat.factorization_def n Nat.prime_two,ha]
+      exact Nat.mul_pos (by decide) hm.pos
+    exact Nat.mem_primeFactors.mpr ⟨Nat.prime_two,
+      (Nat.prime_two.dvd_iff_one_le_factorization perf.2.ne').mpr pos,perf.2.ne'⟩
+  have notSimple : 2 ∉ simple n := fun h => (mem_simple h).2.1 rfl
+  have sub : insert 2 (simple n) ⊆ n.primeFactors := by
+    intro p hp
+    rcases Finset.mem_insert.mp hp with rfl|h
+    · exact htwo
+    · exact (mem_simple h).1
+  have oddR : Odd (n.factorization 3967) := by
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,o,_⟩ := cand
+    exact o
+  have simpleSum : (∑ p∈simple n,shiftWeight n 65537 p) =
+      ∑ p∈simple n,(p+1).factorization 65537 := by
+    apply Finset.sum_congr rfl
+    intro p hp
+    simp only [shiftWeight,(mem_simple hp).2.2,pow_one,Nat.add_comm 1 p]
+  have binary : shiftWeight n 65537 2=1 := by
+    rw [shiftWeight,Nat.factorization_def n Nat.prime_two,Nat.add_comm 1,
+      Nat.factorization_def _ zp]
+    exact (layer_four_binary_valuation cand ha hm).2
+  have eq := Finset.sum_subset (f:=shiftWeight n 65537) sub (by
+    intro p hp out
+    have p2 : p≠2 := fun e => out (Finset.mem_insert.mpr (Or.inl e))
+    have ps : p ∉ simple n := fun h => out (Finset.mem_insert_of_mem h)
+    have pr := Nat.mem_primeFactors.mp hp
+    have inside : p ∈ ({3967,w,65537} : Finset ℕ) := by
+      by_contra notIn
+      exact ps (simple_of_dvd perf.2.ne' hs pr.1 p2 pr.2.1 notIn)
+    apply Nat.factorization_eq_zero_of_not_dvd
+    change ¬65537 ∣ 1+p^n.factorization p
+    rw [Nat.add_comm 1]
+    simp only [Finset.mem_insert,Finset.mem_singleton] at inside
+    rcases inside with rfl|rfl|rfl
+    · exact no_3967_supply oddR
+    · apply layer_four_no_w_supply cand ha hm wlist
+      have full := Finset.dvd_prod_of_mem (fun q => 1+q^n.factorization q) hp
+      rwa [perf.1,Nat.add_comm 1] at full
+    · have nonzero : n.factorization 65537 ≠ 0 := (zp.factorization_pos_of_dvd perf.2.ne' pr.2.1).ne'
+      have base := dvd_pow_self 65537 nonzero
+      exact fun h => zp.not_dvd_one ((Nat.dvd_add_iff_right base).mpr h))
+  rw [Finset.sum_insert notSimple,binary,simpleSum] at eq
+  calc
+    _ = 1 + ∑ p ∈ simple n, (p+1).factorization 65537 := Nat.add_comm _ _
+    _ = ∑ p ∈ n.primeFactors,shiftWeight n 65537 p := eq
+    _ = _ := Erdos1052SeedFactors.valuation_sum perf (by decide : 65537 ≠ 2)
+
+theorem layer_four_simple_supply {n m w : ℕ} (cand : n ∈ candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
+    (hs : ∀ q, q ∈ ({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2 ∣ n)
+    (wlist : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
+    (hz : 128 ∣ n.factorization 65537) :
+    127 ≤ ∑ p ∈ simple n, (p+1).factorization 65537 := by
+  have eq := layer_four_simple_balance cand ha hm hs wlist
+  omega
 
 private theorem Support.divisors_one {n t u : ℕ} (s : Support n t) (un : u ∣ 2*n)
     (uodd : ¬2 ∣ u) (u5 : ¬5 ∣ u) (u3 : u%3=1) (cap : u < (2^(t+2)+1)^2) :
@@ -412,6 +564,9 @@ theorem binary_residue_progression {M : ℕ} (cop : Nat.Coprime 2 M) (t j : ℕ)
 
 #print axioms candidate_binary_seed_valuation
 #print axioms layer_four_binary_valuation
+#print axioms layer_four_no_w_supply
+#print axioms layer_four_simple_balance
+#print axioms layer_four_simple_supply
 #print axioms h2_iff_bounded_layers
 #print axioms h2_iff_remaining_layers
 #print axioms all_divisors_one_iff_not_sq_dvd
