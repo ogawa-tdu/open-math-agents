@@ -23,6 +23,7 @@ roots = [
   "FermatPrimeSeedGrowth",
   "FermatShallowLedger",
   "H2SeedForest",
+  "H2FermatSeedValuation",
   "SeedForestReceiver",
   "H2SeedReceiver",
   "H2PathArithmetic",
