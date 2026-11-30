@@ -7,3 +7,17 @@ import PhaseLinking
 #print axioms PhaseLinking.twoLook_optimized_probability
 #print axioms PhaseLinking.gaussian_sample_triangle_probability
 #print axioms PhaseLinking.gaussian_triangle_expected_score_lower_bound
+#print axioms PhaseLinking.expected_optimizedScore_star_bound
+#print axioms PhaseLinking.two_sample_star_bound
+#print axioms PhaseLinking.starCoefficient_two
+#print axioms PhaseLinking.starCoefficient_succ
+#print axioms PhaseLinking.conditional_triangle_phase_lower
+#print axioms PhaseLinking.expected_normalized_overlap
+#print axioms PhaseLinking.unit_triangle_two_sample_bound
+#print axioms PhaseLinking.conditional_triangle_threshold
+#print axioms PhaseLinking.gaussian_triangle_threshold_probability
+#print axioms PhaseLinking.triangleHighProbability_integral
+#print axioms PhaseLinking.triangleHighProbability_strictAnti
+#print axioms PhaseLinking.triangleHighProbability_tendsto
+#print axioms PhaseLinking.triangleHighProbability_scaled_limit
+#print axioms PhaseLinking.triangleHighProbability_le_eleven_twentieths_iff

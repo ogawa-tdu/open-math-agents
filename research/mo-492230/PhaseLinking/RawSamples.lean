@@ -74,30 +74,53 @@ private theorem component_measure : MeasurePreserving standardizedComponent
   apply Complex.ext <;> simp [Function.comp, standardizedComponent, Complex.mul_re, Complex.mul_im]
 
 /-- A `CN(0,1)` sample multiplied by `sqrt 2` has standard real and imaginary coordinates. -/
-def standardizedRow (z : Observations 3 2) (i : Fin 3) : TwoLookRow :=
+def standardizedSampleRow {n m : ℕ} (z : Observations n m) (i : Fin n) :
+    EuclideanSpace ℂ (Fin m) :=
   WithLp.toLp 2 (fun k => (Real.sqrt 2 : ℂ) * observation z i k)
+
+abbrev standardizedRow (z : Observations 3 2) (i : Fin 3) : TwoLookRow :=
+  standardizedSampleRow z i
 
 def rawToRows (z : Observations 3 2) : TwoLookRow × TwoLookRow × TwoLookRow :=
   (standardizedRow z 0, standardizedRow z 1, standardizedRow z 2)
 
+theorem rawThreeRows_preserves (m : ℕ) :
+    MeasurePreserving (fun z : Observations 3 m =>
+      (standardizedSampleRow z 0, standardizedSampleRow z 1, standardizedSampleRow z 2)) (noiseLaw 3 m)
+      ((stdGaussian (EuclideanSpace ℂ (Fin m))).prod
+        ((stdGaussian (EuclideanSpace ℂ (Fin m))).prod (stdGaussian (EuclideanSpace ℂ (Fin m))))) := by
+  let μ := stdGaussian (EuclideanSpace ℂ (Fin m))
+  have hp : MeasurePreserving (WithLp.toLp 2 : (Fin m → ℂ) → EuclideanSpace ℂ (Fin m))
+      (Measure.pi fun _ => stdGaussian ℂ) μ :=
+    ⟨(MeasurableEquiv.toLp 2 _).measurable, stdComplexVec_eq_product⟩
+  have hrow := hp.comp (measurePreserving_pi _ _ (fun _ : Fin m => component_measure))
+  have hall := (measurePreserving_pi _ _ (fun _ : Fin 3 => hrow)).comp (curry_measure 3 m)
+  have htail := ((MeasurePreserving.id μ).prod (measurePreserving_finTwoArrow μ)).comp
+    (measurePreserving_piFinSuccAbove (fun _ : Fin 3 => μ) 0)
+  exact htail.comp hall
+
 theorem rawToRows_preserves :
     MeasurePreserving rawToRows (noiseLaw 3 2)
-      (twoLookGaussian.prod (twoLookGaussian.prod twoLookGaussian)) := by
-  have hp : MeasurePreserving (WithLp.toLp 2 : (Fin 2 → ℂ) → TwoLookRow)
-      (Measure.pi fun _ => stdGaussian ℂ) twoLookGaussian :=
-    ⟨(MeasurableEquiv.toLp 2 _).measurable, stdComplexVec_eq_product⟩
-  have hrow := hp.comp (measurePreserving_pi _ _ (fun _ : Fin 2 => component_measure))
-  have hall := (measurePreserving_pi _ _ (fun _ : Fin 3 => hrow)).comp (curry_measure 3 2)
-  have htail := ((MeasurePreserving.id twoLookGaussian).prod (measurePreserving_finTwoArrow twoLookGaussian)).comp
-    (measurePreserving_piFinSuccAbove (fun _ : Fin 3 => twoLookGaussian) 0)
-  exact htail.comp hall
+      (twoLookGaussian.prod (twoLookGaussian.prod twoLookGaussian)) :=
+  rawThreeRows_preserves 2
+
+theorem inner_standardizedSampleRow {n m : ℕ} (z : Observations n m) (i j : Fin n) :
+    inner ℂ (standardizedSampleRow z j) (standardizedSampleRow z i) =
+      (2 : ℂ) * gram z i j := by
+  have hs : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by
+    exact_mod_cast Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
+  simp only [PiLp.inner_apply, standardizedSampleRow, RCLike.inner_apply',
+    gram, Finset.mul_sum, map_mul, Complex.conj_ofReal]
+  apply Finset.sum_congr rfl
+  intro k _
+  linear_combination (observation z i k * conj (observation z j k)) * hs
 
 theorem twoLookCovariance_raw (z : Observations 3 2) (i j : Fin 3) :
     twoLookCovariance (standardizedRow z i) (standardizedRow z j) = (1/2 : ℂ) * gram z i j := by
   rw [twoLookCovariance_eq_sample]
   have hs : (Real.sqrt 2 : ℂ) ≠ 0 := by
     exact_mod_cast (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne'
-  simp [standardizedRow, gram, hs]
+  simp [standardizedRow, standardizedSampleRow, gram, hs]
 
 theorem twoLookScore_raw (z : Observations 3 2) :
     twoLookScore (rawToRows z).1 (rawToRows z).2.1 (rawToRows z).2.2 =

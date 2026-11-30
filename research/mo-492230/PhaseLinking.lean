@@ -1,6 +1,9 @@
 import PhaseLinking.Calibration
 import PhaseLinking.ExpectedBound
 import PhaseLinking.RawSamples
+import PhaseLinking.StarBound
+import PhaseLinking.StarExample
+import PhaseLinking.TriangleCalibration
 
 namespace PhaseLinking
 

@@ -1,10 +1,28 @@
 # An exact pure-noise calibration for phase linking
 
-Take three channels with two independent observations per channel. Each complex observation has independent real and imaginary parts with law $N(0,1/2)$. Form the uncentered sample covariance, give each of its three off-diagonal pairs weight one, and maximize the sum of cosines of the phase residuals over vertex phases. The maximum possible score is 3.
+Suppose all complex observations are independent, with real and imaginary parts independently distributed as $N(0,1/2)$. Form the uncentered sample covariance. Let $S^*$ be the maximum, over channel phases, of the weighted sum of cosines of the off-diagonal phase residuals. The source question asks how high this optimized score can be on average under pure noise. [MathOverflow 492230](https://mathoverflow.net/questions/492230/on-the-expected-quality-of-a-rank-1-approximation-of-a-complex-gaussian-noise)
 
-**Pure noise reaches a score of at least $3\sqrt{3}/2$ with probability exactly $5/6$.** The theorem `PhaseLinking.gaussian_sample_triangle_probability` starts with the twelve independent real Gaussian coordinates and uses the optimized score of the observations. A second theorem gives the expectation lower bound $(1+5\sqrt{3})/4$. The original question asks about the expected score for general sample sizes and weights. [MathOverflow 492230](https://mathoverflow.net/questions/492230/on-the-expected-quality-of-a-rank-1-approximation-of-a-complex-gaussian-noise)
+## Exact threshold probability on a triangle
 
-On an equally weighted cycle of length $n\ge3$, let $\delta\in(-\pi,\pi]$ be the sum of the observed edge phases modulo $2\pi$. The maximum is $n\cos(\delta/n)$. On a triangle, crossing the stated threshold is equivalent, almost surely, to the oriented product of the three Gram entries having nonnegative real part. With two observations, the squared overlap of the first two normalized channel vectors is uniform on $[0,1]$. Given overlap $r$, the threshold event for the independent third channel has probability $(1+r)/2$. Integrating with respect to the squared overlap gives $5/6$. [Cycle optimization](PhaseLinking/Cycle.lean) · [Gaussian calculation](PhaseLinking/Calibration.lean) · [Main theorems](PhaseLinking.lean)
+Take three channels with unit weight on every pair, so the maximum possible score is 3. For every number $m\ge 1$ of samples per channel, the exact probability of reaching $3\sqrt{3}/2$ is
+
+$$
+p_m=\Pr(S^*\ge 3\sqrt{3}/2)=\frac12+\frac12\int_0^1(1-t^2)^{m-1}\,dt.
+$$
+
+The first three probabilities are $1$, $5/6$, and $23/30$. The sequence decreases strictly, and $p_m\le 0.55$ holds exactly when $m\ge 79$. Its excess above one half satisfies $\sqrt{m}(p_m-1/2)\to\sqrt{\pi}/4$. The finite-sample comparisons use exact factorial arithmetic. [Observed-score theorems](PhaseLinking/TriangleCalibration.lean) · [Factorial formula](PhaseLinking/ThresholdSequence.lean) · [Rate via the Wallis product](PhaseLinking/ThresholdRate.lean)
+
+On a triangle, the optimization gives $3\cos(\delta/3)$, where $\delta\in(-\pi,\pi]$ is the closure phase. The threshold is therefore equivalent to a nonnegative closure cosine. Fix the first two channel vectors and let $r$ be the absolute value of their normalized inner product. Almost surely, the probability over the third channel is $(1+r)/2$. Averaging over $r$ gives the integral above. [Cycle optimization](PhaseLinking/Cycle.lean) · [Conditional probability](PhaseLinking/ConditionalThreshold.lean) · [Integration in the raw Gaussian model](PhaseLinking/TriangleThreshold.lean)
+
+## Expected score for general weights
+
+For any positive number of channels, any fixed nonnegative pair weights, and $m\ge2$ samples per channel, write $T$ for the total weight and $d$ for the largest sum of weights incident to one channel. Then
+
+$$
+\mathbb E[S^*]\ge d+b_m(T-d),\qquad b_2=\frac{\pi}{6},\qquad b_{m+1}=\frac{2m}{2m+1}b_m.
+$$
+
+Choosing a channel of weighted degree $d$ as the phase reference aligns all its incident edges. Each remaining edge contributes the cosine of a triangle closure phase. For a unit-weight triangle with two samples, this gives $\mathbb E[S^*]\ge2+\pi/6$. [General lower bound](PhaseLinking/StarBound.lean) · [Triangle example](PhaseLinking/StarExample.lean)
 
 ## Reproduce
 

@@ -14,7 +14,7 @@ private theorem exp_one_Iic {a : ℝ} (ha : 0 ≤ a) :
   rw [← ENNReal.ofReal_toReal (measure_ne_top (expMeasure 1) _), ← measureReal_def, ← cdf_eq_real,
     cdf_expMeasure_eq one_pos, if_pos ha, one_mul]
 
-private theorem exp_one_Ioi {a : ℝ} (ha : 0 ≤ a) :
+theorem exp_one_Ioi {a : ℝ} (ha : 0 ≤ a) :
     expMeasure 1 (Ioi a) = ENNReal.ofReal (Real.exp (-a)) := by
   rw [← compl_Iic, prob_compl_eq_one_sub measurableSet_Iic, exp_one_Iic ha,
     ENNReal.ofReal_sub _ (Real.exp_pos _).le, ENNReal.ofReal_one]
@@ -22,12 +22,12 @@ private theorem exp_one_Ioi {a : ℝ} (ha : 0 ≤ a) :
   exact_mod_cast (show ENNReal.ofReal (Real.exp (-a)) ≤ ENNReal.ofReal 1 from
     ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr (by linarith)))
 
-private theorem exp_one_ae_pos : ∀ᵐ x ∂expMeasure 1, 0 < x := by
+theorem exp_one_ae_pos : ∀ᵐ x ∂expMeasure 1, 0 < x := by
   have h : expMeasure 1 (Iic 0) = 0 := by simp [exp_one_Iic]
   change Ioi 0 ∈ ae (expMeasure 1)
   simpa only [compl_Iic] using compl_mem_ae_iff.mpr h
 
-private theorem exponential_laplace {k : ℝ} (hk : 0 ≤ k) :
+theorem exponential_laplace {k : ℝ} (hk : 0 ≤ k) :
     ∫⁻ x, ENNReal.ofReal (Real.exp (-(k*x))) ∂expMeasure 1 = ENNReal.ofReal (1 / (1 + k)) := by
   have hk' : 0 < 1 + k := by linarith
   change ∫⁻ x, _ ∂volume.withDensity (exponentialPDF 1) = _
