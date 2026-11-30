@@ -16,6 +16,8 @@ $$
 $$
 Thus **$2k<g$**. Every prime divisor of $F_t$ for $t\ge2$ is one modulo four. The bound holds uniformly in the layer index, the odd multiplier, the path length and the number of suppliers. For example, if $g=128$, an internal prime supplies at most 63 of the 127 units. For general $g$ divisible by 128 the cap is $g/2-1$. [Lean theorem for the actual tree](../H2SupplierConcentration.lean)
 
+With at most two distinct simple suppliers in the fixed layer, **one external supplier must carry at least $g/2$**. Otherwise each of the at most two positive summands in the balance would be at most $g/2-1$, giving at most $g-2$ in all. The seed-tree bound forces any summand reaching $g/2$ to be external. With a single supplier its contribution is exactly $g-1$. The Lean theorem `layer_four_two_suppliers` combines the two results for the actual candidate.
+
 ## A finite test for an external root
 
 For any root $X$, put $r=u-(X\bmod u)$, the least positive representative of $-X\bmod u$. Since $D$ is positive and congruent to $-X$ modulo $u$, $r\le D\le2L$. For any odd $u\mid p+1$ this gives the computable necessary condition

@@ -110,6 +110,41 @@ theorem candidate_layer_inside_strict_half {n t z p : ℕ}
   have h : z=4*(j*v)+1 := by rw [hj,hv]; ring
   exact inside_strict_half (candidate_data cand).1 zp (by omega) hp hit
 
+/-- If at most two simple primes supply the fixed seed, an external one
+must account for at least half of its exponent in n. -/
+theorem layer_four_two_suppliers {n m w : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
+    (ha : padicValNat 2 n = 2^4*m) (hm : Odd m)
+    (hs : ∀ q, q ∈ ({3967,w,65537} : Finset ℕ) ↔ q.Prime ∧ q≠2 ∧ q^2 ∣ n)
+    (hw : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
+    (few : ((simple n).filter (fun p => 0 < (p+1).factorization 65537)).card ≤ 2) :
+    ∃ p ∈ simple n, p ∉ inside n 65537 ∧ n.factorization 65537 ≤ 2*(p+1).factorization 65537 := by
+  let v := fun p : ℕ => (p+1).factorization 65537
+  let S := (simple n).filter (fun p => 0<v p)
+  obtain ⟨zp,z2,sq⟩ := (hs 65537).mp (by simp)
+  obtain ⟨_,_,par⟩ := (candidate_data cand).2.2.2 65537 zp z2 sq (by decide)
+  obtain ⟨h,hh⟩ := par
+  have bal := Erdos1052LayerCuts.layer_four_simple_balance cand ha hm hs hw
+  have eq : (∑ p∈S,v p) = ∑ p∈simple n,v p := by
+    apply Finset.sum_subset (Finset.filter_subset _ _)
+    intro p hp out
+    by_contra! nz
+    exact out (Finset.mem_filter.mpr ⟨hp,by omega⟩)
+  change (∑ p∈simple n,v p)+1 = n.factorization 65537 at bal
+  rw [←eq] at bal
+  have big : ∃ p∈S, h≤v p := by
+    by_contra! small
+    have bound := Finset.sum_le_sum (s:=S) (g:=fun _ => h-1)
+      (f:=v) (fun p hp => show v p ≤ h-1 by have := small p hp; omega)
+    simp only [Finset.sum_const,nsmul_eq_mul] at bound
+    have count := Nat.mul_le_mul_right (h-1) (show S.card≤2 from few)
+    omega
+  obtain ⟨p,hp,high⟩ := big
+  obtain ⟨ps,hit⟩ := Finset.mem_filter.mp hp
+  have high' : n.factorization 65537 ≤ 2*v p := by omega
+  refine ⟨p,ps,?_,high'⟩
+  intro internal
+  exact (inside_strict_half (candidate_data cand).1 zp (by decide) internal hit).not_ge high'
+
 /-- An effective test at any root. The positive representative of -X modulo u
 is at most the correction D, including the case u divides X. -/
 theorem residue_budget {X u p L D : ℕ} (up : 0<u) (hit : u ∣ p+1)
