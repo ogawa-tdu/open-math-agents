@@ -84,4 +84,9 @@ roots = [
   "H2LargeZ16519",
   "H2ExponentGap",
   "H2ForestExponentGap",
+  "H2PrimitiveExponent",
+  "H2DirectRows",
+  "H2DirectForestBudget",
+  "H2DirectNonresidue",
+  "H2SeedSpan",
 ]

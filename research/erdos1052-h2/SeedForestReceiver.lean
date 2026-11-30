@@ -25,11 +25,23 @@ private theorem occurs_closed {n : ℕ} (fuel p : ℕ) (ps : p∈simple n) (enou
     · have low := child_lt ps hr
       exact ⟨r,hr,ih r (child_simple hr) (by omega) hru⟩
 
-theorem visit_child {n z p q : ℕ} (hp : p∈(simpleVisits n z).toFinset) (hq : q∈kids n p) :
-    q∈(simpleVisits n z).toFinset := by
-  simp only [simpleVisits,visits,List.mem_toFinset,List.mem_flatMap,Finset.mem_toList] at hp ⊢
+/-- A full-depth traversal from any collection of simple roots contains the
+children of each visited row. -/
+theorem visits_closed {n p q : ℕ} {T : Finset ℕ} (simpleRoots : T ⊆ simple n)
+    (hp : p ∈ (visits (kids n) T).toFinset) (hq : q ∈ kids n p) :
+    q ∈ (visits (kids n) T).toFinset := by
+  simp only [visits,List.mem_toFinset,List.mem_flatMap,Finset.mem_toList] at hp ⊢
   obtain ⟨r,hr,pr⟩ := hp
-  exact ⟨r,hr,occurs_closed (r+1) r (child_simple hr) (by omega) pr hq⟩
+  exact ⟨r,hr,occurs_closed (r+1) r (simpleRoots hr) (by omega) pr hq⟩
+
+theorem roots_subset_visits (n : ℕ) (T : Finset ℕ) : T ⊆ (visits (kids n) T).toFinset := by
+  intro p hp
+  simp only [visits,List.mem_toFinset,List.mem_flatMap,Finset.mem_toList]
+  exact ⟨p,hp,occurs_root (by omega)⟩
+
+theorem visit_child {n z p q : ℕ} (hp : p∈(simpleVisits n z).toFinset) (hq : q∈kids n p) :
+    q∈(simpleVisits n z).toFinset :=
+  visits_closed (fun _ h => child_simple h) hp hq
 
 private theorem child_of_dvd {n m p : ℕ} (ps : p∈simple n) (m0 : m≠0) (d : p∣m) :
     p∈children n m :=

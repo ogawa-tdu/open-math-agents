@@ -49,7 +49,7 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2SeedSpan:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean --stdin <<'LEAN'
@@ -61,6 +61,14 @@ jobs:
           import H2FermatBoundaryGap
           import H2LargeZ16519
           import H2ForestExponentGap
+          import H2SeedSpan
+          #print axioms Erdos1052SeedCut.simpleVisits_disjoint
+          #print axioms Erdos1052DirectBudget.valuation_budget
+          #print axioms Erdos1052DirectBudget.candidate_nonresidue
+          #print axioms Erdos1052DirectBudget.candidate_seed_span
+          #print axioms Erdos1052DirectBudget.candidate_joint_growth
+          #print axioms Erdos1052DirectBudget.candidate_two_million
+          #print axioms Erdos1052DirectBudget.candidate_repeater_exponent
           #print axioms Erdos1052ExponentGap.gap_bound
           #print axioms Erdos1052ExponentGap.span_bound
           #print axioms Erdos1052ExponentGap.marked_span_bound
@@ -113,6 +121,13 @@ jobs:
                          ``Erdos1052SeedForest.Forest.marked_power_bound,
                          ``Erdos1052SeedRecursion.roots_power_bound,
                          ``Erdos1052SeedRecursion.roots_valuation_bound,
+                         ``Erdos1052SeedCut.simpleVisits_disjoint,
+                         ``Erdos1052DirectBudget.valuation_budget,
+                         ``Erdos1052DirectBudget.candidate_nonresidue,
+                         ``Erdos1052DirectBudget.candidate_seed_span,
+                         ``Erdos1052DirectBudget.candidate_joint_growth,
+                         ``Erdos1052DirectBudget.candidate_two_million,
+                         ``Erdos1052DirectBudget.candidate_repeater_exponent,
                          ``Erdos1052LargeZ16519.excluded_moving] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do

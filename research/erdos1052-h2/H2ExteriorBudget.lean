@@ -8,7 +8,7 @@ namespace Erdos1052H2Exterior
 open Erdos1052H2Supply Erdos1052H2Supply.Support Erdos1052SeedActual
 open Erdos1052H2SeedForest Erdos1052H2Path
 
-private theorem two_slots {s : Finset ℕ} {f : ℕ → ℕ} {q : ℕ}
+theorem two_slots {s : Finset ℕ} {f : ℕ → ℕ} {q : ℕ}
     (two : 2 ∈ s) (donor : q ∈ s) (ne : q ≠ 2)
     (one : f 2 = 1) (positive : 0 < f q) (total : ∑ p ∈ s, f p = 2) :
     f q = 1 ∧ ∀ p ∈ s, p ≠ 2 → p ≠ q → f p = 0 := by

@@ -31,8 +31,9 @@ noncomputable def whole (n z : ℕ) : Forest :=
 noncomputable def simpleVisits (n z : ℕ) : List ℕ :=
   visits (kids n) (children n (z^(n.factorization z)+1))
 
-theorem actual_eqn {n z : ℕ} (perf : ByUnitaryProduct n) (hs : seven⊆simple n)
+theorem actual_eqn_even {n z : ℕ} (perf : ByUnitaryProduct n) (hs : seven⊆simple n)
     (hz : 6<z) (zp : z.Prime) (hg : 2≤n.factorization z) :
+    2 ∣ coef n z (z^(n.factorization z)+1) ∧
     2 ≤ coef n z (z^(n.factorization z)+1) ∧ (whole n z).compatible z ∧
     coef n z (z^(n.factorization z)+1)*(whole n z).value z=z^(n.factorization z)+1 := by
   have z2 : z≠2 := by omega
@@ -65,7 +66,20 @@ theorem actual_eqn {n z : ℕ} (perf : ByUnitaryProduct n) (hs : seven⊆simple 
   have noexp := Nat.factorization_eq_zero_of_not_dvd nondiv
   obtain ⟨lo,eq⟩ := root
   rw [noexp,pow_zero,mul_one] at eq
-  exact ⟨lo,valid.2, (congrArg (coef n z (z^(n.factorization z)+1) * ·) valid.1).trans eq.symm⟩
+  have coeven : 2 ∣ coef n z (z^(n.factorization z)+1) := by
+    rw [eq] at evenShift
+    apply (Nat.prime_two.dvd_mul.mp evenShift).resolve_right
+    intro h
+    obtain ⟨p,hp,d⟩ := (Nat.prime_two.prime.dvd_finsetProd_iff _).mp h
+    have ps := mem_simple (child_simple hp)
+    exact ps.2.1 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two (Nat.prime_of_mem_primeFactors ps.1)).mp d).symm
+  exact ⟨coeven,lo,valid.2, (congrArg (coef n z (z^(n.factorization z)+1) * ·) valid.1).trans eq.symm⟩
+
+theorem actual_eqn {n z : ℕ} (perf : ByUnitaryProduct n) (hs : seven⊆simple n)
+    (hz : 6<z) (zp : z.Prime) (hg : 2≤n.factorization z) :
+    2 ≤ coef n z (z^(n.factorization z)+1) ∧ (whole n z).compatible z ∧
+    coef n z (z^(n.factorization z)+1)*(whole n z).value z=z^(n.factorization z)+1 :=
+  (actual_eqn_even perf hs hz zp hg).2
 
 theorem actual_outside_two {n z : ℕ} (perf : ByUnitaryProduct n) (hs : seven⊆simple n)
     (hz : 6<z) (zp : z.Prime) (zg : z%3=2)

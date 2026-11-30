@@ -76,15 +76,52 @@ private theorem occurrence_nodup {n : ℕ} (perf : ByUnitaryProduct n)
           (by simp [(mem_simple ps).2.2,Nat.add_comm] : p+1=1+p^n.factorization p)
           (fun v hv _ => child_lt ps hv) (Finset.mem_toList.mp hx) (Finset.mem_toList.mp hy) ne f f
 
-theorem simpleVisits_nodup {n z : ℕ} (perf : ByUnitaryProduct n) (zm : z ∈ n.primeFactors)
-    (zr : 2 ≤ n.factorization z) : (simpleVisits n z).Nodup := by
-  unfold simpleVisits visits
+/-- Any selection of roots from a repeated row gives a traversal without repeats. -/
+theorem visits_nodup_of_roots {n z : ℕ} (perf : ByUnitaryProduct n) (zm : z ∈ n.primeFactors)
+    (zr : 2 ≤ n.factorization z) {T : Finset ℕ}
+    (sub : T ⊆ children n (z^n.factorization z+1)) : (visits (kids n) T).Nodup := by
+  unfold visits
   apply unique_family _ _ (Finset.nodup_toList _)
-  · exact fun x hx => occurrence_nodup perf _ x (child_simple (Finset.mem_toList.mp hx))
+  · exact fun x hx => occurrence_nodup perf _ x (child_simple (sub (Finset.mem_toList.mp hx)))
   · intro x hx y hy ne
     exact siblings_separate perf zm (Nat.add_comm _ _)
       (fun _ _ zs => by have := (mem_simple zs).2.2; omega)
-      (Finset.mem_toList.mp hx) (Finset.mem_toList.mp hy) ne _ _
+      (sub (Finset.mem_toList.mp hx)) (sub (Finset.mem_toList.mp hy)) ne _ _
+
+theorem simpleVisits_nodup {n z : ℕ} (perf : ByUnitaryProduct n) (zm : z ∈ n.primeFactors)
+    (zr : 2 ≤ n.factorization z) : (simpleVisits n z).Nodup :=
+  visits_nodup_of_roots perf zm zr (Finset.Subset.refl _)
+
+private theorem owner_at_end {n b c p q : ℕ} (perf : ByUnitaryProduct n)
+    (bm : b ∈ n.primeFactors) (cm : c ∈ n.primeFactors) (br : 2 ≤ n.factorization b)
+    (hp : p ∈ children n (b^n.factorization b+1)) (hq : q ∈ children n (c^n.factorization c+1))
+    (h : Ascends n p q) : b = c := by
+  have dp : p ∣ 1+b^n.factorization b := by simpa only [Nat.add_comm 1] using child_dvd hp
+  rcases h.cases_head with rfl | ⟨s, edge, _⟩
+  · exact unique_owner perf (child_simple hp) bm cm dp
+      (by simpa only [Nat.add_comm 1] using child_dvd hq)
+  · have ds : p ∣ 1+s^n.factorization s := by
+      simpa only [(mem_simple edge.1).2.2, pow_one, Nat.add_comm 1] using edge.2.2
+    have eq := unique_owner perf (child_simple hp) bm (mem_simple edge.1).1 dp ds
+    have one := (mem_simple edge.1).2.2
+    rw [← eq] at one
+    omega
+
+/-- Different repeated owners have disjoint traversals, including all descendants. -/
+theorem simpleVisits_disjoint {n b c : ℕ} (perf : ByUnitaryProduct n)
+    (bm : b ∈ n.primeFactors) (cm : c ∈ n.primeFactors)
+    (br : 2 ≤ n.factorization b) (cr : 2 ≤ n.factorization c) (bc : b ≠ c) :
+    List.Disjoint (simpleVisits n b) (simpleVisits n c) := by
+  intro x xb xc
+  obtain ⟨p, hp, xp⟩ := List.mem_flatMap.mp xb
+  obtain ⟨q, hq, xq⟩ := List.mem_flatMap.mp xc
+  have pb := Finset.mem_toList.mp hp
+  have qc := Finset.mem_toList.mp hq
+  obtain ⟨xs, pathP⟩ := route_of_occurrence (child_simple pb) xp
+  obtain ⟨_, pathQ⟩ := route_of_occurrence (child_simple qc) xq
+  rcases simple_ancestors_comparable perf xs pathP pathQ with h | h
+  · exact bc (owner_at_end perf bm cm br pb qc h)
+  · exact bc (owner_at_end perf cm bm cr qc pb h).symm
 
 #print axioms simpleVisits_nodup
 end Erdos1052SeedCut

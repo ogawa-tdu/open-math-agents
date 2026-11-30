@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 上流 PR #92981 の可動素数の枝で w=16519 | 指定された7個の約数、31の唯一の供給元、3個の重複奇素数、および種の条件から候補を排除 | [Lean ソース](../H2LargeZ16519.lean)の `excluded_moving` を Lean 4.33.1 のカーネルで検証。[独立の整数計算](check_w_16519.py)でも再現 |
 | Fermat 素数 z、外部供給 H=2 | 最小供給元の子をすべて除いても、残りの境界素数の積には指数 a に比例する桁数が必要 | [紙上証明](fermat_boundary_without_donor.md)。最小供給元のラベルが1であるための[有限行データの Lean 補題](../H2FermatBoundaryGap.lean)も Lean 4.33.1 で検証 |
+| 正則な直接供給、外部供給 $H=2$、$w$ が法 $z$ の平方非剰余 | $v_{3967}(n)>2\,000\,000\,v_2(n)$。種の木の行数だけから $g\le 4\cdot2^{m_z}$ も得る | [仮定と証明](direct_nonresidue_bound_ja.md)、[Lean 定理](../H2SeedSpan.lean) |
 | 直接供給の原始層を、実際の $p+1$ の行で展開した場合 | $w^D\le(1+2z\,2^{m+B}R^I)^{2^k}$。$k$ は正の $w$ 指数をもつ行の出現回数 | [Lean の行分解からの定理](../H2ForestExponentGap.lean) `roots_valuation_bound` と[指数の空白の補題](../H2ExponentGap.lean)を Lean 4.33.1 で検証 |
 | z が w の行から直接供給される場合 | どの固定 K に対しても、w の指数の2冪部分が K a² 以下である候補では a は有界 | [紙上証明](fermat_direct_donor_layer.md)。Corvaja–Zannier の定理による定性的上界 |
 | 直接の根が2個で、指定の割当てとなる49形 | 正の葉の供給指数 k は14以上 | [既存の分類と有限合同式](positive_split_leaf_low_labels.md)、[再現コード](check_split_leaf_low_labels.py) |

@@ -13,6 +13,12 @@ $$
 $$
 On every sequence in this case with $a\to\infty$ we have $I/a\to\infty$. Moreover some actual simple prime $q$ in the $R$ forest satisfies $v_w(q+1)/a\to\infty$ when a maximizer is chosen on each candidate. In particular the subfamily $e\le C a$ has bounded $a$ for every fixed $C$, since $I\le e$. The exponent $f$ may have any odd part. The nonresidue hypothesis is essential to the stated proof of (1).
 
+The [candidate-level Lean proof](../H2SeedSpan.lean) verifies a quantitative variant directly from the classified hypotheses, including construction of the primitive layer and the shared valuation budgets. With $u$ the number of unmarked primitive-forest rows it gives
+$$
+  13\,2^{21+u+m_R}g+30\le 3a+12I.
+$$
+In particular $I>2{,}000{,}000a$ throughout the regular direct nonresidue branch. The formal seed-size bound $g\le 4\cdot2^{m_z}$ uses contraction of the same forest at $1$ and the polynomial gap lemma. The asymptotic divergence and the localization to a single reverse row later in this note retain their paper-proof status.
+
 ### The polynomial for a real forest
 
 Let $k$ count the vertices of $\mathcal P$ at which $w\mid p+1$, let $m=\#\mathcal P$, and put $B=\sum_{p\in\mathcal P}v_2(p+1)$. Both $m$ and $B$ are at most $a+1$. No simple row in this forest supplies $z$, as both exterior copies have already been spent. Each row has the form
