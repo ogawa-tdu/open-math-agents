@@ -1,5 +1,5 @@
 import H2SeedSpan
-import H2LargeCofactor
+import H2ReturnRoot
 
 namespace Erdos1052DirectBudget
 open Erdos1052H2Supply Erdos1052H2Supply.Support Erdos1052SeedFactors
@@ -216,32 +216,26 @@ private theorem compare_seed_powers {a b c z w : ℕ} (ha : 0 < a) (hb : 0 < b)
          _ = _ := Nat.mul_assoc ..
   _ < _ := Nat.pow_lt_pow_left wl (Nat.mul_pos hb ha).ne'
 
-/-- Below the first possible repeated-root order, the large valuation is at
-a simple prime in the actual reverse forest. This covers all six moving bases
-of the external tail reduction without assuming that reduction. -/
-theorem candidate_small_base_witness {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
+/-- In every regular direct nonresidue candidate a simple prime in the
+3967 forest both returns the large w-power and exceeds a fixed power of z. -/
+theorem candidate_simple_return_witness {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
     (sup : ∀ p, p ∈ ({3967,w,z} : Finset ℕ) ↔ p.Prime ∧ p≠2 ∧ p^2∣n)
     (hw : 3967 < w) (hz : w < z) (seed : z=2^n.factorization 2+1)
     (wm : w%3=1) (zm : z%3=2)
     (ns : ¬IsSquare (w : ZMod z)) (donor : z ∣ w^n.factorization w+1)
-    (total : ∑ p ∈ n.primeFactors \ inside n z, shiftWeight n z p = 2)
-    (small : w < 18439) :
+    (total : ∑ p ∈ n.primeFactors \ inside n z, shiftWeight n z p = 2) :
     ∃ q ∈ simpleVisits n 3967, 1300000*n.factorization 2 < k w q ∧ z^8000000 < q := by
-  obtain ⟨odd,_,no31,no3,_,mem⟩ := Erdos1052H2Path.mixed_R_parameters cand sup zm
-  have wp := ((sup w).mp (by simp)).1
-  have cop : (n.factorization 3967).Coprime 186 :=
-    (Nat.prime_two.coprime_iff_not_dvd.mpr odd.not_two_dvd_nat).symm.mul_right
-      (((show Nat.Prime 3 by decide).coprime_iff_not_dvd.mpr no3).symm.mul_right
-        ((show Nat.Prime 31 by decide).coprime_iff_not_dvd.mpr no31).symm)
-  have first : Erdos1052H2Path.mixedROrders.all (fun t => decide (18439 ≤ t.1)) = true := by decide
-  have absent : ¬ w ∣ 3967^n.factorization 3967+1 := by
-    intro h
-    obtain ⟨pr,hpr,eq,_⟩ := Erdos1052H2Path.screened_mixed_R wp mem odd cop h
-    exact small.not_ge (eq ▸ of_decide_eq_true (List.all_eq_true.mp first pr hpr))
-  have row := candidate_large_return_row cand sup hw hz seed wm zm ns donor total
-  rw [Nat.factorization_eq_zero_of_not_dvd absent] at row
-  obtain ⟨q,hq,large⟩ := row.resolve_left (Nat.not_lt_zero _)
+  have root := candidate_root_count_cap cand sup zm seed
+  have allRoots := Finset.card_le_card (roots_subset_visits n (children n (3967^n.factorization 3967+1)))
+  have count : (children n (3967^n.factorization 3967+1)).card ≤ (simpleVisits n 3967).length :=
+    allRoots.trans (List.toFinset_card_le (simpleVisits n 3967))
+  have lengths := candidate_length_budget cand sup hw hz (T := ∅) (Finset.empty_subset _)
+  simp only [rows,List.length_append] at lengths
+  have low : (3967^n.factorization 3967+1).factorization w ≤ 1300000*n.factorization 2 := by omega
+  obtain ⟨q,hq,large⟩ := (candidate_large_return_row cand sup hw hz seed wm zm ns donor total).resolve_left low.not_gt
   refine ⟨q,hq,large,?_⟩
+  have mem := (Erdos1052H2Path.mixed_R_parameters cand sup zm).2.2.2.2.2
+  have wp := ((sup w).mp (by simp)).1
   let a := n.factorization 2
   have pos : 0<a := by
     by_contra! h
@@ -261,5 +255,16 @@ theorem candidate_small_base_witness {n w z : ℕ} (cand : n ∈ Erdos1052H2Audi
   have le := Nat.le_of_dvd (Nat.succ_pos q) divides
   change w^(1300000*a) < w^(k w q) at power
   omega
+
+/-- Specialization retained for the six moving bases below 18439. -/
+theorem candidate_small_base_witness {n w z : ℕ} (cand : n ∈ Erdos1052H2Audit.candidates)
+    (sup : ∀ p, p ∈ ({3967,w,z} : Finset ℕ) ↔ p.Prime ∧ p≠2 ∧ p^2∣n)
+    (hw : 3967 < w) (hz : w < z) (seed : z=2^n.factorization 2+1)
+    (wm : w%3=1) (zm : z%3=2)
+    (ns : ¬IsSquare (w : ZMod z)) (donor : z ∣ w^n.factorization w+1)
+    (total : ∑ p ∈ n.primeFactors \ inside n z, shiftWeight n z p = 2)
+    (_small : w < 18439) :
+    ∃ q ∈ simpleVisits n 3967, 1300000*n.factorization 2 < k w q ∧ z^8000000 < q :=
+  candidate_simple_return_witness cand sup hw hz seed wm zm ns donor total
 
 end Erdos1052DirectBudget

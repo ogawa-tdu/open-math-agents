@@ -73,6 +73,10 @@ jobs:
           #print axioms Erdos1052DirectBudget.candidate_scaled_return
           #print axioms Erdos1052DirectBudget.candidate_large_return_row
           #print axioms Erdos1052DirectBudget.candidate_small_base_witness
+          #print axioms Erdos1052DirectBudget.candidate_exponent_roots
+          #print axioms Erdos1052DirectBudget.candidate_root_lift
+          #print axioms Erdos1052DirectBudget.candidate_root_count_cap
+          #print axioms Erdos1052DirectBudget.candidate_simple_return_witness
           #print axioms Erdos1052ExponentGap.gap_bound
           #print axioms Erdos1052ExponentGap.span_bound
           #print axioms Erdos1052ExponentGap.marked_span_bound
@@ -136,6 +140,10 @@ jobs:
                          ``Erdos1052DirectBudget.candidate_scaled_return,
                          ``Erdos1052DirectBudget.candidate_large_return_row,
                          ``Erdos1052DirectBudget.candidate_small_base_witness,
+                         ``Erdos1052DirectBudget.candidate_exponent_roots,
+                         ``Erdos1052DirectBudget.candidate_root_lift,
+                         ``Erdos1052DirectBudget.candidate_root_count_cap,
+                         ``Erdos1052DirectBudget.candidate_simple_return_witness,
                          ``Erdos1052LargeZ16519.excluded_moving] do
               for ax in (← Lean.collectAxioms decl) do
                 unless allowed.contains ax do
