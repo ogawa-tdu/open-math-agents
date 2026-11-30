@@ -1,0 +1,27 @@
+# Surface periods on the Fermat cubic fourfold
+
+For the cubic `Σ xᵢ³ = 0` in complex projective five-space, every smooth rational four-chain supported on a paired-coordinate plane has zero period against every official degree-four off-diagonal test. The theorem also applies to arbitrary projective linear planes in a projective fourfold. The proof uses the smooth extension and the barycentric integral in the Left to Solve statement. [Surface periods](src/HodgeSurfacePeriods.lean) · [Fermat plane cycles](src/HodgeFermatSurfacePeriods.lean)
+
+A real top-degree form on a complex surface is fixed by simultaneous unit rotations. A primitive eighth root distinguishes every off-diagonal weight of total degree four. Extra constant coordinates allow the fourfold test to be evaluated along a holomorphic surface lift. Local affine coordinates extracted from a projector column then factor the derivative of a smooth simplex. Unique differentiability on the affine simplex identifies that derivative even on its boundary. [Rotation proof](src/HodgeSurfaceTangent.lean) · [Restriction to smaller lifts](src/HodgeSurfaceLift.lean) · [Plane atlas](src/HodgeLinearPlaneAtlas.lean)
+
+## The 21 planes
+
+Each plane in Yang and Yu's list has a split complex linear parametrization, and the sum of six cubes vanishes on it. Transporting the normalized projective-plane four-cycle along this parametrization gives a generator of the plane's rational fourth homology. Its inclusion defines `yangYuClass i` in the official fourth homology of the cubic. The source uses the fifth plane printed in the authors' corrected appendix. [Coordinate list](src/HodgeFermatPlanes.lean) · [Plane generators](src/HodgeFermatPlaneClasses.lean) · [Yang and Yu, §6 and Appendix A](https://cam.tju.edu.cn/research/downAchiev.php?id=706)
+
+For all 441 ordered pairs, the projective intersection is the projectivization of the embedded kernel of the explicit three-by-three restriction matrix. Applying the incidence rule to the complex kernel dimensions 0, 1, 2 and 3 gives the published entries 0, 1, −1 and 3 respectively. The proof computes the minors over the Eisenstein integers and compares the result with complex rank and nullity. The integer matrix has determinant 27. Its product with the stated coefficients of the squared hyperplane class is the vector of ones. [Geometric intersections](src/HodgeFermatPlaneIntersections.lean) · [Exact minors](src/HodgeFermatIncidence.lean) · [Rank and nullity](src/HodgeFermatIntersectionDimension.lean) · [Determinant and degrees](src/HodgeFermatPlaneGram.lean)
+
+## The period kernel and primitive classes
+
+Multiplying one coordinate by a primitive cube root induces a concrete action on fourth homology. Its cube is the identity. Integrating an ambient form on a rotated smooth chain equals integrating the pulled-back form on the original chain. If the form has eigenvalue ζ, a single nonzero period λ supplies two rationally independent values, λ and ζλ. [Geometric action](src/HodgeFermatSymmetry.lean) · [Chain-level pullback](src/HodgeFermatPeriodAction.lean)
+
+`period_kernel_of_comparisons` identifies the kernel of a rational period functional with the span of the 21 named classes subject to explicit hypotheses. Applying this result to the Griffiths residue requires a smooth off-diagonal representative with the rotation character, a nonzero period on a smooth cycle, and comparison with the homology functional. The theorem also takes the fourth Betti number 23, smooth representatives of the plane generators, and intersection functionals realizing the Gram table as inputs. With that table, the twenty differences from the final plane give a basis of the common kernel of the period and the tabulated degree. Interpreting this degree as hyperplane degree uses the geometric pairing. Every class in the plane span has a representative on the plane union with a bounding five-chain in the cubic. [Comparison criterion and basis](src/HodgeFermatCriterion.lean) · [Period rank](src/HodgeFermatPeriodRank.lean) · [Looijenga on Fermat periods](https://arxiv.org/abs/1005.1733)
+
+## Verification
+
+In a checkout of this research branch, run the following command in the pinned formal-conjectures project, with its Lean toolchain and Mathlib cache installed. The script resolves inherited Lean sources through the Segre package manifest, checks their digests, compiles the complete import closure into a temporary directory, and audits the declarations listed in `Audit.lean`.
+
+```sh
+lake env python3 /path/to/open-math-agents/research/fermat-fourfold/verify.py "$PWD" --jobs 4
+```
+
+The pins are Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The official statement contains its original open theorem. The audit permits only `propext`, `Classical.choice`, and `Quot.sound` in the results reported here. [Audit list](Audit.lean) · [Replay script](verify.py)
