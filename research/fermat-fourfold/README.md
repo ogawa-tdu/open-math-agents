@@ -18,6 +18,14 @@ The geometric degree equals evaluation against the Alexander–Whitney cup squar
 
 The degree of any rational combination of the 21 classes is the sum of its coefficients. The twenty differences from the final plane span exactly the degree-zero part of the plane span. Both statements hold before any comparison with homological intersection numbers. [Plane-span theorem](src/HodgeFermatGeometricDegree.lean)
 
+## Hyperplane sections on the cubic
+
+The hyperplane sections of all 21 planes represent a single nonzero class in the rational second homology of the cubic. An explicit singular two-cycle on any projective line has hyperplane degree one, as verified by its winding on the boundary of a triangle. Each plane has second Betti number one, so every line in a plane represents the hyperplane cap of that plane's normalized four-class. [Normalized line cycle](src/HodgeFermatSharedLine.lean) · [Second homology of a plane](src/HodgeFermatPlaneCapLine.lean)
+
+Two additional Fermat planes connect the original planes through 22 line intersections. For every edge of this tree, an exact calculation over the Eisenstein integers proves that the complex intersection of the two planes is a projective line. Following these common lines identifies the caps already on the union of the 23 planes. The capped difference of any two named plane cycles is the boundary of a rational three-chain supported on that union. [Tree and intersections](src/HodgeFermatLineTree.lean) · [Supported bounding chains](src/HodgeFermatPrimitiveCap.lean)
+
+If `L` is the common curve class and `x` belongs to the span of the 21 planes, then `h ∩ x = deg(x) • L`. The twenty differences from the final plane span precisely the kernel of hyperplane cap **inside this span**. For any cycle in the cubic representing such a degree-zero combination, its capped chain bounds in the cubic. Identifying all twenty differences as Hodge classes for the official smooth period tests still requires smooth representatives of the normalized generators. Their linear independence still requires a comparison such as the homological intersection pairing below. [Cap formulas and kernels](src/HodgeFermatPrimitiveCap.lean)
+
 ## The period kernel and primitive classes
 
 Multiplying one coordinate by a primitive cube root induces a concrete action on fourth homology. Its cube is the identity. Integrating an ambient form on a rotated smooth chain equals integrating the pulled-back form on the original chain. If the form has eigenvalue ζ, a single nonzero period λ supplies two rationally independent values, λ and ζλ. [Geometric action](src/HodgeFermatSymmetry.lean) · [Chain-level pullback](src/HodgeFermatPeriodAction.lean)

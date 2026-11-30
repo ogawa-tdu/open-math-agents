@@ -1,5 +1,6 @@
 import HodgeFermatCriterion
 import HodgeFermatGeometricDegree
+import HodgeFermatPrimitiveCap
 import HodgeFermatPlaneIntersections
 import HodgeFermatIntersectionDimension
 
@@ -69,3 +70,32 @@ import HodgeFermatIntersectionDimension
 #print axioms OMA.FermatFourfold.yangYu_difference_degree_zero
 #print axioms OMA.FermatFourfold.yangYu_difference_span
 #print axioms OMA.FermatFourfold.tableDegree_eq_geometricDegree_on_planes
+#print axioms OMA.FermatFourfold.treePlane_castAdd
+#print axioms OMA.FermatFourfold.tree_constant_of_edges
+#print axioms OMA.FermatFourfold.treeEdge_line_intersection
+#print axioms OMA.FermatFourfold.treeEdge_carrier_intersection
+#print axioms OMA.FermatFourfold.SharedLine.lineCycle_chern
+#print axioms OMA.FermatFourfold.SharedLine.lineCycle_degree
+#print axioms OMA.FermatFourfold.PlaneData.second_betti
+#print axioms OMA.FermatFourfold.PlaneData.planeCap_degree_one
+#print axioms OMA.FermatFourfold.PlaneData.curveDegree_injective
+#print axioms OMA.FermatFourfold.PlaneData.lineClass_eq_planeCap
+#print axioms OMA.FermatFourfold.PlaneData.cap_eq_of_shared_curve_on
+#print axioms OMA.FermatFourfold.curveDegree_cap
+#print axioms OMA.FermatFourfold.curveDegree_yangYuLineClass
+#print axioms OMA.FermatFourfold.yangYuLineClass_ne_zero
+#print axioms OMA.FermatFourfold.PlaneData.cubicCap_eq_line
+#print axioms OMA.FermatFourfold.treePlane_cap_eq_on
+#print axioms OMA.FermatFourfold.hyperplaneCap_yangYu
+#print axioms OMA.FermatFourfold.treeSupport_small
+#print axioms OMA.FermatFourfold.treeSupport_subset_cubic
+#print axioms OMA.FermatFourfold.tree_cap_difference_bounds
+#print axioms OMA.FermatFourfold.yangYu_difference_bounds_on_tree
+#print axioms OMA.FermatFourfold.hyperplaneCap_combination
+#print axioms OMA.FermatFourfold.hyperplaneCap_on_plane_span
+#print axioms OMA.FermatFourfold.hyperplaneCap_eq_zero_iff
+#print axioms OMA.FermatFourfold.yangYu_difference_cap_zero
+#print axioms OMA.FermatFourfold.yangYu_difference_cap_span
+#print axioms OMA.FermatFourfold.hyperplaneCap_plane_span_image
+#print axioms OMA.FermatFourfold.primitiveHodge_plane_span
+#print axioms OMA.FermatFourfold.capped_plane_span_bounds
