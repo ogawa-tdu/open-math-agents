@@ -96,7 +96,12 @@ theorem excluded_seed_row {n j : ℕ} (s : LayerSupport n 4) (index : j∈exclud
   · have shift (x : ℕ) (test : admissibleShift x) (div : x∣2*n) :=
       s.shift_of_dvd x (lucas_sound 64 certs certs_ok x test.1) div test.2.1 test.2.2
     have first := shift p pd pn
-    have qn : q∣2*n := edge.elim (fun eq => eq ▸ pn) (fun div => div.trans first.1)
+    change q=p ∨ q∣p+1 at edge
+    have qn : q∣2*n := by
+      rcases edge with eq | div
+      · rw [eq]
+        exact pn
+      · exact div.trans first.1
     have second := shift q qd qn
     rcases bad with h5 | h7 | h11
     · exact second.2.1 h5
@@ -117,8 +122,9 @@ theorem seed_order_lift {n m j : ℕ} (cand : n∈candidates)
   · have ko : Odd k := Nat.odd_iff.mpr (by omega)
     have full := seed_row cand s
     rw [hk,pow_mul] at full
-    exact (excluded_seed_row s idx ((by simpa using
-      ko.nat_add_dvd_pow_add_pow (65537^(2^j)) 1 : 65537^(2^j)+1 ∣ (65537^(2^j))^k+1).trans full)).elim
+    have subrow : 65537^(2^j)+1 ∣ (65537^(2^j))^k+1 := by
+      simpa using ko.nat_add_dvd_pow_add_pow (65537^(2^j)) 1
+    exact (excluded_seed_row s idx (subrow.trans full)).elim
 
 /-- Unconditional throughout layer four, using the complete initial segment. -/
 theorem layer_four_seed_divisibility {n m : ℕ} (cand : n∈candidates)
