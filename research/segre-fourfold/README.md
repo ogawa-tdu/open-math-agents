@@ -1,5 +1,7 @@
 # The hyperplane cocycle on the Segre fourfold
 
+**November 30, 2026.** The [integral cellular comparison and Segre basis](../segre-cellular-comparison/) complete the comparison left open in this earlier calculation. The three named classes form a basis of the full supported fourth homology on Lean 4.33.1.
+
 This package works in the rational singular chains of the Left to Solve Hodge statement for the Segre embedding of two complex projective planes. The cap-product calculations below use explicit singular cycles.
 
 ## The hyperplane class and the three cap products

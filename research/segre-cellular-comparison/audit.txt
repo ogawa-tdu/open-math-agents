@@ -1,0 +1,154 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release) 
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+[1/132] Excision.Fin.Vec
+[2/132] Excision.Finsupp.Basic
+[3/132] Excision.Fin.Prod
+[4/132] Excision.ConvexSpace.AffineMap
+[5/132] Excision.HomologicalComplex.NullHomotopy
+[6/132] Excision.HomotopyCategory.HomotopyEquivalences
+[7/132] Excision.Preadditive.HasZeroObject
+[8/132] Excision.HomotopyCategory.ChainComplex
+[9/132] Excision.SimplexCategory.Basic
+[10/132] Excision.Perm.EquivSucc
+[11/132] Excision.Limits.SigmaConst
+[12/132] Excision.Topology.LebesgueNumber
+[13/132] Hatcher.Algebra.Homology.Augment
+[14/132] Excision.SingularHomology.Basic
+[15/132] Excision.SimplicialSet.ULift
+[16/132] Excision.ConvexSpace.StdSimplex
+[17/132] Excision.SingularHomology.NatTrans
+[18/132] Hatcher.Appendix.CellBoundaryCollar
+[19/132] Excision.SingularHomology.ULift
+[20/132] Hatcher.Appendix.ClassicalCellArrowIso
+[21/132] Hatcher.Appendix.SubcomplexIntersection
+[22/132] Excision.ConvexSpace.ToSSet
+[23/132] Hatcher.Singular.Homology
+[24/132] Hatcher.Appendix.CompactSubspaceFiniteSubcomplex
+[25/132] Hatcher.Appendix.SuccessorSkeletonQuotient
+[26/132] Hatcher.Singular.Reduced
+[27/132] Excision.ConvexSpace.Top
+[28/132] Excision.ConvexSpace.AffineChains
+[29/132] Hatcher.Singular.SigmaPair
+[30/132] Hatcher.Appendix.RegularNeighborhood
+[31/132] Hatcher.Sphere.ZeroSphere
+[32/132] Excision.ConvexSpace.Diameter
+[33/132] Hatcher.Topology.StrongDeformationRetract
+[34/132] Excision.SingularHomology.Subdivision
+[35/132] Hatcher.VanKampen.ConeAttachment
+[36/132] Hatcher.Sphere.ZeroSphereHomology
+[37/132] HomologicalComplexKernels
+[38/132] Hatcher.Sphere.HemisphereCharts
+[39/132] Hatcher.VanKampen.PointedWedge
+[40/132] MathlibTopology
+[41/132] SSetPair
+[42/132] Hatcher.VanKampen.PointedWedgeUniversal
+[43/132] OMAStatements.S_wp_hodge_conjecture
+[44/132] MathlibCompactSpaceStdSimplex
+[45/132] Hatcher.VanKampen.WellPointedWedgeCover
+[46/132] Hatcher.Appendix.RegularNeighborhoodDeformation
+[47/132] Relative
+[48/132] Hatcher.Singular.GoodPair
+[49/132] Hatcher.VanKampen.ConeAttachmentDeformation
+[50/132] Excision.SimplicialSet.Homology
+[51/132] Excision.SimplicialSet.RelativeHomology
+[52/132] Hatcher.Sphere.PuncturedStereographic
+[53/132] Hatcher.Singular.Relative
+[54/132] Excision.SimplicialSet.Devissage
+[55/132] HodgeFourfold
+[56/132] Excision.SmallSimplices
+[57/132] Hatcher.Singular.RelativeIsomorphism
+[58/132] Excision.Excision
+[59/132] Hatcher.Singular.GoodPairNeighborhoodHomology
+[60/132] Hatcher.Singular.ReducedRelative
+[61/132] Hatcher.Excision.BinaryCover
+[62/132] Hatcher.Singular.PointedRelative
+[63/132] HodgeSegreFourfold
+[64/132] Hatcher.Singular.ContractibleAmbientRelative
+[65/132] Hatcher.Singular.SigmaPointedPair
+[66/132] Hatcher.Singular.PointQuotient
+[67/132] Hatcher.Singular.PointedRelativeNaturality
+[68/132] HodgeChernFrames
+[69/132] Hatcher.Singular.PointQuotientTopology
+[70/132] Hatcher.Singular.SigmaGoodPair
+[71/132] HodgeIntegralChains
+[72/132] HodgeChernLog
+[73/132] Hatcher.Singular.GoodPairNeighborhoodQuotient
+[74/132] Hatcher.Singular.PointedWedgePointQuotient
+[75/132] HodgeNormalizeTwo
+[76/132] Hatcher.Singular.GoodPairExcisionDiagram
+[77/132] HodgeChernCocycle
+[78/132] Hatcher.Singular.PointQuotientNeighborhoodContraction
+[79/132] Hatcher.Singular.PointQuotientNeighborhoodExcision
+[80/132] HodgeCurveEvaluation
+[81/132] Hatcher.Singular.PointQuotientNeighborhoodHomology
+[82/132] Hatcher.Singular.SigmaRelativeChains
+[83/132] Hatcher.Singular.GoodPairPointQuotientHomology
+[84/132] Hatcher.VanKampen.ConeAttachmentDisk
+[85/132] HodgePlaneCells
+[86/132] HodgeSegreSpanning
+[87/132] Hatcher.Sphere.HomologyRecurrence
+[88/132] Hatcher.Singular.GoodPairPointQuotientNaturality
+[89/132] Hatcher.Singular.SigmaRelativeHomology
+[90/132] HodgeEmbeddedCaps
+[91/132] Hatcher.Sphere.Homology
+[92/132] HodgePullOnCarrier
+[93/132] HodgeSurfaceClasses
+[94/132] Hatcher.Singular.PointedWedgeAdditivity
+[95/132] HodgeSurfaceCarriers
+[96/132] HodgeSegreHyperplane
+[97/132] HodgeSimplexFrames
+[98/132] HodgeRulingClasses
+[99/132] HodgeChernPlane
+[100/132] HodgeMiddleProjections
+[101/132] Hatcher.Singular.CellularPairBasis
+[102/132] HodgeProjectiveLineCycle
+[103/132] HodgeLineBundleSegre
+[104/132] HodgeShufflePaths
+[105/132] HodgeShuffleHomology
+[106/132] HodgeQuadraticCycle
+[107/132] HodgeTriangleWinding
+[108/132] Hatcher.Singular.CellularStability
+[109/132] Hatcher.Singular.PointedWedgeHomology
+[110/132] HodgeChernLine
+[111/132] HodgeProductCapClasses
+[112/132] HodgeProductAssembly
+[113/132] HodgeLineBundle
+[114/132] HodgeSurfaceIndependence
+[115/132] HodgeLineProductCap
+[116/132] HodgeSegreBridge
+[117/132] HodgeQuadraticBridge
+[118/132] HodgeCellularSingular
+[119/132] HodgeLineBundleFrames
+[120/132] HodgeCellularSurfaceMap
+[121/132] HodgeCellularRelative
+[122/132] HodgeLineBundlePullback
+[123/132] HodgeIntegralSingular
+[124/132] HodgeCellularAttachments
+[125/132] HodgeChernComparison
+[126/132] HodgeCellularBouquet
+[127/132] HodgeCellularDisks
+[128/132] HodgeCellularBoundarySphere
+[129/132] HodgeCellularCube
+[130/132] HodgeSegreCWModel
+[131/132] HodgeSparseCellBridge
+[132/132] HodgeSegreBasis
+'Hatcher.Sphere.reducedHomology_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.PointedWedge.reducedHomologyCoproductMap_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.skeletonRelativeHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.skeletonToSpaceHomologyStability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.cellularHomologyComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.ClassicalCW.homologyCellBasisOfSparseCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.integral_sparse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.integralSegreCellBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.hyperplane_surface_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.cellSurfaceMap_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.named_surface_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.cellSurfaceMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.three_surfaces_span_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.segre_four_cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.surfaceBasisEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.fourth_betti_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.unique_surface_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SegreAssembly.full_primitive_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 132 source modules and 18 axiom audits.

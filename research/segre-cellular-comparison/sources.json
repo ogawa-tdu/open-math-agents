@@ -1,0 +1,478 @@
+{
+  "Excision.ConvexSpace.AffineChains": {
+    "sha256": "487c5f6377150a341f5e7318202e39a2954190e1cf10a6d48dbc8eb805df4e0d",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.ConvexSpace.AffineMap": {
+    "sha256": "561e60c4e5a808991d8cbdcd88c4829597309c71a7310d545cefd38867cfa70b",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.ConvexSpace.Diameter": {
+    "sha256": "66ad5edc630d6bb2395865f61d69b7b2db09a66018e59fe77fe1c57a8a66daff",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.ConvexSpace.StdSimplex": {
+    "sha256": "1fb20aed277fabb2c227d100f76dbd75628c19461d94097f8ed0ae50ac176852",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.ConvexSpace.ToSSet": {
+    "sha256": "4cc70aa9425735408e69658ca4affc76b80770e7056ea9b80602a2a9a4a099ac",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.ConvexSpace.Top": {
+    "sha256": "5487ee7380c53cd6ac521ec6d138b7eb7d99afc4b303c673638c5926503a82a4",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Excision": {
+    "sha256": "f0ab73a39a17aba7aa8b659a4f3eded6cbee3f7dacf951beb0be83f739efab8e",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Fin.Prod": {
+    "sha256": "f7f6a606669ed8d45188ed50be3bf5749c2c5e465ecdc23b12b3d79ba62db1ca",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Fin.Vec": {
+    "sha256": "cece1f24a0f4ad96678b397410f30dea927059efd7881e9975da716b3f6421ba",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Finsupp.Basic": {
+    "sha256": "3ba20f7e0e7aff3f53459a237a00ed5274dc34fd50c5610089e231fa9fa43f3a",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.HomologicalComplex.NullHomotopy": {
+    "sha256": "51cf5c08b2e84f8207a1ecb2cd8bf9e4214d8314e2fcc7b5cba295683c3840d3",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.HomotopyCategory.ChainComplex": {
+    "sha256": "e7300bba012d8dd2666a692d607d6c9e5038673cea9fe6a068f862282e7c6bfb",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.HomotopyCategory.HomotopyEquivalences": {
+    "sha256": "ccd75db9e757f7c44809a69fe4843e82b5887a322a95fcf2ba2f525953854c68",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Limits.SigmaConst": {
+    "sha256": "6eee83849502b4a7d1ae97ef2c06e223f1ca1446932bc5116d8d96f29d46c9eb",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Perm.EquivSucc": {
+    "sha256": "31a59745c291423ab10650368d29888fbc68e7d5f8f7446c6484dfea14dc72db",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Preadditive.HasZeroObject": {
+    "sha256": "763e293e11dbadde2454acfd5e461bcfdd58f06ab7cf68e771ebb5b008adc5f6",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SimplexCategory.Basic": {
+    "sha256": "4e4b2e057dc5e71965c73268420ec479096a63ecd18585dbce9ee4cbb0de7811",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SimplicialSet.Devissage": {
+    "sha256": "a88f506ff894cbcdd07d60e9fdb6b8c39a0d5f9feff7549f0cb09db63519ab29",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SimplicialSet.Homology": {
+    "sha256": "fbf78f5824bb8b433e6f0f7e25cf431a0f69e2f5824c1b459603162ed6e44a77",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SimplicialSet.RelativeHomology": {
+    "sha256": "bc0544f6aed5c8eaebc17c7c8eb5ccc751727553bb0f455540b35cbb17f41bf3",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SimplicialSet.ULift": {
+    "sha256": "1ac5052a5e8431f3f7aa72707abea496be0cdb8eade25112183fdaed6821d49e",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SingularHomology.Basic": {
+    "sha256": "3643cb20e6dd0ae4fd42abccc9add31d39276ab1cfbd3bcdeaa081eb3463bfdc",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SingularHomology.NatTrans": {
+    "sha256": "13d851d4e0884776076a83a409fd9084b7fb454b4bcdcf480e25d93692d07eeb",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SingularHomology.Subdivision": {
+    "sha256": "77fd9c27c7af4573576a722f6a892b758bf32a6b78b79ff3ccf6a02727d817be",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SingularHomology.ULift": {
+    "sha256": "624712e7ca8304c266f85d82528968351b1899df7e53f4e0b299b361e28e2fc5",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.SmallSimplices": {
+    "sha256": "bcdbbfad8834ffd59167630229d510cfeb7e8ee2865b92ca7a0477782441473a",
+    "sibling": "relative-excision-v433"
+  },
+  "Excision.Topology.LebesgueNumber": {
+    "sha256": "c8f63899d0e80f88072342f69b515d14724150b608f471041dae23268b30b90a",
+    "sibling": "relative-excision-v433"
+  },
+  "Hatcher.Algebra.Homology.Augment": {
+    "sha256": "9f173c97a2bdd5019d4d634e67e8e300290a44f3cd4683a1e904ea92da03838f"
+  },
+  "Hatcher.Appendix.CellBoundaryCollar": {
+    "sha256": "0088d61e1f853890dca606d6db7faea5bcf19dbbc41335d2119dd46d25dbe9d2"
+  },
+  "Hatcher.Appendix.ClassicalCellArrowIso": {
+    "sha256": "acb3e97880904bdcee5489b2796e0428491ea490508ca09358daae1f5473cb06"
+  },
+  "Hatcher.Appendix.CompactSubspaceFiniteSubcomplex": {
+    "sha256": "6ac31868757df59a03faddc1fbde61d3b91a54531a37fa6550c0155fc6f0bd99"
+  },
+  "Hatcher.Appendix.RegularNeighborhood": {
+    "sha256": "a2ebaf178dd6f73537f6a5d3737c1ee56e0411ad83cdd0107207b3278f76ff4e"
+  },
+  "Hatcher.Appendix.RegularNeighborhoodDeformation": {
+    "sha256": "e7c079987ff58db4ce39c0afd60bf7c787656e9ec5e537a77450e473dcc9cafc"
+  },
+  "Hatcher.Appendix.SubcomplexIntersection": {
+    "sha256": "cf1ec043834f16c42d3fc5d615be51744aa3dd166cf967f79bbc8d1fe63674af"
+  },
+  "Hatcher.Appendix.SuccessorSkeletonQuotient": {
+    "sha256": "b65034736d065edfe95dcb5f4d63c56b1330b61b5d8a5e8a13422bd50632483b"
+  },
+  "Hatcher.Excision.BinaryCover": {
+    "sha256": "5c96f36bcc6a5d1edb709fe66c8750763e5eabda22613190933f15fca56a531e",
+    "sibling": "relative-excision-v433"
+  },
+  "Hatcher.Singular.CellularPairBasis": {
+    "sha256": "0cc6ac619a986bd68be442d79415515611e43d2209d4234a770dc12f9a10d5e4"
+  },
+  "Hatcher.Singular.CellularStability": {
+    "sha256": "d7da35fc9d72ffbe9874c74b333e69ee1f699bae40fb006b1ff82b8991e7261f"
+  },
+  "Hatcher.Singular.ContractibleAmbientRelative": {
+    "sha256": "d866a0806127de4f6fe5f1f43b6817f58cefc32e582bc20d59c26812df9654a4"
+  },
+  "Hatcher.Singular.GoodPair": {
+    "sha256": "d87b71c98547ace3809f8c65a0c04f441fb7e8caa1d20cc33196a425c6ad3afc"
+  },
+  "Hatcher.Singular.GoodPairExcisionDiagram": {
+    "sha256": "843b9f0a9bf63392c0908fcd4c255c8b99376bbcb400c4106f67a11fd6efd853"
+  },
+  "Hatcher.Singular.GoodPairNeighborhoodHomology": {
+    "sha256": "aeabac87b818b61b633de92edca9d38bb20f30e35f6742882a4e98e0ee647dda"
+  },
+  "Hatcher.Singular.GoodPairNeighborhoodQuotient": {
+    "sha256": "497b2769fb079826926b417dffaab6af1ad644fa48b9c2056247c3046f3d9a4f"
+  },
+  "Hatcher.Singular.GoodPairPointQuotientHomology": {
+    "sha256": "1e0c2227bf0b6f05c16eae4f30b030fab09d93dd85f4c54ca3154027f9f2d674"
+  },
+  "Hatcher.Singular.GoodPairPointQuotientNaturality": {
+    "sha256": "2a9df6005b431b995df676c4bc6b15194b22a61f33311145caf57369037ecd26"
+  },
+  "Hatcher.Singular.Homology": {
+    "sha256": "982bba604d915288b9387b4c0b02d0eaf80614b9b726ba964030b0a6c1fd6b40"
+  },
+  "Hatcher.Singular.PointQuotient": {
+    "sha256": "1d1aa817327289bc24136a26e8097a6bf2e0c4cf5b529b13c3a063f668b35e49"
+  },
+  "Hatcher.Singular.PointQuotientNeighborhoodContraction": {
+    "sha256": "65dd32fe746e4a0e60cfe7d464c5dbd5aad46e2f93785c0756d7862db4e94a97"
+  },
+  "Hatcher.Singular.PointQuotientNeighborhoodExcision": {
+    "sha256": "ab6d2eb6e1b5347ccd44c426cc3129d221fa59dcc00864ba3ac5f811fc2b8725"
+  },
+  "Hatcher.Singular.PointQuotientNeighborhoodHomology": {
+    "sha256": "29fbf5f358f9ff44a26c4193d000e4eaa80ebdc58cfe23d6c4c1db38da209aa0"
+  },
+  "Hatcher.Singular.PointQuotientTopology": {
+    "sha256": "35cb43843139b531f74c8701f5b4c5b990860c04d2f77ee99968c6547785f065"
+  },
+  "Hatcher.Singular.PointedRelative": {
+    "sha256": "2cc730df517032bb8b6ff4cc550cb13a9e495f935765dfeb5fb72f24325bfa99"
+  },
+  "Hatcher.Singular.PointedRelativeNaturality": {
+    "sha256": "ff5ca5f5b932f2c0e658b37f5add1694cdfd9ae4c081536510ac8f81f508c385"
+  },
+  "Hatcher.Singular.PointedWedgeAdditivity": {
+    "sha256": "133dc37ef3e0cd68e3bb3fc66c58c1994ebfdd6cc59221cd9c2539ad2693cc33"
+  },
+  "Hatcher.Singular.PointedWedgeHomology": {
+    "sha256": "174411030c820f4daa2eb11f46dbbdc5a4bd2dae8ecc39f1cde2d4db3c322af8"
+  },
+  "Hatcher.Singular.PointedWedgePointQuotient": {
+    "sha256": "21ac301acd8bbb225a018c78c9dd9bac0b9d13e8bd10fbb72a6dc9c0b3e090a4"
+  },
+  "Hatcher.Singular.Reduced": {
+    "sha256": "e88561d8116310644303d4c3d1fde63d3a220977abce0ad73b6af1d9345828c0"
+  },
+  "Hatcher.Singular.ReducedRelative": {
+    "sha256": "e6c7568aeaa350c1a497c9ea594bb504d6420f00311c39d29acfb91a61fbef7d"
+  },
+  "Hatcher.Singular.Relative": {
+    "sha256": "4d5b95eb4bfc68e5038ad05dd81518a090dd90bf88ffd2359a8222ab8b7fa926",
+    "sibling": "relative-excision-v433"
+  },
+  "Hatcher.Singular.RelativeIsomorphism": {
+    "sha256": "0e4e02364636bc0db47debf464d288ec88e1c40baf069557a2c348ceffbf7c31"
+  },
+  "Hatcher.Singular.SigmaGoodPair": {
+    "sha256": "b86cbec6c9a6783dd918147ff3d0946027cd443e87e47b4e9602e2fcd75c083a"
+  },
+  "Hatcher.Singular.SigmaPair": {
+    "sha256": "64b615c16e1d76e802ea5f31175b0088ef8676b73a28003f68513eb9b1fdf496"
+  },
+  "Hatcher.Singular.SigmaPointedPair": {
+    "sha256": "2367b166c9794442845e9192cc5e5159e20287db4419bd602fe3c02b2ab880a7"
+  },
+  "Hatcher.Singular.SigmaRelativeChains": {
+    "sha256": "d293cfc52d3373e69af759f2e4497b4509a4278d99eb1fb011c765a87cfeca33"
+  },
+  "Hatcher.Singular.SigmaRelativeHomology": {
+    "sha256": "269621cc0ed80c389f1be70c5da5979c630247bf2f946eb926d89b4293fc6147"
+  },
+  "Hatcher.Sphere.HemisphereCharts": {
+    "sha256": "23453d8e300ad564119ea467e0b3327889747661b92162e70d5e71aec5b883ee"
+  },
+  "Hatcher.Sphere.Homology": {
+    "sha256": "4f7633c46ca90d96ecdf34010f5c75d8758058817ae8a56c1d6a2b20e2af92ee"
+  },
+  "Hatcher.Sphere.HomologyRecurrence": {
+    "sha256": "e06053f63dcefce42086c3c26c3ac948b82de1af9236487da6bf465df687938a"
+  },
+  "Hatcher.Sphere.PuncturedStereographic": {
+    "sha256": "1ea93568684c594c0b0c42007a7ef19c8b838ba2c7e09e0e7eb12554b915aaed"
+  },
+  "Hatcher.Sphere.ZeroSphere": {
+    "sha256": "9d7c8555d66a22d253075ac27c1cf841c6a6d56e4f862ddff7b9034b98a35118"
+  },
+  "Hatcher.Sphere.ZeroSphereHomology": {
+    "sha256": "2cf5ee34cd8aed977013d4ce134c71371e98dfd0cd176a9043f8996620ac7cdd"
+  },
+  "Hatcher.Topology.StrongDeformationRetract": {
+    "sha256": "c1d6b67a3dbbad11d095170433b440b83d6add9de051b034a2ea0af63ea91122"
+  },
+  "Hatcher.VanKampen.ConeAttachment": {
+    "sha256": "7e4d944c8cc335c9bb44b9cc677a331efd69f865a04b8e6cfd3865406831cd16"
+  },
+  "Hatcher.VanKampen.ConeAttachmentDeformation": {
+    "sha256": "61874d27acbf79466c3cf40c4c95a4be296776e7c7e674374bc19add5670270b"
+  },
+  "Hatcher.VanKampen.ConeAttachmentDisk": {
+    "sha256": "20634e23f955c48341937a72998b2cafef22e9ebbcd0a3f02d3d73ec03c51978"
+  },
+  "Hatcher.VanKampen.PointedWedge": {
+    "sha256": "fde67a45408ce818d9e1dbd2bc8b8e3bfb55df50b29317996b92694f4f5925dd"
+  },
+  "Hatcher.VanKampen.PointedWedgeUniversal": {
+    "sha256": "18e7706911110e197549184fef2deb91faada0f87daaa8b23dda0ead5664c555"
+  },
+  "Hatcher.VanKampen.WellPointedWedgeCover": {
+    "sha256": "1d4116c7cec4bc790a17fb8681331e92322ccaa2ca140a69dd2e222ef9335d76"
+  },
+  "HodgeCellularAttachments": {
+    "sha256": "9917d7775f233a881efb3a79d52f575b18b33acc8e78f83a70d7b27bc4320a43",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCellularBoundarySphere": {
+    "sha256": "040a7e846eb421e8c0b16010cdbd385bae439d2157d77dbd2f3f9b44a32ce1a0",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCellularBouquet": {
+    "sha256": "18bd21b77e8e3c5734414280c585baf958b7665a44c68e84625402b20c2ca967",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCellularCube": {
+    "sha256": "9e3db112160132bc2c59ef8697d69e09008590c33151de60da9f7d00a3a353f1",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCellularDisks": {
+    "sha256": "45b8679c067a2557dc5b405afb5a0e42b06d5b8b094ce7558c7f19adbd704af8",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCellularRelative": {
+    "sha256": "9216bd0e584c5b3c554bd1c822a043efd226b9f4dd336b1443bf244e1625b73b",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCellularSingular": {
+    "sha256": "c91f320c8d87dbe0f4b1e097f631455107ea3acca84db591acead2a4b8445b74",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCellularSurfaceMap": {
+    "sha256": "f5b8255b8cccb59d2cbc426270c8cadf29c1765ac6b578ceadf9f59e614be330",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeChernCocycle": {
+    "sha256": "e5b387c7bea4abb8563fc68eccc7007845ca4d1235a124285ff4b800568f6c99",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeChernComparison": {
+    "sha256": "db861edfe9bb75526b840b12c4b730f2d46de5d1876cfba2c8f55d60f1d91a8d",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeChernFrames": {
+    "sha256": "0e46439ba7dc4cf5072aeb43759a16c923ef88bc46e3e879ce357110bd5a326b",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeChernLine": {
+    "sha256": "ab921ab24809e67769004b9c9d5b8d7324ede5a883dfe278c350dc2a3e3dbc06",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeChernLog": {
+    "sha256": "a7e278c7302e88eff84d79cdbd46129aa131acca6690c57872eeb1619ead8fee",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeChernPlane": {
+    "sha256": "fb0696d442f9f4a0d8d70a0e4d2de2cd7c762cf243a4b9b1f5c1df29748b6279",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeCurveEvaluation": {
+    "sha256": "e5cd12eabc488beab514557e1a43edc18c688e184c40309e24bd5d2b4b5b6af0",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeEmbeddedCaps": {
+    "sha256": "63b7f8093a906438faede5b1019b6d717cb22cb438b449791acd192a3a399640",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeFourfold": {
+    "sha256": "bfde70f90c7550fdf35622e168b0d7ae38faef289d303850e24edc973eb5529f",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeIntegralChains": {
+    "sha256": "a9cb836db21fc3c1f202267cec8fe29198d8702e1ead5f193b7cdf3d0c501cf8",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeIntegralSingular": {
+    "sha256": "0d98ff8d83686577282b2594be0e1b7498dc8adbf248efc1c2c49bf696467d37",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeLineBundle": {
+    "sha256": "f16a323034d44d385e2497e7a009e24ca442d05256eb736b0c00e0389a4d3f6b",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeLineBundleFrames": {
+    "sha256": "7ae159254570231a337e67b4d0407a26be52728b41cc343f1be9d3735fa8a35f",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeLineBundlePullback": {
+    "sha256": "1ecf19b58346ec6993ccb9950c8ba3ab334feb71340c49255507f1b8076f2abc",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeLineBundleSegre": {
+    "sha256": "6f05ead714516e45484ee39a72f51ed668432b831891a19157f7138da6b82bbb",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeLineProductCap": {
+    "sha256": "3909407e31c451b891e8fb54479081352b7dbe4752201e3e2d8eb50482be0314",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeMiddleProjections": {
+    "sha256": "b6acceded8d2ff9bfdb6c963ec6126c38e30900b3854a659aafd399e7d5910b8",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeNormalizeTwo": {
+    "sha256": "a91ee93b5b308e58e22d1e7c1b38fd38694325f32c209ce6f72d71102e0b0d7c",
+    "sibling": "segre-fourfold"
+  },
+  "HodgePlaneCells": {
+    "sha256": "cc6b8b65a796e2773595b32825f1e23d2197306cf719a27f1057e42d4ef8d05d",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeProductAssembly": {
+    "sha256": "201e27d694636ed3de022f4ec40726d49756db9c2ff604502db217d03b7f7808",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeProductCapClasses": {
+    "sha256": "6982a723f33a4d408c98ee205911f444db6af2373533928bf28060f13f4d6306",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeProjectiveLineCycle": {
+    "sha256": "d3beb79dce723925bedec92110b6352a04f202cb96deeb19d44f35fc6ad96424",
+    "sibling": "segre-fourfold"
+  },
+  "HodgePullOnCarrier": {
+    "sha256": "4c5090b339750de163690279f374702684f05da7eb42f4e4ecdb8235976cefdf",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeQuadraticBridge": {
+    "sha256": "0caee06db620d00d1acdbd2caf2abf457e64950e37bf272d1f8773cfe9c24535",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeQuadraticCycle": {
+    "sha256": "bb369dc602ff1391e7e0c4b762295cd4ff4a66b623c832e073ef92cdec699bc0",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeRulingClasses": {
+    "sha256": "0c5e0cf1799b6f399070c53c90ab0fc5db8d868591aee753cd868cb337f452f1",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSegreBasis": {
+    "sha256": "3135edc2a2fe4aee7d1a1e766c622d18190c1434343e8f7b74cdb60554a8b136"
+  },
+  "HodgeSegreBridge": {
+    "sha256": "9124b8f959ffce2626fd24f1b468652c80080fe2c755db12264629cc02d9c4c9",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSegreCWModel": {
+    "sha256": "a486cd5a84fe75455872834d40ab2348ace8fff72da06c8f69ef054a1c9b0543",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSegreFourfold": {
+    "sha256": "570be95d1440ccc8bdbe7a6abf6a6e3491dd8f6f5181bd1ea83e478b4a90d8fc",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSegreHyperplane": {
+    "sha256": "816e51de0ce9f0c10677f28a01693f209685056a888b4e3f91aaf9782552455e",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSegreSpanning": {
+    "sha256": "dab04be20cf80663d6ee00694a87a578eeffa5b89b74ad86af41bdb73b026026",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeShuffleHomology": {
+    "sha256": "666dd7264b19caf41108beccf9e00d20e9a2340b6d94a5aaf4fb38282b868804",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeShufflePaths": {
+    "sha256": "342df5cce1791e64a6062ce149a084c3a36eeba9fc9356a59a7eeeebcd0c130f",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSimplexFrames": {
+    "sha256": "0bfb976b772d70bbe15e6592caac50d34367838bd99cb1d345c14edf1b149393",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSparseCellBridge": {
+    "sha256": "36bcbe5330e00fd2dad6e5974252b85e3679f6e32c7f97c46971b157666d3af3",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSurfaceCarriers": {
+    "sha256": "4331dd3ef16f2ea34764519388bac75c6a852914f20fd941b5c92125f6ff6381",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSurfaceClasses": {
+    "sha256": "9b279d48f53ca15c4caaf0cc66bb72d3a7905bd5df49bf50ca1451c9ff3eaa1d",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeSurfaceIndependence": {
+    "sha256": "179e5e45a9f7f34b22f8dfb09dc366a87d7a8dd2890fe9652aaee32c672b3869",
+    "sibling": "segre-fourfold"
+  },
+  "HodgeTriangleWinding": {
+    "sha256": "2066e3d1b2f1a95755a5a3743a31be61646ffafe05d1c673568124b5a1c6b1f7",
+    "sibling": "segre-fourfold"
+  },
+  "HomologicalComplexKernels": {
+    "sha256": "595f8781a106bf25528bb2376caede4e71e01dda30e169658ffcdef88abd69fc",
+    "sibling": "relative-excision-v433"
+  },
+  "MathlibCompactSpaceStdSimplex": {
+    "sha256": "f789b3bd354757a02ffcbbb5618e047e8515bad410bf13fffe98bb6567a60f48"
+  },
+  "MathlibTopology": {
+    "sha256": "b5cb9651736cbcdf309a090c39424fed99636a65774e97c997a54239aa5b34ca"
+  },
+  "OMAStatements.S_wp_hodge_conjecture": {
+    "sha256": "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced",
+    "sibling": "segre-fourfold"
+  },
+  "Relative": {
+    "sha256": "ebcb098bb0fa844254e5970ce0ea8eebbecd1be6bb9182a2280a240f5cf9ffa9",
+    "sibling": "relative-excision-v433"
+  },
+  "SSetPair": {
+    "sha256": "d94736ac0b452dbd04ff4c96fbdbd75797a5e7d5b43dc0e899e5cbf80fedfc94",
+    "sibling": "relative-excision-v433"
+  }
+}
