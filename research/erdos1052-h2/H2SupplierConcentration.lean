@@ -194,10 +194,10 @@ private def otherBases : List ℕ := [20809,21031,22531,23011,24391]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 2400000 in
 private theorem windows :
-    ([64,127] : List ℕ).all (fun k =>
+    ([32,64,127] : List ℕ).all (fun k =>
       (((List.range (2*k+1)).all (fun m => decide (m%2=1 → rejected 2 (16*m) k))) &&
-      ((List.range (if k=64 then 86 else 170)).all (fun i => decide (rejected 3967 (2*i+1) k)))) &&
-      (otherBases.all (fun w => (List.range (if k=64 then 9 else 18)).all
+      ((List.range (if k=32 then 43 else if k=64 then 86 else 170)).all (fun i => decide (rejected 3967 (2*i+1) k)))) &&
+      (otherBases.all (fun w => (List.range (if k=32 then 5 else if k=64 then 9 else 18)).all
         (fun i => decide (rejected w (16*i) k))))) = true := by
   decide +kernel
 
@@ -208,7 +208,7 @@ private theorem passes {n b p k : ℕ} (hp : p ∈ inside n b) (hit : 65537^k �
   exact not_lt_of_ge (tree_residue hp oddU hit)
 
 theorem binary_supplier_window {n m p k : ℕ} (ha : n.factorization 2=16*m)
-    (hm : Odd m) (hp : p ∈ inside n 2) (hk : k ∈ ([64,127] : List ℕ))
+    (hm : Odd m) (hp : p ∈ inside n 2) (hk : k ∈ ([32,64,127] : List ℕ))
     (hit : 65537^k ∣ p+1) : 2*k+1 ≤ m := by
   have table := List.all_eq_true.mp windows k hk
   simp only [Bool.and_eq_true] at table
@@ -219,8 +219,8 @@ theorem binary_supplier_window {n m p k : ℕ} (ha : n.factorization 2=16*m)
   exact ok (of_decide_eq_true test (Nat.odd_iff.mp hm))
 
 theorem odd_supplier_window {n p k : ℕ} (he : Odd (n.factorization 3967))
-    (hp : p ∈ inside n 3967) (hk : k ∈ ([64,127] : List ℕ)) (hit : 65537^k ∣ p+1) :
-    2*(if k=64 then 86 else 170)+1 ≤ n.factorization 3967 := by
+    (hp : p ∈ inside n 3967) (hk : k ∈ ([32,64,127] : List ℕ)) (hit : 65537^k ∣ p+1) :
+    2*(if k=32 then 43 else if k=64 then 86 else 170)+1 ≤ n.factorization 3967 := by
   have table := List.all_eq_true.mp windows k hk
   simp only [Bool.and_eq_true] at table
   have ok := passes hp hit
@@ -230,8 +230,8 @@ theorem odd_supplier_window {n p k : ℕ} (he : Odd (n.factorization 3967))
   exact ok (of_decide_eq_true (List.all_eq_true.mp table.1.2 i (List.mem_range.mpr (by omega))))
 
 theorem other_supplier_window {n w p k : ℕ} (hw : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
-    (hf : 16 ∣ n.factorization w) (hp : p ∈ inside n w) (hk : k ∈ ([64,127] : List ℕ))
-    (hit : 65537^k ∣ p+1) : 16*(if k=64 then 9 else 18) ≤ n.factorization w := by
+    (hf : 16 ∣ n.factorization w) (hp : p ∈ inside n w) (hk : k ∈ ([32,64,127] : List ℕ))
+    (hit : 65537^k ∣ p+1) : 16*(if k=32 then 5 else if k=64 then 9 else 18) ≤ n.factorization w := by
   have table := List.all_eq_true.mp windows k hk
   simp only [Bool.and_eq_true] at table
   have ok := passes hp hit

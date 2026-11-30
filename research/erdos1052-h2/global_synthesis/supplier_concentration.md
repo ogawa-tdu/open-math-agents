@@ -28,11 +28,11 @@ This uses only the actual tree and applies at any depth. It also applies with $u
 
 In the fixed layer, apply the residue test with $u=65537^j$. The following entries are necessary lower bounds on the exponent of the terminal base whenever a single vertex supplies at least $j$ copies. The binary exponent is $a=16m$ with $m$ odd, $e=v_{3967}(n)$ is odd, and $16$ divides $f=v_w(n)$ in this branch.
 
-| Terminal base | $j=64$ | $j=127$ |
-| --- | ---: | ---: |
-| $2$ | $a\ge2064$ ($m\ge129$) | $a\ge4080$ ($m\ge255$) |
-| $3967$ | $e\ge173$ | $e\ge341$ |
-| $w\in\{20809,21031,22531,23011,24391\}$ | $f\ge144$ | $f\ge288$ |
+| Terminal base | $j=32$ | $j=64$ | $j=127$ |
+| --- | ---: | ---: | ---: |
+| $2$ | $a\ge1040$ ($m\ge65$) | $a\ge2064$ ($m\ge129$) | $a\ge4080$ ($m\ge255$) |
+| $3967$ | $e\ge87$ | $e\ge173$ | $e\ge341$ |
+| $w\in\{20809,21031,22531,23011,24391\}$ | $f\ge80$ | $f\ge144$ | $f\ge288$ |
 
 The certificates enumerate just the admissible exponents below each threshold. They cover vertices at any depth. An entry does not establish that a supplying prime exists at the threshold. [Lean residue test and finite certificates](../H2SupplierConcentration.lean)
 
@@ -55,3 +55,5 @@ $$
  \liminf \frac{\log X}{g\log z}\ge 2\theta .
 $$
 In particular, if one supplier carries all $g-1$ units and lies below the binary root along such a sequence, then $\liminf m/g\ge 2\log_2(65537)/16$. The fixed set $S$ matters here. The asymptotic argument gives no numerical constant for a moving seed or upper bound on $m$; it also leaves open the case of bounded $g$ with $m$ unbounded.
+
+The [grouped-supplier bound](supplier_groups.md) combines these individual tests with the simultaneous subtree cut when three or more primes share the supply.
