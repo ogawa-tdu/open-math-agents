@@ -46,7 +46,7 @@ $$
 $$
 There are sixteen possible choices of $I$. If $2\le H\le4$, the broad bound $G<2$ first gives $i,j<6$ and $B<66$, since $3967^6>2\cdot65537^4$, $w\ge3967$ and $2^{66}>2\cdot65537^4$. For each of the five bases, **none** of the allowed products fits **any** of the sixteen windows, even if both endpoints are included. The Lean theorem `fixed_exterior_gain_gap` proves the exclusion for unrestricted natural $i,j,B$, deriving the search bounds in its proof. In particular the argument uses no bound on the number of suppliers, no factorization of the full seed row, and no assumption on how large $g$ is beyond the fixed-branch hypotheses.
 
-The preexisting lower bound $H\ge2$ now gives **$H\ge5$**. The binary row contributes exactly one unit, while the other repeated odd primes contribute none. Hence at least **four** units come from simple rows outside $T$, counted with multiplicity. If only one exterior simple prime supplies $z$, it supplies all $H-1$ units, so its even shift satisfies $p+1\ge2z^{H-1}\ge2z^4$. For $H=5$, the same windows admit $G=2^{69}3967/65537^5$ with groups A and B inside and groups C and D outside. This exact witness shows where the test stops. Existence of a candidate with this ledger is open. [Exact finite exclusion and first passing witness](../H2FixedForestGain.lean) · [Fixed-layer supply balance](seed_valuation.md)
+The preexisting lower bound $H\ge2$ now gives **$H\ge5$**. The binary row contributes exactly one unit, while the other repeated odd primes contribute none. Hence at least **four** units come from simple rows outside $T$, counted with multiplicity. If only one exterior simple prime supplies $z$, it supplies all $H-1$ units, so its even shift satisfies $p+1\ge2z^{H-1}\ge2z^4$. For $H=5$, the same windows admit $G=2^{69}3967/65537^5$ with groups A and B inside and groups C and D outside. This exact witness shows where the test stops. The final section rules out this ledger using additional inside primes. [Exact finite exclusion and first passing witness](../H2FixedForestGain.lean) · [Fixed-layer supply balance](seed_valuation.md)
 
 ## A large supplier outside the seed forest
 
@@ -63,3 +63,27 @@ $$
 excludes any additional exterior simple prime of size at most $292897$. In particular $262147$ is unavailable outside, leaving at most three low units for an exterior demand of four. The two cases prove simultaneous existence. The fixed-height classification supplies an explicit input to the Lean implication. The theorem `large_exterior_of_low_screen` takes the four-prime screen, the fixed-branch classification and the binary exponent hypothesis, then derives a single exterior prime above $65537^2$. The table, the uniqueness of the surviving ledger and the rational comparison at $292897$ are checked separately in the same module.
 
 **Verification scope.** The general factor-count inequality and its pure-power corollary use the actual H2 candidate and forest in Lean. For the fixed-layer bound, the repeated support, the five possible values of $w$, and the extra compulsory simple primes are inputs from the merged classification. From these data Lean checks forest cancellation, membership of whole groups, both abundance inequalities, the finite exclusion, and the four units of exterior simple supply. The existing derivation of the low-height four-prime screen is on paper, with its numerical tables checked in Lean. The bound on all H2 candidates' binary exponents remains open.
+
+## Excluding exterior supply five in the fixed layer
+
+The unique ledger at five also fixes the abundance **still needed inside** the forest. Write $I=\{3,5,19,607,19423,7,223\}$ and $U=2^{21}$. At $H=5$,
+$$
+ R=\frac{2^{69}3967}{65537^5P(I)}
+   =(1+65537^{-g})P(T\setminus I)=1.000069971853\ldots .
+$$
+Every extra inside prime exceeds $14291$, since $R<1+1/14291$. Also $|T|\le69$: each of the $|T|$ simple shifts in the numerator of the forest product is even, all denominators are odd, and $v_2(G)=69$.
+
+For $p\in T\setminus I$, every simple odd divisor of $p+1$ is inside by closure. The primes $3,5,7,19,607$ are already owned by $5,19,223,607,19423$, respectively, so none divides this new shift. Of the other compulsory inside primes, $223$ and $19423$ may still occur. Among the repeated odd primes only $3967$ and $65537$ may occur: $w$ is absent from the reduced $G$, and no denominator in this forest is divisible by $w$. Thus every odd prime divisor of $p+1$ is $223,3967,19423,65537$ or a smaller extra inside prime.
+
+The complete upper list of extra inside primes up to $U$ is
+$$
+ L=\{126943,131071,155383,262147,524287,1048573,1769281,2031103\}.
+$$
+For a finite proof, suppose $p\le U$ were the least extra inside prime outside this list. All extra odd factors of $p+1$ are smaller than $p$, hence in $L$. The odd cofactor of $p+1$ is at most $2^{20}<223^3$, so it has at most two prime factors with multiplicity. Write $p=2^bxy-1$ with $1\le b\le21$, taking $x,y$ from $\{1,223,3967,19423,65537\}\cup L$. Exhaustive trial division returns exactly $L$ in the interval $14291<p\le U$, a contradiction. This is an inductive upper list and assumes no listed prime actually occurs.
+
+The seed is repeated, so $g\ge2$. Even including all eight small primes and allowing a further 69 primes larger than $U$, one obtains the strict rational comparison
+$$
+ R\le(1+65537^{-2})P(L)(1+1/U)^{69}
+   =1.000062579798\ldots <1.000069971853\ldots=R .
+$$
+This eliminates $H=5$. Consequently **$H\ge6$ in the fixed layer**, and at least **five** units come from exterior simple rows. The four-prime low-height screen then gives a large exterior supplier directly. This last exclusion is a paper proof with a [standalone exact certificate](fixed_five_window.py) for the finite list and rational comparisons. Its application to the actual forest has not been checked by Lean.
