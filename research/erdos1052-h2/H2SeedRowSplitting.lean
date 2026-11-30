@@ -125,8 +125,9 @@ private theorem component_deficit {n z Q t : ℕ} (c : n∈candidates) (zp : z.P
   have flat := Nat.ModEq.eq_of_lt_of_lt (Nat.ModEq.sub (show 1≤T.value 1*d by
     exact one_le_mul_of_one_le_of_one_le atOne dp) (by decide : 1≤1) (congr.trans one)
     (Nat.ModEq.refl 1)) (by omega) (by omega)
-  have unit : T.value 1=1 := by nlinarith only [flat,atOne,dp,Nat.sub_add_cancel
-    (one_le_mul_of_one_le_of_one_le atOne dp),Nat.le_mul_of_pos_right (T.value 1) dp]
+  have unit : T.value 1=1 := by
+    have := Nat.le_mul_of_pos_right (T.value 1) dp
+    omega
   obtain ⟨_,⟨v,hv⟩⟩ := T.one_degree_even z res valid.2 unit
   obtain ⟨w,hw⟩ := te
   omega
@@ -229,84 +230,5 @@ theorem exterior_lt_four_forces_power_of_two {n z : ℕ} (c : n∈candidates)
         (by simpa using eq)
       simp only [List.length_cons,List.length_nil] at r
       omega
-
-
-/-! Exact abundance windows for the five-base fixed branch. -/
-
-def compulsoryGroups : List (List ℕ) :=
-  [[3,5,19,607,19423], [7,223], [8191,16381], [7933,63463]]
-
-private def shiftedProduct (L : List ℕ) := (L.map (·+1)).prod
-
-/-- The selected groups are inside. The other groups and 31 are outside.
-Both comparisons allow equality, so this is a relaxation. -/
-def fitsGain (Z T : ℕ) (groups : List (List ℕ)) : Bool :=
-  let I := groups.flatten
-  let F := 31 :: compulsoryGroups.flatten
-  decide (shiftedProduct I * Z ≤ T * I.prod ∧
-    T * I.prod * shiftedProduct F ≤ 2 * Z * shiftedProduct I * F.prod)
-
-private def gainBases : List ℕ := [20809,21031,22531,23011,24391]
-
-private def gainTest (h w i j B : ℕ) : Bool :=
-  let Z := 65537^h
-  let T := 2^B * 3967^i * w^j
-  if Z ≤ T ∧ T ≤ 2*Z then !(compulsoryGroups.sublists.any (fitsGain Z T))
-  else true
-
-set_option maxRecDepth 32000 in
-set_option maxHeartbeats 24000000 in
-private theorem gain_table :
-    ([2,3,4] : List ℕ).all (fun h => gainBases.all (fun w =>
-    (List.range 6).all (fun i => (List.range 6).all (fun j =>
-    (List.range 66).all (fun B => gainTest h w i j B))))) = true := by decide +kernel
-
-/-- The fixed-layer cancellation identity cannot fit any of the 16 compulsory
-group patterns at exterior exponent 2, 3 or 4. The three smooth exponents
-are unrestricted natural numbers. -/
-theorem fixed_exterior_gain_gap {h w i j B : ℕ} {G : List (List ℕ)}
-    (hh : h ∈ ([2,3,4] : List ℕ)) (hw : w ∈ ([20809,21031,22531,23011,24391] : List ℕ))
-    (hg : G∈compulsoryGroups.sublists)
-    (lower : 65537^h ≤ 2^B*3967^i*w^j)
-    (upper : 2^B*3967^i*w^j ≤ 2*65537^h) :
-    fitsGain (65537^h) (2^B*3967^i*w^j) G = false := by
-  have h4 : h≤4 := by simp only [List.mem_cons,List.mem_singleton] at hh; omega
-  have wl : 3967≤w := by simp only [List.mem_cons,List.mem_singleton] at hw; omega
-  have lim := Nat.pow_le_pow_right (by decide : 0<65537) h4
-  have cap : 2^B*3967^i*w^j ≤ 2*65537^4 := upper.trans (Nat.mul_le_mul_left 2 lim)
-  have wp : 0<w^j := pow_pos (by omega) _
-  have rp : 0<(3967:ℕ)^i := by positivity
-  have bp : 0<(2:ℕ)^B := by positivity
-  have bsmall : B<66 := by
-    by_contra! bad
-    have powB := Nat.pow_le_pow_right (by decide : 0<2) bad
-    have bd : 2^B ≤ 2^B*3967^i*w^j := (Nat.le_mul_of_pos_right _ rp).trans (Nat.le_mul_of_pos_right _ wp)
-    have clash : (2:ℕ)^66 ≤ 2*65537^4 := powB.trans (bd.trans cap)
-    norm_num at clash
-  have threshold : 2*65537^4 < (3967:ℕ)^6 := by norm_num
-  have ib : i<6 := by
-    by_contra! bad
-    have bd : 3967^i ≤ 2^B*3967^i*w^j := (Nat.le_mul_of_pos_left _ bp).trans (Nat.le_mul_of_pos_right _ wp)
-    exact threshold.not_ge ((Nat.pow_le_pow_right (by decide : 0<3967) bad).trans (bd.trans cap))
-  have jb : j<6 := by
-    by_contra! bad
-    have bd : w^j ≤ 2^B*3967^i*w^j := Nat.le_mul_of_pos_left _ (Nat.mul_pos bp rp)
-    exact threshold.not_ge ((Nat.pow_le_pow_right (by decide : 0<3967) bad).trans
-      ((Nat.pow_le_pow_left wl j).trans (bd.trans cap)))
-  have a := List.all_eq_true.mp gain_table h hh
-  have b := List.all_eq_true.mp a w hw
-  have c := List.all_eq_true.mp b i (List.mem_range.mpr ib)
-  have d := List.all_eq_true.mp c j (List.mem_range.mpr jb)
-  have e := List.all_eq_true.mp d B (List.mem_range.mpr bsmall)
-  cases ok : fitsGain (65537^h) (2^B*3967^i*w^j) G with
-  | false => rfl
-  | true =>
-    have hit : compulsoryGroups.sublists.any (fitsGain (65537^h) (2^B*3967^i*w^j)) = true :=
-      List.any_eq_true.mpr ⟨G,hg,ok⟩
-    simp [gainTest,lower,upper,hit] at e
-
-/-- Five is the first exterior exponent to pass these particular windows. -/
-theorem gain_five_survives :
-    fitsGain (65537^5) (2^69*3967) [[3,5,19,607,19423],[7,223]] = true := by decide +kernel
 
 end Erdos1052SeedRowSplitting

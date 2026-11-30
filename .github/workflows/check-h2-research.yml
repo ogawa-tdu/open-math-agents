@@ -54,7 +54,7 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean global_synthesis/*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean +H2SeedForest:olean +PairModThree:olean +H2FermatSeedValuation:olean +H2SupplierConcentration:olean +H2MultiplierDivisors:olean +H2SeedExponentDivisors:olean +H2SeedRowSplitting:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean +H2SeedForest:olean +PairModThree:olean +H2FermatSeedValuation:olean +H2SupplierConcentration:olean +H2MultiplierDivisors:olean +H2SeedExponentDivisors:olean +H2SeedRowSplitting:olean +H2FixedForestGain:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean global_synthesis/TwoPathWindow.lean
@@ -75,6 +75,7 @@ jobs:
           import H2MultiplierDivisors
           import H2SeedExponentDivisors
           import H2SeedRowSplitting
+          import H2FixedForestGain
           import H2SupplierConcentration
           #print axioms Erdos1052SeedCut.simpleVisits_disjoint
           #print axioms Erdos1052DirectBudget.valuation_budget
@@ -119,8 +120,9 @@ jobs:
             let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
             for decl in [``Erdos1052SeedRowSplitting.exterior_factor_count,
                          ``Erdos1052SeedRowSplitting.exterior_lt_four_forces_power_of_two,
-                         ``Erdos1052SeedRowSplitting.fixed_exterior_gain_gap,
-                         ``Erdos1052SeedRowSplitting.gain_five_survives,
+                         ``Erdos1052FixedForestGain.fixed_exterior_gain_gap,
+                         ``Erdos1052FixedForestGain.fixed_exterior_five,
+                         ``Erdos1052FixedForestGain.gain_five_survives,
                          ``Erdos1052LayerCuts.layer_four_seed_divisibility,
                          ``Erdos1052LayerCuts.layer_four_raised_simple_supply,
                          ``Erdos1052LayerCuts.layer_four_binary_at_least_1552,

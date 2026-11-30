@@ -28,6 +28,7 @@ roots = [
   "H2MultiplierDivisors",
   "H2SeedExponentDivisors",
   "H2SeedRowSplitting",
+  "H2FixedForestGain",
   "SeedForestReceiver",
   "H2SeedReceiver",
   "H2PathArithmetic",
