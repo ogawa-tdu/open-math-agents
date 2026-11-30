@@ -10,6 +10,7 @@ on:
       - research/erdos1052-h2/global_synthesis/TerminalLayer.lean
       - research/erdos1052-h2/global_synthesis/HighWindow.lean
       - research/erdos1052-h2/global_synthesis/SparseResidues.lean
+      - research/erdos1052-h2/global_synthesis/FermatLayerCuts.lean
       - research/erdos1052-h2/lean-toolchain
       - research/erdos1052-h2/lakefile.toml
       - research/erdos1052-h2/lake-manifest.json
@@ -53,13 +54,14 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib([.]|$)/ { print $2 }' ./*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean
+          lake build +H2WTerminalSixteen:olean +H2FirstDefectDigits:olean +H2TwoDirectOwners:olean +H2SignedCarryBound:olean +H2BinaryPathValuation:olean +H2FermatBoundaryGap:olean +H2LargeZ16519:olean +H2ForestExponentGap:olean +H2DirectReturn:olean +H2SeedForest:olean +PairModThree:olean
       - name: Verify theorem names and transitive axiom dependencies
         run: |
           lake env lean global_synthesis/TwoPathWindow.lean
           lake env lean global_synthesis/TerminalLayer.lean
           lake env lean global_synthesis/HighWindow.lean
           lake env lean global_synthesis/SparseResidues.lean
+          lake env lean global_synthesis/FermatLayerCuts.lean
           lake env lean --stdin <<'LEAN'
           import H2WTerminalSixteen
           import H2FirstDefectDigits
