@@ -27,12 +27,12 @@ private theorem phaseUnit_div_norm (a : ℂ) {r : ℝ} (hr : 0 < r) :
     simp [phaseUnit, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr, hr.ne']
   rw [hr', one_mul]
 
-/-- Align the fixed rows without changing their closure-phase payoff. -/
-theorem aligned_triangle_rows {m : ℕ} (x y : SampleRow m) (hxy : inner ℂ x y ≠ 0) :
+/-- Normalize and align two fixed rows, recording both changes of phase. -/
+theorem aligned_projection_rows {m : ℕ} (x y : SampleRow m) (hxy : inner ℂ x y ≠ 0) :
     ∃ u v : SampleRow m, ‖u‖ = 1 ∧ ‖v‖ = 1 ∧
       inner ℂ u v = ((‖inner ℂ x y‖ / (‖x‖*‖y‖) : ℝ) : ℂ) ∧
-      (∀ᵐ z ∂stdGaussian (SampleRow m),
-        rowTriangleCos x y z = phaseProduct (inner ℂ u z) (inner ℂ v z)) := by
+      ∀ z, phaseUnit (inner ℂ u z) = phaseUnit (inner ℂ x z) ∧
+        phaseUnit (inner ℂ v z) = phaseUnit (inner ℂ x y) * phaseUnit (inner ℂ y z) := by
   let a := inner ℂ x y
   have ha : a ≠ 0 := hxy
   have hx : x ≠ 0 := fun h => hxy (by simp [h])
@@ -52,21 +52,33 @@ theorem aligned_triangle_rows {m : ℕ} (x y : SampleRow m) (hxy : inner ℂ x y
         rw [div_eq_mul_inv, mul_inv_rev]
         ring
       _ = _ := by rw [he]
-  · filter_upwards [inner_row_ae_ne_zero hx, inner_row_ae_ne_zero hy] with z hxz hyz
-    have hzx : inner ℂ z x ≠ 0 := by simpa only [← inner_conj_symm x z, map_ne_zero] using hxz
+  · intro z
     have hp : phaseUnit (conj (conj (phaseUnit a))) = phaseUnit a := by
       simp [phaseUnit, ha]
-    have hu : phaseUnit (inner ℂ u z) = phaseUnit (inner ℂ x z) := by
+    constructor
+    ·
       simp only [u, inner_smul_left, map_inv₀, Complex.conj_ofReal]
       exact phaseUnit_div_norm _ (norm_pos_iff.mpr hx)
-    have hv : phaseUnit (inner ℂ v z) = phaseUnit a * phaseUnit (inner ℂ y z) := by
+    ·
       simp only [v, inner_smul_left, map_inv₀, Complex.conj_ofReal, phaseUnit_mul, hp]
       rw [← phaseUnit_mul ((‖y‖ : ℂ)⁻¹), phaseUnit_div_norm _ (norm_pos_iff.mpr hy)]
-    rw [rowTriangleCos, cosine_three_args hxy hyz hzx, phaseProduct, hu, hv,
-      conj_phaseUnit, inner_conj_symm]
-    change ((phaseUnit a * _ * _ : ℂ).re) = _
-    congr 1
-    ring
+
+/-- Align the fixed rows without changing their closure-phase payoff. -/
+theorem aligned_triangle_rows {m : ℕ} (x y : SampleRow m) (hxy : inner ℂ x y ≠ 0) :
+    ∃ u v : SampleRow m, ‖u‖ = 1 ∧ ‖v‖ = 1 ∧
+      inner ℂ u v = ((‖inner ℂ x y‖ / (‖x‖*‖y‖) : ℝ) : ℂ) ∧
+      (∀ᵐ z ∂stdGaussian (SampleRow m),
+        rowTriangleCos x y z = phaseProduct (inner ℂ u z) (inner ℂ v z)) := by
+  obtain ⟨u,v,hu,hv,huv,hp⟩ := aligned_projection_rows x y hxy
+  refine ⟨u,v,hu,hv,huv,?_⟩
+  have hx : x ≠ 0 := fun h => hxy (by simp [h])
+  have hy : y ≠ 0 := fun h => hxy (by simp [h])
+  filter_upwards [inner_row_ae_ne_zero hx, inner_row_ae_ne_zero hy] with z hxz hyz
+  have hzx : inner ℂ z x ≠ 0 := by simpa only [← inner_conj_symm x z, map_ne_zero] using hxz
+  rw [rowTriangleCos, cosine_three_args hxy hyz hzx, phaseProduct, (hp z).1, (hp z).2,
+    conj_phaseUnit, inner_conj_symm]
+  congr 1
+  ring
 
 end
 end PhaseLinking

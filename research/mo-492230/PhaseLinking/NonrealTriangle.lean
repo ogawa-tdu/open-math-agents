@@ -8,7 +8,7 @@ namespace PhaseLinking
 open MeasureTheory ProbabilityTheory Set
 noncomputable section
 
-private theorem ae_raw_triangle_edges_ne_zero (k : ℕ) :
+theorem ae_raw_triangle_edges_ne_zero (k : ℕ) :
     ∀ᵐ z ∂noiseLaw 3 (k+1), gram z 0 1 ≠ 0 ∧ gram z 1 2 ≠ 0 ∧ gram z 2 0 ≠ 0 := by
   let μ := stdGaussian (SampleRow (k+1))
   have he : ∀ᵐ p : SampleRow (k+1) × SampleRow (k+1) × SampleRow (k+1) ∂μ.prod (μ.prod μ),

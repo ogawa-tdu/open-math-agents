@@ -84,17 +84,23 @@ abbrev standardizedRow (z : Observations 3 2) (i : Fin 3) : TwoLookRow :=
 def rawToRows (z : Observations 3 2) : TwoLookRow × TwoLookRow × TwoLookRow :=
   (standardizedRow z 0, standardizedRow z 1, standardizedRow z 2)
 
+theorem standardizedRows_preserves (n m : ℕ) :
+    MeasurePreserving (fun z : Observations n m => standardizedSampleRow z) (noiseLaw n m)
+      (Measure.pi fun _ : Fin n => stdGaussian (EuclideanSpace ℂ (Fin m))) := by
+  let μ := stdGaussian (EuclideanSpace ℂ (Fin m))
+  have hp : MeasurePreserving (WithLp.toLp 2 : (Fin m → ℂ) → EuclideanSpace ℂ (Fin m))
+      (Measure.pi fun _ => stdGaussian ℂ) μ :=
+    ⟨(MeasurableEquiv.toLp 2 _).measurable, stdComplexVec_eq_product⟩
+  have hrow := hp.comp (measurePreserving_pi _ _ (fun _ : Fin m => component_measure))
+  exact (measurePreserving_pi _ _ (fun _ : Fin n => hrow)).comp (curry_measure n m)
+
 theorem rawThreeRows_preserves (m : ℕ) :
     MeasurePreserving (fun z : Observations 3 m =>
       (standardizedSampleRow z 0, standardizedSampleRow z 1, standardizedSampleRow z 2)) (noiseLaw 3 m)
       ((stdGaussian (EuclideanSpace ℂ (Fin m))).prod
         ((stdGaussian (EuclideanSpace ℂ (Fin m))).prod (stdGaussian (EuclideanSpace ℂ (Fin m))))) := by
   let μ := stdGaussian (EuclideanSpace ℂ (Fin m))
-  have hp : MeasurePreserving (WithLp.toLp 2 : (Fin m → ℂ) → EuclideanSpace ℂ (Fin m))
-      (Measure.pi fun _ => stdGaussian ℂ) μ :=
-    ⟨(MeasurableEquiv.toLp 2 _).measurable, stdComplexVec_eq_product⟩
-  have hrow := hp.comp (measurePreserving_pi _ _ (fun _ : Fin m => component_measure))
-  have hall := (measurePreserving_pi _ _ (fun _ : Fin 3 => hrow)).comp (curry_measure 3 m)
+  have hall := standardizedRows_preserves 3 m
   have htail := ((MeasurePreserving.id μ).prod (measurePreserving_finTwoArrow μ)).comp
     (measurePreserving_piFinSuccAbove (fun _ : Fin 3 => μ) 0)
   exact htail.comp hall

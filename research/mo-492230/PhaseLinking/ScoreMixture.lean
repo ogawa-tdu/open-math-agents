@@ -50,7 +50,7 @@ private theorem project_coordinateRow (c s : ℝ) (z : SampleRow 2) :
     inner ℂ (coordinateRow c s) z = (c:ℂ) * z 0 + (s:ℂ) * z 1 := by
   simp [PiLp.inner_apply, coordinateRow, Fin.sum_univ_two, mul_comm]
 
-private theorem gaussian_correlated_pair {m : ℕ} (u v : SampleRow m)
+theorem gaussian_correlated_pair {m : ℕ} (u v : SampleRow m)
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) {r t : ℝ} (hrt : r^2+t^2=1)
     (huv : inner ℂ u v = (r:ℂ)) :
     (stdGaussian (SampleRow m)).map (fun z => (inner ℂ u z, inner ℂ v z)) =

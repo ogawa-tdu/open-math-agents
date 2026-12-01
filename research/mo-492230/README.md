@@ -30,6 +30,16 @@ For a complete graph with $n\ge 2$ channels and equal unit weights, let $q_n(m)=
 
 Deleting each channel in turn counts each original edge equally often. The strict result holds already at the data level when the global optimized score per edge is compared with the average of the separately optimized scores per edge after deletion. Equality would force every edge phase residual to have zero sine: differentiate the full score and a deletion score with respect to the same channel phase, then subtract. The resulting requirement that all oriented triangle Gram products be real fails almost surely for Gaussian data when $m\ge2$. [Counting after deletion](PhaseLinking/ChannelDeletion.lean) · [Stationarity of the phase residuals](PhaseLinking/EdgeStationarity.lean) · [Channel-count theorems](PhaseLinking/ChannelComparison.lean)
 
+## When the expected score per edge tends to zero
+
+For any sequences of channel counts $n_j\ge2$ and independent sample counts $m_j\ge1$, the expected optimized score per edge satisfies
+
+$$
+q_{n_j}(m_j)\longrightarrow0\quad\Longleftrightarrow\quad n_j\longrightarrow\infty\ \text{and}\ m_j\longrightarrow\infty.
+$$
+
+The two counts can grow at arbitrary relative speeds. Aligning all edges incident to one channel gives $q_n(m)\ge\max\{2/n,b_m\}$, with $b_m>0$ at each finite sample size. For the upper bound, write $C_m$ for the expected cosine of the closure phase around four distinct channels. A deterministic fourth-moment inequality and a count of closed walks give $q_n(m)^4\le32/n+16|C_m|$. Conditional on the two opposite channel vectors, the paths through the other two channels are independent. This reduces $C_m$ to an average squared phase correlation, which tends to zero as $m$ grows. [Noise floors](PhaseLinking/CompleteNoiseFloor.lean) · [Four-cycle limit](PhaseLinking/FourCycleNoise.lean) · [Fourth-moment bound](PhaseLinking/CompleteMomentBound.lean) · [Joint limit theorem](PhaseLinking/JointScaling.lean)
+
 ## Expected score for general weights
 
 For any positive number of channels, any fixed nonnegative pair weights, and $m\ge2$ samples per channel, write $T$ for the total weight and $d$ for the largest sum of weights incident to one channel. Then

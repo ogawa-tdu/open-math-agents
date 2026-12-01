@@ -36,3 +36,9 @@ import PhaseLinking
 #print axioms PhaseLinking.meanEdgeScore_strictAnti
 #print axioms PhaseLinking.meanEdgeScore_le_triangle
 #print axioms PhaseLinking.eventually_all_channel_means_lt
+#print axioms PhaseLinking.complete_noise_floors
+#print axioms PhaseLinking.optimizedScore_fourth_bound
+#print axioms PhaseLinking.fourthWalkMean_le_two
+#print axioms PhaseLinking.fourCycleMean_tendsto
+#print axioms PhaseLinking.meanEdgeScore_fourth_le
+#print axioms PhaseLinking.meanEdgeScore_tendsto_zero_iff

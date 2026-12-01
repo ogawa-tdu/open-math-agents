@@ -7,6 +7,7 @@ import PhaseLinking.TriangleCalibration
 import PhaseLinking.TriangleScoreMean
 import PhaseLinking.TriangleScoreTails
 import PhaseLinking.ChannelComparison
+import PhaseLinking.JointScaling
 
 namespace PhaseLinking
 
