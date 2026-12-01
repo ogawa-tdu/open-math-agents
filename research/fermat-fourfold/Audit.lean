@@ -1,6 +1,7 @@
 import HodgeFermatCriterion
 import HodgeFermatGeometricDegree
 import HodgeFermatPrimitiveCap
+import HodgeFermatPrimitiveHodge
 import HodgeFermatPlaneIntersections
 import HodgeFermatIntersectionDimension
 
@@ -99,3 +100,31 @@ import HodgeFermatIntersectionDimension
 #print axioms OMA.FermatFourfold.hyperplaneCap_plane_span_image
 #print axioms OMA.FermatFourfold.primitiveHodge_plane_span
 #print axioms OMA.FermatFourfold.capped_plane_span_bounds
+#print axioms OMA.FermatFourfold.SmoothLine.polynomialVector_ne
+#print axioms OMA.FermatFourfold.SmoothLine.polynomialVector_smooth
+#print axioms OMA.FermatFourfold.SmoothLine.contDiff_projPt_comp
+#print axioms OMA.FermatFourfold.SmoothLine.triangle_smooth
+#print axioms OMA.FermatFourfold.SmoothLine.triangle_face
+#print axioms OMA.FermatFourfold.SmoothLine.cycle_smooth
+#print axioms OMA.FermatFourfold.SmoothLine.cycle_chern
+#print axioms OMA.FermatFourfold.SmoothLine.cycle_degree
+#print axioms OMA.FermatFourfold.SmoothLine.standardLine_second_betti
+#print axioms OMA.FermatFourfold.SmoothLine.standardLine_degree_injective
+#print axioms OMA.FermatFourfold.SmoothLine.cycle_class_eq_explicit
+#print axioms OMA.FermatFourfold.SmoothLine.cycle_difference_bounds_on_line
+#print axioms OMA.FermatFourfold.SmoothPlane.cycle_isSmooth
+#print axioms OMA.FermatFourfold.SmoothPlane.smoothLine_cycle_isSmooth
+#print axioms OMA.FermatFourfold.PlaneData.symmetricSquare_class
+#print axioms OMA.FermatFourfold.PlaneData.smoothCycle_isSmooth
+#print axioms OMA.FermatFourfold.PlaneData.smoothCycle_class
+#print axioms OMA.FermatFourfold.PlaneData.smoothCycle_bounds
+#print axioms OMA.FermatFourfold.PlaneData.smoothCycle_hodge
+#print axioms OMA.FermatFourfold.smooth_difference_bounds_on_tree
+#print axioms OMA.FermatFourfold.PlaneData.cubicClass_diagonal
+#print axioms OMA.FermatFourfold.yangYu_plane_span_diagonal
+#print axioms OMA.FermatFourfold.yangYu_difference_primitive
+#print axioms OMA.FermatFourfold.yangYu_primitiveHodge_span
+#print axioms OMA.FermatFourfold.primitive_plane_span_finrank_of_pairing
+#print axioms OMA.FermatFourfold.yangYu_combination_primitive_iff
+#print axioms OMA.FermatFourfold.smooth_support_of_plane_span
+#print axioms OMA.FermatFourfold.diagonal_eq_plane_span_of_comparisons
