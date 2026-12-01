@@ -52,6 +52,17 @@ Consequently, if the first sum is $o(a)$ on an escaping sequence, the transfer $
 
 This transfer forces a return path from $z$ to $2$ with every edge of weight greater than $F_{2z}/4$. For distinct distinguished primes $b,c$ let $F_{bc}$ be the total $c$-valuation of the cofactors in row $b$, multiplied by $\log_2 c$. For a set of rows containing $z$ and excluding $2$, let $I,O$ denote the total incoming and outgoing transfers. Cancelling internal transfers gives $2^{O-I}$ equal to the product of their row abundances, strictly greater than one. Thus $O>I\ge F_{2z}$. A cut of four vertices has at most four outward edges. Apply the inequality to the rows reachable from $z$ along edges of weight greater than $F_{2z}/4$: if they omit $2$, such an edge must leave them, a contradiction. This implication places no bound on the number of suppliers of a given edge.
 
+### Removing all small vertices at once
+
+The remaining mass on a fixed-support branch cannot be supplied just by small primes. Uniformly in $z$, for any $X\ge 3$ the simple vertices of all four forests satisfy
+$$
+ \sum_{v\le X}\log_2 d_v
+ \le (1+\log_2(X+1))^4(1+\log_2 X).
+$$
+Here the sum omits the four source powers. Every simple vertex of size at most $X$ has a descendant leaf of size at most $X$, counting the vertex itself when it is a leaf. Such a leaf $u$ has $u+1$ supported on the four distinguished primes. There are at most $(1+\log_2(X+1))^4$ distinct choices. Starting at each such leaf, follow its unique parent until just before the first vertex larger than $X$ or a source. These paths cover the summands, possibly with overlap. If their vertices in increasing order are $p_0,\ldots,p_l$, the first cofactor is $p_0+1$, and each subsequent cofactor is at most $(p_i+1)/p_{i-1}$. Their product is at most $p_l\prod_i(1+1/p_i)<2X$. Summation gives the estimate.
+
+Fix $k$ and a finite set of possible $z$. In Theorem 1 select the source as well as any $k$ simple vertices. Choosing $c_k>0$ sufficiently small and $X=2^{c_k a^{1/5}}$, the estimate above costs at most half of the guaranteed residual at sufficiently large $a$. Hence for some $\eta_k>0$, even after deleting any $k$ simple vertices, simple primes in the binary forest larger than $X$ must still carry at least $\eta_k a$ transfer bits. More generally the same conclusion holds on a moving-$z$ sequence if $F_{2z}=o(a)$, since the $z$-parts at all selected vertices then cost only $o(a)$. The transfer here is summed over all four destinations.
+
 ## A single large root at arbitrary depth
 
 **Theorem 2.** Fix $S\ni2$ finite and $\varepsilon>0$. For sufficiently large $a$, let $q\mid2^a+1$ be a simple binary root with $\log_2q\ge\varepsilon a$. For every vertex $p$ in its tree, including $q$, the contribution of its shift supported on $S$ satisfies
