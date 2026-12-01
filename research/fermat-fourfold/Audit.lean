@@ -6,6 +6,12 @@ import HodgeFermatPlaneIntersections
 import HodgeFermatIntersectionDimension
 import HodgeFermatTransverseIntersection
 import HodgeFermatYangYuIndependence
+import HodgeFermatBettiChambers
+import HodgeFermatBettiEigencharacter
+import HodgeFermatPhamChart
+import HodgeFermatPhamComparison
+import HodgeFermatBettiRealization
+import HodgeFermatPhamRotation
 
 #print axioms OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal
 #print axioms OMA.HolomorphicSurface.rotation_on_smaller_lifts
@@ -197,3 +203,73 @@ import HodgeFermatYangYuIndependence
 #print axioms OMA.FermatFourfold.yangYu_primitive_span_finrank
 #print axioms OMA.FermatFourfold.yangYuPrimitiveBasis_apply
 #print axioms OMA.FermatFourfold.diagonal_eq_plane_span_of_eigenperiod
+
+#print axioms OMA.FermatFourfold.AffineSkeleton.deform_zero
+#print axioms OMA.FermatFourfold.AffineSkeleton.continuous_deform
+#print axioms OMA.FermatFourfold.AffineSkeleton.deform_one_mem
+#print axioms OMA.FermatFourfold.AffineSkeleton.deform_fixed
+#print axioms OMA.FermatFourfold.AffineSkeleton.fibreHomotopyEquiv
+#print axioms OMA.FermatFourfold.AffineSkeleton.patchFourHomologyEquiv
+#print axioms OMA.FermatFourfold.AffineSkeleton.glue_eq_iff
+#print axioms OMA.FermatFourfold.AffineSkeleton.glue_isQuotientMap
+#print axioms OMA.FermatFourfold.affineAmbient_fourHomology_subsingleton
+#print axioms OMA.FermatFourfold.geometricDegree_zero_of_affine
+#print axioms OMA.FermatFourfold.Pham.lastChartEquiv
+#print axioms OMA.FermatFourfold.Pham.chamber_in_skeleton
+#print axioms OMA.FermatFourfold.Pham.lastChartFourHomologyEquiv
+#print axioms OMA.FermatFourfold.Pham.affineImage_le_degreeKernel
+#print axioms OMA.FermatFourfold.Pham.infinity_plane_ne_zero
+#print axioms OMA.FermatFourfold.Pham.affineImage_eq_degreeKernel_of_infinity
+#print axioms OMA.FermatFourfold.Pham.normProjector_idempotent
+#print axioms OMA.FermatFourfold.Pham.normProjector_trace
+#print axioms OMA.FermatFourfold.Pham.normRelations_finrank
+#print axioms OMA.FermatFourfold.Pham.projectiveModule_finrank
+#print axioms OMA.FermatFourfold.Pham.splitDegree
+#print axioms OMA.FermatFourfold.Pham.character_generator
+#print axioms OMA.FermatFourfold.Pham.character_ne_zero
+#print axioms OMA.FermatFourfold.Pham.character_first_rotation
+#print axioms OMA.FermatFourfold.Pham.boundary_chain
+#print axioms OMA.FermatFourfold.Pham.cycle_smooth
+#print axioms OMA.FermatFourfold.Pham.cycle_affine
+#print axioms OMA.FermatFourfold.Pham.cycleMap_single
+#print axioms OMA.FermatFourfold.Pham.translatedClass_zero
+#print axioms OMA.FermatFourfold.Pham.official_betti_of_cycleMap
+#print axioms OMA.FermatFourfold.Pham.coordinateNorm_chain
+#print axioms OMA.FermatFourfold.Pham.coordinateNorm_translatedCycle
+#print axioms OMA.FermatFourfold.Pham.phamClass_rotation_relation
+#print axioms OMA.FermatFourfold.Pham.exists_homology_character_iff
+#print axioms OMA.FermatFourfold.Pham.exists_normalized_eigencharacter
+#print axioms OMA.FermatFourfold.Pham.affineVolumePullback_eq_density
+#print axioms OMA.FermatFourfold.Pham.integral_density_pos
+#print axioms OMA.FermatFourfold.Pham.integral_affineVolumePullback_pos
+#print axioms OMA.FermatFourfold.Pham.character_factor_ne_zero
+#print axioms OMA.FermatFourfold.Pham.simplexPeriod_affineForm
+#print axioms OMA.FermatFourfold.Pham.cycle_affineForm_period
+#print axioms OMA.FermatFourfold.Pham.cycle_affineForm_period_ne_zero
+#print axioms OMA.FermatFourfold.Pham.betti_upper_of_generators
+#print axioms OMA.FermatFourfold.Pham.betti_lower_of_chamber
+#print axioms OMA.FermatFourfold.Pham.betti_and_diagonal_of_chamber
+#print axioms OMA.FermatFourfold.Pham.betti_and_diagonal_of_residue_comparison
+#print axioms OMA.FermatFourfold.Pham.Join.mem_topCycles
+#print axioms OMA.FermatFourfold.Pham.Join.signedChamberEquiv
+#print axioms OMA.FermatFourfold.Pham.Join.signedChamberEquiv_single
+#print axioms OMA.FermatFourfold.Pham.Join.topCycles_finrank
+#print axioms OMA.FermatFourfold.Eigenperiod.descends_iff
+#print axioms OMA.FermatFourfold.Eigenperiod.descend_smooth
+#print axioms OMA.FermatFourfold.Eigenperiod.project_eigen
+#print axioms OMA.FermatFourfold.Eigenperiod.exists_nonzero_eigenperiod
+#print axioms OMA.FermatFourfold.Eigenperiod.rotate_offDiagonal
+#print axioms OMA.FermatFourfold.Eigenperiod.diagonal_le_project_ker
+#print axioms OMA.FermatFourfold.Eigenperiod.diagonal_eq_span_of_orbit
+#print axioms OMA.FermatFourfold.Eigenperiod.characterForm_offDiagonal
+#print axioms OMA.FermatFourfold.Eigenperiod.characterForm_eigen
+#print axioms OMA.FermatFourfold.Eigenperiod.period_characterForm
+#print axioms OMA.FermatFourfold.Eigenperiod.project_descend_characterForm
+#print axioms OMA.FermatFourfold.Eigenperiod.characterForm_descends
+#print axioms OMA.FermatFourfold.Pham.Join.simplex_face_update
+#print axioms OMA.FermatFourfold.Pham.Join.realize_boundary
+#print axioms OMA.FermatFourfold.Pham.Join.realize_signedChamber
+#print axioms OMA.FermatFourfold.Pham.Join.realizeCycles_class
+#print axioms OMA.FermatFourfold.Pham.affineForm_eigen
+#print axioms OMA.FermatFourfold.Pham.rotate_cycle_affineForm_period
+#print axioms OMA.FermatFourfold.Pham.affine_period_pair_independent
