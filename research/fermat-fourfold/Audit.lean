@@ -12,6 +12,13 @@ import HodgeFermatPhamChart
 import HodgeFermatPhamComparison
 import HodgeFermatBettiRealization
 import HodgeFermatPhamRotation
+import HodgeFermatFourHomology
+import HodgeFermatPhamSurvival
+import HodgeFermatInfinityOrbits
+import HodgeFermatResidueCharacter
+import HodgeFermatResidueClosed
+import HodgeFermatResidueGrading
+import HodgeFermatResiduePrism
 
 #print axioms OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal
 #print axioms OMA.HolomorphicSurface.rotation_on_smaller_lifts
@@ -273,3 +280,64 @@ import HodgeFermatPhamRotation
 #print axioms OMA.FermatFourfold.Pham.affineForm_eigen
 #print axioms OMA.FermatFourfold.Pham.rotate_cycle_affineForm_period
 #print axioms OMA.FermatFourfold.Pham.affine_period_pair_independent
+
+#print axioms Hatcher.Simplex.doubleSimplexFundamentalClass_isIso
+#print axioms OMA.FermatFourfold.AffineSkeleton.differenceClass_ne_zero
+#print axioms OMA.FermatFourfold.AffineSkeleton.affineCycleMap_injective
+#print axioms OMA.FermatFourfold.AffineSkeleton.punctureComplement_contractible
+#print axioms OMA.FermatFourfold.AffineSkeleton.punctureRelativeEquiv
+#print axioms OMA.FermatFourfold.AffineSkeleton.affinePunctureEquiv
+#print axioms OMA.FermatFourfold.Pham.Infinity.affine_four_finrank
+#print axioms OMA.FermatFourfold.Pham.Infinity.affineCycleMap_bijective
+#print axioms OMA.FermatFourfold.Pham.Infinity.projection_kernel
+#print axioms OMA.FermatFourfold.Pham.Infinity.projection_isQuotientMap
+#print axioms OMA.FermatFourfold.Pham.Infinity.branch_fibre
+#print axioms OMA.FermatFourfold.Pham.Infinity.regularFibreEquiv
+#print axioms OMA.FermatFourfold.Pham.Infinity.projection_eq_iff_orbit
+#print axioms OMA.FermatFourfold.Pham.Infinity.deck_affineCycleMap
+#print axioms OMA.FermatFourfold.Pham.Infinity.deck_cycleMap
+#print axioms OMA.FermatFourfold.Pham.Infinity.norm_cycleMap
+#print axioms OMA.FermatFourfold.Pham.Infinity.infinityBoundary_exact
+#print axioms OMA.FermatFourfold.Pham.Infinity.boundary_natural
+#print axioms OMA.FermatFourfold.Pham.Infinity.Tube.homotopy
+#print axioms OMA.FermatFourfold.Pham.Infinity.Tube.stays_affine
+#print axioms OMA.FermatFourfold.Pham.Infinity.relative_deck_identity
+#print axioms OMA.FermatFourfold.Pham.Infinity.kills_norm_of_affine_spanning
+#print axioms OMA.FermatFourfold.Pham.Infinity.compactification_kernel
+#print axioms OMA.FermatFourfold.Pham.Infinity.projectivePhamEquiv
+#print axioms OMA.FermatFourfold.Pham.Infinity.affine_image_eq_span
+#print axioms OMA.FermatFourfold.Pham.Infinity.compactified_span_finrank
+#print axioms OMA.FermatFourfold.Pham.Infinity.compactified_span_eq_trace_kernel
+#print axioms OMA.FermatFourfold.Pham.Flag.relativeFlatIso
+#print axioms OMA.FermatFourfold.FlagThom.flatThom
+#print axioms OMA.FermatFourfold.FlagThom.flatThomBelow
+#print axioms OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreFour_two_zero
+#print axioms OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreThree_zero_equiv
+#print axioms OMA.FermatFourfold.Pham.infinity_four_finrank
+#print axioms OMA.FermatFourfold.Pham.official_pham_presentation
+#print axioms OMA.FermatFourfold.Pham.official_betti_four
+#print axioms OMA.FermatFourfold.Pham.projectivePhamDegreeEquiv
+#print axioms OMA.FermatFourfold.Pham.degree_kernel_eq_pham_span
+#print axioms OMA.FermatFourfold.Pham.degree_kernel_finrank
+
+#print axioms OMA.FermatFourfold.Pham.doublePole_change_lifts
+#print axioms OMA.FermatFourfold.Pham.chartDoublePole_realizes
+#print axioms OMA.FermatFourfold.Pham.chartDoublePole_closed_real
+#print axioms OMA.FermatFourfold.Pham.radialPullback_eq
+#print axioms OMA.FermatFourfold.Pham.radialKernel_normalized_integral
+#print axioms OMA.FermatFourfold.Pham.radial_cubic_linking_integral
+#print axioms OMA.FermatFourfold.Pham.boundary_tubePrism
+#print axioms OMA.FermatFourfold.Pham.tubePrism_cycle_closed
+#print axioms OMA.FermatFourfold.Pham.tubePeriod_eq
+#print axioms OMA.FermatFourfold.Pham.cycle_tubePeriod
+#print axioms OMA.FermatFourfold.Pham.translated_affinePeriod
+#print axioms OMA.FermatFourfold.Pham.translated_tubePeriod
+#print axioms OMA.FermatFourfold.Pham.Jacobian.ideal_eq_squares
+#print axioms OMA.FermatFourfold.Pham.Jacobian.gradedPiece_finrank
+#print axioms OMA.FermatFourfold.Pham.Jacobian.middle_residue_ranks
+#print axioms OMA.FermatFourfold.Pham.doublePole_coordinate_character
+#print axioms OMA.FermatFourfold.Pham.allOnes_residue_indices
+#print axioms OMA.FermatFourfold.Pham.phamClass_ne_zero
+#print axioms OMA.FermatFourfold.Pham.exists_homology_tube_values
+#print axioms OMA.FermatFourfold.Pham.exists_tube_normalized_eigenfunctional
+#print axioms OMA.FermatFourfold.Pham.existsUnique_primitive_tube_values
