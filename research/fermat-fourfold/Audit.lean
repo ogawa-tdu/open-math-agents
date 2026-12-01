@@ -19,6 +19,13 @@ import HodgeFermatResidueCharacter
 import HodgeFermatResidueClosed
 import HodgeFermatResidueGrading
 import HodgeFermatResiduePrism
+import HodgeFermatResidueComparisonSweep
+import HodgeFermatResidueHefer
+import HodgeFermatResidueMartinelliDerivative
+import HodgeFermatResidueRawTest
+import HodgeFermatResidueCanonical
+import HodgeFermatResidueHomologyTest
+import HodgeFermatResidueWeights
 
 #print axioms OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal
 #print axioms OMA.HolomorphicSurface.rotation_on_smaller_lifts
@@ -341,3 +348,93 @@ import HodgeFermatResiduePrism
 #print axioms OMA.FermatFourfold.Pham.exists_homology_tube_values
 #print axioms OMA.FermatFourfold.Pham.exists_tube_normalized_eigenfunctional
 #print axioms OMA.FermatFourfold.Pham.existsUnique_primitive_tube_values
+
+#print axioms OMA.FermatFourfold.Pham.PoleReduction.affine_pole_reduction
+#print axioms OMA.FermatFourfold.Pham.PoleReduction.chart_reduction
+#print axioms OMA.FermatFourfold.Pham.PoleReduction.real_affine_pole_reduction
+#print axioms OMA.FermatFourfold.Pham.ResidueCech.overlap_cocycle
+#print axioms OMA.FermatFourfold.Pham.ResidueCech.homogeneous_eq_cech
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.form_smooth
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.form_pullback
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.form_type
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.correction_smooth
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.correction_type
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.mixed_smooth
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.mixed_pullback
+#print axioms OMA.FermatFourfold.Pham.MovingResidue.meridian_integral
+#print axioms OMA.FermatFourfold.Pham.MovingResidue.sweep_meridian_integral
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.normalized_coefficient
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.mixed_meridian
+#print axioms OMA.FermatFourfold.Pham.AffineTransgression.coefficient_eq_radial_add_extDeriv
+#print axioms OMA.FermatFourfold.Pham.AffineTransgression.hermitian_mixed_eq_radial_add_exact
+#print axioms OMA.FermatFourfold.Pham.ResidueChart.affineCycle_smooth
+#print axioms OMA.FermatFourfold.Pham.ResidueChart.affineCycle_closed
+#print axioms OMA.FermatFourfold.Pham.ResidueChart.period_change_coordinates
+#print axioms OMA.FermatFourfold.Pham.ResidueChart.mixed_period_eq_tube
+#print axioms OMA.FermatFourfold.Pham.ResidueChart.mixed_period_ne_zero
+#print axioms OMA.FermatFourfold.Pham.CorrectionDensity.integral_weightedDensity_pos
+#print axioms OMA.FermatFourfold.Pham.CorrectionDensity.chart_correction_chamber
+#print axioms OMA.FermatFourfold.Pham.CorrectionDensity.cycle_correction_period
+#print axioms OMA.FermatFourfold.Pham.CorrectionDensity.cycle_correction_period_ne_zero
+#print axioms OMA.FermatFourfold.Pham.CorrectionDensity.cycle_form_period_ne_mixed
+#print axioms OMA.FermatFourfold.Pham.PotentialRotation.extDeriv_rotation
+#print axioms OMA.FermatFourfold.Pham.PotentialRotation.extDeriv_rotation_sub
+#print axioms OMA.SmoothStokes.stokes_standard
+#print axioms OMA.SmoothStokes.stokes_chain
+#print axioms OMA.SmoothStokes.integral_extDeriv_on_cycle
+#print axioms OMA.SmoothStokes.period_add_of_continuous
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.mixed_closed_mapsTo
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.mixed_tangentially_closed
+#print axioms OMA.FermatFourfold.Pham.period_boundary_of_tangentially_closed
+#print axioms OMA.FermatFourfold.Pham.period_boundary_of_test
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.ClosedChart.exists_smooth_retraction_germ
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.ClosedChart.exists_smooth_neighborhood_retraction
+#print axioms OMA.SmoothRelativeApprox.exists_approximation
+#print axioms OMA.FermatFourfold.Pham.exists_smooth_four_representative
+#print axioms OMA.FermatFourfold.Pham.unique_descent_iff
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.mixed_boundary_smooth
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.period_sub_exact
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.corrected_period_eq_tube
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.extracted_component_period_ne_tube
+#print axioms OMA.SmoothRelativeApprox.exists_smooth_filling
+#print axioms OMA.FermatFourfold.Pham.cubic_smooth_filling
+#print axioms OMA.FermatFourfold.Pham.vanishes_of_tangentially_closed
+#print axioms OMA.FermatFourfold.Pham.test_unique_descent
+#print axioms OMA.FermatFourfold.Pham.mixed_vanishes
+#print axioms OMA.FermatFourfold.Pham.mixedHomologyPeriod_apply
+#print axioms OMA.FermatFourfold.Pham.mixedHomologyPeriod_unique
+#print axioms OMA.FermatFourfold.Pham.exists_mixed_cocycle
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.negative_degree_on_line
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.exists_line
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.negative_coefficient_vanishes
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.correctionCoefficient_scale
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.correction_line_on_cubic
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.correctionCoefficient_line_not_holomorphic
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.exists_chart_factor
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.corrected_type
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.corrected_offDiagonal
+#print axioms OMA.FermatFourfold.Pham.mixed_homology_tube
+#print axioms OMA.FermatFourfold.Pham.mixed_homology_value
+#print axioms OMA.FermatFourfold.Pham.corrected_official_residue
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.frame_normal_independent
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.frame_exists_nonzero
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.frame_scale
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.coefficient_scale
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.hol_lift
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.lift_parameter
+#print axioms OMA.FermatFourfold.Pham.TopCoefficient.differentiableAt_of_volume_closed
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.coefficient_holomorphic_of_test
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.not_form_offDiagonal_of_nonholomorphic_coefficient
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.chart_correction_value
+#print axioms OMA.FermatFourfold.Pham.Hefer.contract_displacement
+#print axioms OMA.FermatFourfold.Pham.Hefer.oneForm_smooth
+#print axioms OMA.FermatFourfold.Pham.Hefer.diagonal_derivative
+#print axioms OMA.FermatFourfold.Pham.Hefer.cubic_kernel_degrees
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.extend_smooth_germ
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.ChartPotentialOn.exists_global
+#print axioms OMA.FermatFourfold.Pham.official_residue_of_neighborhood_potential
+#print axioms OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.raw_component_not_offDiagonal
+#print axioms OMA.FermatFourfold.Pham.Martinelli.norm_coefficient
+#print axioms OMA.FermatFourfold.Pham.Martinelli.coefficient_locallyIntegrable
+#print axioms OMA.FermatFourfold.Pham.Martinelli.wirtinger_coefficient
+#print axioms OMA.FermatFourfold.Pham.Martinelli.sum_wirtinger_eq_zero
