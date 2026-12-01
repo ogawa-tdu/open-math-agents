@@ -29,3 +29,10 @@ import PhaseLinking
 #print axioms PhaseLinking.triangleScoreTail_tendsto
 #print axioms PhaseLinking.triangleScoreTail_tendsto_all
 #print axioms PhaseLinking.triangleScoreTail_tendsto_level
+#print axioms PhaseLinking.delete_score_le
+#print axioms PhaseLinking.delete_score_lt_of_nonreal
+#print axioms PhaseLinking.gaussian_delete_score_ae_lt
+#print axioms PhaseLinking.meanEdgeScore_succ_lt_iff
+#print axioms PhaseLinking.meanEdgeScore_strictAnti
+#print axioms PhaseLinking.meanEdgeScore_le_triangle
+#print axioms PhaseLinking.eventually_all_channel_means_lt

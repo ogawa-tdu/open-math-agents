@@ -24,6 +24,12 @@ $$
 
 The expected score decreases strictly from $\mathbb E[S_1^*]=3$ to $9\sqrt3/(2\pi)\approx2.481$. Thus even with many independent samples, pure noise produces an optimized score averaging about 82.7% of the maximum. For a limiting exceedance probability $\alpha\in[0,1]$, the threshold is $3\cos(\pi\alpha/3)$. At 5% this is approximately $2.99589$ on a scale with maximum 3. [Common probability space](PhaseLinking/TriangleScoreLaw.lean) · [Threshold probabilities](PhaseLinking/TriangleScoreTails.lean) · [Expected score](PhaseLinking/TriangleScoreMean.lean)
 
+## Adding channels at a fixed sample size
+
+For a complete graph with $n\ge 2$ channels and equal unit weights, let $q_n(m)=\mathbb E[S^*_{n,m}]/\binom n2$. At one sample per channel $q_n(1)=1$. At every fixed $m\ge2$, $q_{n+1}(m)<q_n(m)$ for all $n\ge2$. In particular the expected fraction for a triangle bounds that of every larger complete graph at the same sample size.
+
+Deleting each channel in turn counts each original edge equally often. The strict result holds already at the data level when the global optimized score per edge is compared with the average of the separately optimized scores per edge after deletion. Equality would force every edge phase residual to have zero sine: differentiate the full score and a deletion score with respect to the same channel phase, then subtract. The resulting requirement that all oriented triangle Gram products be real fails almost surely for Gaussian data when $m\ge2$. [Counting after deletion](PhaseLinking/ChannelDeletion.lean) · [Stationarity of the phase residuals](PhaseLinking/EdgeStationarity.lean) · [Channel-count theorems](PhaseLinking/ChannelComparison.lean)
+
 ## Expected score for general weights
 
 For any positive number of channels, any fixed nonnegative pair weights, and $m\ge2$ samples per channel, write $T$ for the total weight and $d$ for the largest sum of weights incident to one channel. Then

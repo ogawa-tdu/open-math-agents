@@ -6,6 +6,7 @@ import PhaseLinking.StarExample
 import PhaseLinking.TriangleCalibration
 import PhaseLinking.TriangleScoreMean
 import PhaseLinking.TriangleScoreTails
+import PhaseLinking.ChannelComparison
 
 namespace PhaseLinking
 

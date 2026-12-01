@@ -29,7 +29,7 @@ private theorem coupled_integrable (k : ℕ) : Integrable (coupledScore k) coupl
   (integrable_const (μ := couplingLaw) (3:ℝ)).mono' (measurable_coupledScore k).aestronglyMeasurable
     (ae_of_all _ fun p => by simpa only [Real.norm_eq_abs] using abs_coupledScore_le k p)
 
-private theorem integral_lt_of_ae_lt {α : Type*} [MeasurableSpace α] {μ : Measure α}
+theorem integral_lt_of_ae_lt {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsProbabilityMeasure μ] {f g : α → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
     (h : ∀ᵐ x ∂μ, f x < g x) : ∫ x, f x ∂μ < ∫ x, g x ∂μ := by
   have hs : 0 < μ (Function.support (g-f)) := by
