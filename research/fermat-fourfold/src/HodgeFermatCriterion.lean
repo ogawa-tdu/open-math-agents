@@ -17,12 +17,11 @@ open OMA.S_wp_hodge_conjecture OMA.HodgeFourCycles
 
 /-- A single smooth cycle with a nonzero eigenperiod suffices for the upper bound
 on the kernel. Its concrete rotated image supplies the second rational period value. -/
-theorem period_kernel_of_comparisons [FiniteDimensional ℚ (FourHomology cubic)]
+theorem period_kernel_of_independence [FiniteDimensional ℚ (FourHomology cubic)]
     (hdim : Module.finrank ℚ (FourHomology cubic) = 23)
     (smoothReps : ∀ i, ∃ s : fourCycles (yangYuPlane i).carrier, IsSmoothChain s.val ∧
       fourCycleClass _ s = fourCycleClass _ (yangYuPlane i).planeCycle)
-    (pairWith : Fin 21 → FourHomology cubic →ₗ[ℚ] ℚ)
-    (gram : ∀ i j, pairWith j (yangYuClass i) = (planeGram i j : ℚ))
+    (independent : LinearIndependent ℚ yangYuClass)
     (ω : AmbientForm (HSpace 5) 4) (hω : OffDiagonalTest cubic 4 2 ω)
     (P : FourHomology cubic →ₗ[ℚ] ℂ)
     (compare : ∀ c : fourCycles cubic, IsSmoothChain c.val → P (fourCycleClass cubic c) = period ω c.val)
@@ -36,7 +35,7 @@ theorem period_kernel_of_comparisons [FiniteDimensional ℚ (FourHomology cubic)
     exact period_rotate_of_eigenform ω cubicRoot eigenform _ hc c.property.1
   have hr := FermatPeriod.two_le_finrank_range_of_pair P cubicRoot cubicRoot_character _ _
     (by rwa [compare _ hc]) hpair
-  apply FermatPeriod.ker_eq_span_planes_of_two_le hdim P hr _ (linearIndependent_of_planeGram _ pairWith gram)
+  apply FermatPeriod.ker_eq_span_planes_of_two_le hdim P hr _ independent
   intro i
   obtain ⟨s,hs,he⟩ := smoothReps i
   change P (includeFourHomology _ (fourCycleClass _ (yangYuPlane i).planeCycle)) = 0
@@ -44,6 +43,22 @@ theorem period_kernel_of_comparisons [FiniteDimensional ℚ (FourHomology cubic)
   change P (fourCycleClass cubic (includeFourCycles _ s)) = 0
   rw [compare _ hs]
   exact HolomorphicSurface.period_eq_zero (r := 2) (yangYuPlane i).hasSurfaceCharts hω hs s.property.1
+
+/-- A realization of the published Gram matrix also gives the independence input. -/
+theorem period_kernel_of_comparisons [FiniteDimensional ℚ (FourHomology cubic)]
+    (hdim : Module.finrank ℚ (FourHomology cubic) = 23)
+    (smoothReps : ∀ i, ∃ s : fourCycles (yangYuPlane i).carrier, IsSmoothChain s.val ∧
+      fourCycleClass _ s = fourCycleClass _ (yangYuPlane i).planeCycle)
+    (pairWith : Fin 21 → FourHomology cubic →ₗ[ℚ] ℚ)
+    (gram : ∀ i j, pairWith j (yangYuClass i) = (planeGram i j : ℚ))
+    (ω : AmbientForm (HSpace 5) 4) (hω : OffDiagonalTest cubic 4 2 ω)
+    (P : FourHomology cubic →ₗ[ℚ] ℂ)
+    (compare : ∀ c : fourCycles cubic, IsSmoothChain c.val → P (fourCycleClass cubic c) = period ω c.val)
+    (eigenform : Set.EqOn (linearPullback rotateAmbient ω) (cubicRoot • ω) cubic)
+    (c : fourCycles cubic) (hc : IsSmoothChain c.val) (nonzero : period ω c.val ≠ 0) :
+    LinearMap.ker P = Submodule.span ℚ (Set.range yangYuClass) :=
+  period_kernel_of_independence hdim smoothReps (linearIndependent_of_planeGram _ pairWith gram)
+    ω hω P compare eigenform c hc nonzero
 
 /-- In the official chain model, every class in this plane span has a representative
 on the fixed algebraic union and a bounding five-chain in the Fermat cubic. -/

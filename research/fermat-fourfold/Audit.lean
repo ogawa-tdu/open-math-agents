@@ -5,6 +5,7 @@ import HodgeFermatPrimitiveHodge
 import HodgeFermatPlaneIntersections
 import HodgeFermatIntersectionDimension
 import HodgeFermatTransverseIntersection
+import HodgeFermatYangYuIndependence
 
 #print axioms OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal
 #print axioms OMA.HolomorphicSurface.rotation_on_smaller_lifts
@@ -170,3 +171,29 @@ import HodgeFermatTransverseIntersection
 #print axioms OMA.FermatFourfold.StandardPlaneNormal.supportedEvaluation_cycle
 #print axioms OMA.FermatFourfold.StandardPlane.intersection_unique
 #print axioms OMA.FermatFourfold.StandardPlane.intersection_singleton
+
+#print axioms OMA.FermatFourfold.PlaneTransport.normalize_injective
+#print axioms OMA.FermatFourfold.PlaneTransport.normalize_surjective
+#print axioms OMA.FermatFourfold.PlaneTransport.normalizeHomeomorph
+#print axioms OMA.FermatFourfold.PlaneTransport.normalize_mem_standard
+#print axioms OMA.FermatFourfold.PlaneTransport.normalize_cubicClass
+#print axioms OMA.FermatFourfold.PlaneData.intersectionFunctional
+#print axioms OMA.FermatFourfold.PlaneData.intersectionFunctional_disjoint
+#print axioms OMA.FermatFourfold.PlaneData.intersectionFunctional_singleton
+#print axioms OMA.FermatFourfold.auxiliaryIncidence_zero_or_one
+#print axioms OMA.FermatFourfold.auxiliaryIncidence_sum
+#print axioms OMA.FermatFourfold.auxiliaryIncidence_det
+#print axioms OMA.FermatFourfold.auxiliaryIncidence_abs_det
+#print axioms OMA.FermatFourfold.auxiliary_incidence_from_minors
+#print axioms OMA.FermatFourfold.auxiliary_kernel_dimension_incidence
+#print axioms OMA.FermatFourfold.auxiliary_kernel_finrank
+#print axioms OMA.FermatFourfold.auxiliary_disjoint_of_zero
+#print axioms OMA.FermatFourfold.auxiliary_singleton_of_one
+#print axioms OMA.FermatFourfold.auxiliaryEvaluation_yangYu
+#print axioms OMA.FermatFourfold.auxiliaryEvaluation_det
+#print axioms OMA.FermatFourfold.yangYu_linearIndependent
+#print axioms OMA.FermatFourfold.yangYu_span_finrank
+#print axioms OMA.FermatFourfold.yangYu_differences_linearIndependent
+#print axioms OMA.FermatFourfold.yangYu_primitive_span_finrank
+#print axioms OMA.FermatFourfold.yangYuPrimitiveBasis_apply
+#print axioms OMA.FermatFourfold.diagonal_eq_plane_span_of_eigenperiod

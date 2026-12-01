@@ -44,7 +44,8 @@ theorem PlaneData.mem_range_iff (P : PlaneData) (w : Fin 6 → ℂ) :
       rw [P.trailing]
       linear_combination -(h k)
 
-private theorem embedding_sum (i : Fin 21) (u : Fin 3 → ℂ) (s : Fin 6) :
+/-- The Eisenstein basis entries specialize to the parametrization of plane `i`. -/
+theorem yangYu_embedding_sum (i : Fin 21) (u : Fin 3 → ℂ) (s : Fin 6) :
     (∑ k, planeBasisEntry cubicRoot i s k * u k) = (yangYuPlane i).embedding u s := by
   let P := yangYuPlane i
   obtain ⟨s, rfl⟩ := P.order.surjective s
@@ -70,7 +71,7 @@ theorem planeRestriction_mulVec (i j : Fin 21) (u : Fin 3 → ℂ) (r : Fin 3) :
   let P := yangYuPlane j
   change (∑ k, (P.phase r * planeBasisEntry cubicRoot i (P.order (firstSlot r)) k +
     planeBasisEntry cubicRoot i (P.order (secondSlot r)) k) * u k) = _
-  simp only [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum, embedding_sum, P]
+  simp only [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum, yangYu_embedding_sum, P]
 
 /-- A point on plane `i` belongs to plane `j` exactly when its three coordinates
 solve the homogeneous restriction equations. -/

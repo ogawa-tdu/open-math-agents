@@ -128,9 +128,12 @@ theorem yangYu_incidence_from_minors : ∀ i j : Fin 21,
   intro i
   fin_cases i <;> decide
 
-/-- The same test on the actual complex coefficients, for either primitive cube root. -/
-theorem yangYu_complex_incidence (ζ : ℂ) (hζ : ζ ^ 2 + ζ + 1 = 0) (i j : Fin 21) :
-    incidenceFromMinors (planeRestriction ζ i j) = planeGram i j := by
+/-- Specializing an Eisenstein matrix at either primitive cube root preserves
+its minor test. The compatibility premise identifies the specialized matrix. -/
+theorem incidenceFromMinors_specialize (ζ : ℂ) (hζ : ζ ^ 2 + ζ + 1 = 0)
+    (M : Matrix (Fin 3) (Fin 3) EisensteinInteger) (N : Matrix (Fin 3) (Fin 3) ℂ)
+    (hmap : ∀ f : EisensteinInteger →ₐ[ℤ] ℂ, f QuadraticAlgebra.omega = ζ →
+      M.map f.toRingHom = N) : incidenceFromMinors N = incidenceFromMinors M := by
   let f : EisensteinInteger →ₐ[ℤ] ℂ :=
     QuadraticAlgebra.lift ⟨ζ, by
       change ζ * ζ = (-1 : ℤ) • (1 : ℂ) + (-1 : ℤ) • ζ
@@ -138,15 +141,14 @@ theorem yangYu_complex_incidence (ζ : ℂ) (hζ : ζ ^ 2 + ζ + 1 = 0) (i j : F
       linear_combination hζ⟩
   have homega : f (QuadraticAlgebra.omega : EisensteinInteger) = ζ := by
     simp [f, QuadraticAlgebra.lift, QuadraticAlgebra.omega]
-  let ω : EisensteinInteger := QuadraticAlgebra.omega
-  calc
-    incidenceFromMinors (planeRestriction ζ i j) =
-        incidenceFromMinors (planeRestriction (f.toRingHom ω) i j) :=
-      congrArg (fun w : ℂ ↦ incidenceFromMinors (planeRestriction w i j)) homega.symm
-    _ = incidenceFromMinors ((planeRestriction ω i j).map f.toRingHom) :=
-      congrArg _ (map_planeRestriction f.toRingHom ω i j).symm
-    _ = incidenceFromMinors (planeRestriction ω i j) :=
-      incidenceFromMinors_map f.toRingHom (eisenstein_injective f) _
-    _ = planeGram i j := yangYu_incidence_from_minors i j
+  rw [← hmap f homega]
+  exact incidenceFromMinors_map f.toRingHom (eisenstein_injective f) _
+
+/-- The same test on the actual complex coefficients, for either primitive cube root. -/
+theorem yangYu_complex_incidence (ζ : ℂ) (hζ : ζ ^ 2 + ζ + 1 = 0) (i j : Fin 21) :
+    incidenceFromMinors (planeRestriction ζ i j) = planeGram i j := by
+  refine (incidenceFromMinors_specialize ζ hζ _ _ ?_).trans (yangYu_incidence_from_minors i j)
+  intro f hf
+  exact (map_planeRestriction f.toRingHom _ i j).trans (congrArg (fun z ↦ planeRestriction z i j) hf)
 
 end OMA.FermatFourfold
