@@ -4,6 +4,7 @@ import HodgeFermatPrimitiveCap
 import HodgeFermatPrimitiveHodge
 import HodgeFermatPlaneIntersections
 import HodgeFermatIntersectionDimension
+import HodgeFermatTransverseIntersection
 
 #print axioms OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal
 #print axioms OMA.HolomorphicSurface.rotation_on_smaller_lifts
@@ -128,3 +129,44 @@ import HodgeFermatIntersectionDimension
 #print axioms OMA.FermatFourfold.yangYu_combination_primitive_iff
 #print axioms OMA.FermatFourfold.smooth_support_of_plane_span
 #print axioms OMA.FermatFourfold.diagonal_eq_plane_span_of_comparisons
+
+#print axioms OMA.FermatFourfold.PlaneLocalClass.induced_rep
+#print axioms OMA.FermatFourfold.PlaneLocalClass.include_punctured_zero
+#print axioms OMA.FermatFourfold.PlaneLocalClass.plane_toRel_fundamental_ne_zero
+#print axioms OMA.FermatFourfold.PlaneData.localize_disjoint
+#print axioms OMA.FermatFourfold.PlaneData.localize_singleton
+#print axioms OMA.SingularComparison.supportedHomologyEquiv_natural
+#print axioms OMA.FermatFourfold.IntersectionComparison.relativeClass_zero_iff
+#print axioms OMA.FermatFourfold.IntersectionComparison.relativeClass_inclusion
+#print axioms OMA.FermatFourfold.IntersectionComparison.away_excision
+#print axioms OMA.FermatFourfold.IntersectionComparison.retain_localized_class
+#print axioms OMA.FermatFourfold.StandardPlane.disjoint_rotated
+#print axioms OMA.FermatFourfold.StandardPlane.inter_last
+#print axioms OMA.FermatFourfold.StandardPlane.normalRestriction_real_det_pos
+#print axioms OMA.FermatFourfold.StandardPlane.normalPairMap_homology
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.finrank_fiber
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.lineChart_mem_iff
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.pointChart_eq_iff
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.firstChart_plane_iff
+#print axioms OMA.FermatFourfold.LinePurity.chartHomologyIso
+#print axioms OMA.FermatFourfold.CubicLinePurity.removedLine_degreeFour
+#print axioms OMA.FermatFourfold.CubicLinePurity.removedLine_degreeFive
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.cubicPlaneRelativeIso
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.cubicPlaneRelative_finrank
+#print axioms OMA.FermatFourfold.StandardPlane.residual_meets_standard
+#print axioms OMA.FermatFourfold.StandardPlane.normalProjection_vertex_iff
+#print axioms OMA.FermatFourfold.StandardPlane.projectionDomain_localClass_ne_zero
+#print axioms OMA.FermatFourfold.StandardPlane.projective_linear_H4
+#print axioms OMA.FermatFourfold.StandardPlane.projectionIntersection_plane
+#print axioms OMA.FermatFourfold.StandardPlane.subset_projectionDomain_of_singleton
+#print axioms OMA.FermatFourfold.StandardPlane.intersection
+#print axioms OMA.FermatFourfold.StandardPlane.intersection_on_domain
+#print axioms OMA.FermatFourfold.StandardPlane.intersection_disjoint
+#print axioms OMA.FermatFourfold.StandardPlane.intersection_disjoint_plane
+#print axioms OMA.FermatFourfold.StandardPlane.intersection_rotated
+#print axioms OMA.FermatFourfold.StandardPlane.intersection_last
+#print axioms OMA.FermatFourfold.StandardPlane.last_ne_rotated
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.supportedEvaluation_unique
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.supportedEvaluation_cycle
+#print axioms OMA.FermatFourfold.StandardPlane.intersection_unique
+#print axioms OMA.FermatFourfold.StandardPlane.intersection_singleton
