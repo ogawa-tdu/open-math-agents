@@ -1,6 +1,11 @@
 import HodgeFermatCriterion
 import HodgeFermatKoppelmanGlobalHomotopy
 import HodgeFermatKoppelmanGlobalRegular
+import HodgeFermatKoppelmanSmoothInput
+import HodgeFermatKoppelmanSmoothTop
+import HodgeFermatDolbeaultTop
+import HodgeFermatDolbeaultVanishing
+import HodgeFermatKoppelmanSmoothProfileIntegral
 import HodgeFermatKoppelmanPrimitiveRegular
 import HodgeFermatKoppelmanIntrinsic
 import HodgeFermatGeometricDegree
@@ -718,3 +723,28 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_globalPrimitive
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.projectiveTopHomotopy_eq
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.projective_top_homotopy
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.of_frameEvaluations_order
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.chartNumerator_CN
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_joint_CN
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.compactProfileIntegral_CN
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.compactProfileIntegral_smooth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.profileIntegral_CN
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.weightedTopCoeff_smooth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.compactIntegral_CN
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.farIntegral_CN
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_CN_of_sameChart
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sameChart_primitive_CN
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_smooth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_smooth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.projectiveTopHomotopy_smooth
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.antiFive_zero
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.dbar_apply
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.dbarTop_unique
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.topForms_closed
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.class_eq_zero_iff
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.class_eq_iff
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.dbar_surjective
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.dbar_range_eq_top
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.h04_subsingleton
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.h04_eq_zero
+#print axioms OMA.FermatFourfold.Pham.FermatDolbeault.h04_finrank

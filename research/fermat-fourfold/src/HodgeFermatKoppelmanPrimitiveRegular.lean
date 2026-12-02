@@ -38,16 +38,19 @@ private theorem graphPair_radius (A : ProjectiveChart) {x : V} (hx : x ∈ A.tar
   refine ⟨R,hR,fun y hy h hh => hball (a := (y,h)) ?_⟩
   simpa only [Metric.mem_ball, Prod.dist_eq] using max_lt (mem_ball.mp hy) (mem_ball.mp hh)
 
-theorem sameChart_primitive_eval_C1 (A : ProjectiveChart) {g : V → ℂ} (hg : ContDiff ℝ 1 g)
+/-- Reassemble the translated near and far integrals at any finite order.
+The radius controlling derivatives may depend on the order and the center. -/
+theorem sameChart_primitive_eval_of_split (A : ProjectiveChart) (n : ℕ)
+    {g : V → ℂ} (hg : Continuous g)
     (hs : HasCompactSupport g) (ht : tsupport g ⊆ A.target) {x : V} (hx : x ∈ A.target)
-    (b : Fin 3 → V) :
-    ContDiffAt ℝ 1 (fun y => sourcePrimitive A A g y b) x := by
-  let P (q : V × (V × V)) := g q.2.1 * graphProfile A b q
-  have hP (u : V) (hu : u ∈ sphere (0:V) 1) : ContDiffAt ℝ 1 P (x,x,u) := by
-    have hu' : u ≠ 0 := by rintro rfl; simp at hu
-    exact (hg.contDiffAt.comp _ (contDiffAt_fst.comp _ contDiffAt_snd)).mul
-      (graphProfile_smoothAt A b hx hu' 1)
-  obtain ⟨ε,hε,hin⟩ := profileIntegral_C1 P hP
+    (b : Fin 3 → V)
+    (hprofile : ∃ ε : ℝ, 0 < ε ∧ ∀ r : ℝ, 0 < r → r ≤ ε →
+      ContDiffAt ℝ n (fun y => ∫ h in ball (0:V) r,
+        (‖h‖^7)⁻¹ • (g (y+h) * graphProfile A b (y,y+h,‖h‖⁻¹ • h))) x)
+    (haway : ∀ r : ℝ, 0 < r → ContDiffAt ℝ n (fun y => ∫ h in (ball (0:V) r)ᶜ,
+      g (y+h) • lerayChartForm A A (y+h) y) x) :
+    ContDiffAt ℝ n (fun y => sourcePrimitive A A g y b) x := by
+  obtain ⟨ε,hε,hin⟩ := hprofile
   obtain ⟨R,hR,hpair⟩ := graphPair_radius A hx
   let r := min ε R
   have hr : 0 < r := lt_min hε hR
@@ -55,11 +58,11 @@ theorem sameChart_primitive_eval_C1 (A : ProjectiveChart) {g : V → ℂ} (hg : 
   let F (y h : V) := g (y+h) • lerayChartForm A A (y+h) y
   let e := ContinuousAlternatingMap.apply ℝ V ℂ b
   have hnear := hin r hr (min_le_left ..)
-  have hfar := e.contDiff.contDiffAt.comp x (farIntegral_C1 A hg hs ht hx hr)
+  have hfar := e.contDiff.contDiffAt.comp x (haway r hr)
   apply (contDiffAt_const.mul (hnear.add hfar)).congr_of_eventuallyEq
   filter_upwards [ball_mem_nhds x hR] with y hy
   have hyp := (hpair y hy 0 (mem_ball_self hR)).1
-  have hi := sourceForm_integrable A A hyp hg.continuous hs ht
+  have hi := sourceForm_integrable A A hyp hg hs ht
   have hi' : Integrable (F y) :=
     (measurePreserving_add_left volume y).integrable_comp_of_integrable hi
   change (-(1/(Real.pi:ℂ)^4)) * e (∫ a : V, g a • lerayChartForm A A a y) = _
@@ -75,8 +78,20 @@ theorem sameChart_primitive_eval_C1 (A : ProjectiveChart) {g : V → ℂ} (hg : 
   have hne : y+h ≠ y := by simpa using hn
   change g (y+h) * lerayChartForm A A (y+h) y b = _
   rw [graphProfile_eq A b hp.2.1 hp.1 hp.2.2 hne, add_sub_cancel_left]
-  simp only [P,Complex.real_smul]
+  simp only [Complex.real_smul]
   ring
+
+theorem sameChart_primitive_eval_C1 (A : ProjectiveChart) {g : V → ℂ} (hg : ContDiff ℝ 1 g)
+    (hs : HasCompactSupport g) (ht : tsupport g ⊆ A.target) {x : V} (hx : x ∈ A.target)
+    (b : Fin 3 → V) :
+    ContDiffAt ℝ 1 (fun y => sourcePrimitive A A g y b) x := by
+  apply sameChart_primitive_eval_of_split A 1 hg.continuous hs ht hx b
+  · apply profileIntegral_C1 (fun q => g q.2.1 * graphProfile A b q)
+    intro u hu
+    have hne : u ≠ 0 := by rintro rfl; simp at hu
+    exact (hg.contDiffAt.comp _ (contDiffAt_fst.comp _ contDiffAt_snd)).mul
+      (graphProfile_smoothAt A b hx hne 1)
+  · exact fun _ hr => farIntegral_C1 A hg hs ht hx hr
 
 theorem sameChart_primitive_C1 (A : ProjectiveChart) {g : V → ℂ} (hg : ContDiff ℝ 1 g)
     (hs : HasCompactSupport g) (ht : tsupport g ⊆ A.target) {x : V} (hx : x ∈ A.target) :
