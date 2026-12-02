@@ -32,6 +32,35 @@ import HodgeFermatResidueRawTest
 import HodgeFermatResidueCanonical
 import HodgeFermatResidueHomologyTest
 import HodgeFermatResidueWeights
+import HodgeFermatKoppelmanGram
+import HodgeFermatKoppelmanTangent
+import HodgeFermatKoppelmanHefer
+import HodgeFermatKoppelmanHeferWeight
+import HodgeFermatKoppelmanLocal
+import HodgeFermatKoppelmanLocalForms
+import HodgeFermatKoppelmanLocalHomotopy
+import HodgeFermatKoppelmanLocalOverlap
+import HodgeFermatKoppelmanOffExterior
+import HodgeFermatKoppelmanOffPolarized
+import HodgeFermatKoppelmanMetric
+import HodgeFermatKoppelmanDbar
+import HodgeFermatKoppelmanLeray
+import HodgeFermatKoppelmanOffDiagonal
+import HodgeFermatKoppelmanOffWedge
+import HodgeFermatKoppelmanSingularity
+import HodgeFermatKoppelmanProjective
+import HodgeFermatKoppelmanSingularityBound
+import HodgeFermatKoppelmanNormalization
+import HodgeFermatKoppelmanCofactor
+import HodgeFermatKoppelmanBlowup
+import HodgeFermatKoppelmanIntegrability
+import HodgeFermatKoppelmanCofactorMetric
+import HodgeFermatKoppelmanOffRegular
+import HodgeFermatKoppelmanAnnulus
+import HodgeFermatKoppelmanOffIntegral
+import HodgeFermatKoppelmanLerayLimit
+import HodgeFermatKoppelmanSeparated
+import HodgeFermatKoppelmanFlux
 
 #print axioms OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal
 #print axioms OMA.HolomorphicSurface.rotation_on_smaller_lifts
@@ -506,3 +535,100 @@ import HodgeFermatResidueWeights
 #print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.topFrame_transition
 #print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiMultiplier_cocycle
 #print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.topFrame_overlap_diagonal
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.gram_complex
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.gram_nonneg
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.gram_pos
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.gram_affine_line
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.chart_lower_bound
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.gram_continuous
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.tangent_gram_limit
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.tangent_gram_lower_bound
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.alpha_apply
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.alpha_self
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.horizontal_apply
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.horizontal_radial
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.horizontal_change_lift
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_horizontal
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.heferOne_apply
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.heferOne_contraction
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_cubic
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_diagonal
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_holomorphic
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_dbar_target
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.dbar_alpha
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.alphaMixed_eq_dbar
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.alpha_weight_contraction
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.dbar_gamma
+#print axioms OMA.FermatFourfold.Pham.Hefer.Projective.gamma_koszul_components
+#print axioms OMA.FermatFourfold.Pham.Martinelli.localCoefficient_smooth
+#print axioms OMA.FermatFourfold.Pham.Martinelli.wirtinger_localCoefficient
+#print axioms OMA.FermatFourfold.Pham.Martinelli.localCoefficient_divergence
+#print axioms OMA.FermatFourfold.Pham.Martinelli.antiThreeFrame_scale
+#print axioms OMA.FermatFourfold.Pham.Martinelli.dbarThree_smul_frame
+#print axioms OMA.FermatFourfold.Pham.Martinelli.localTopPrimitive_smooth
+#print axioms OMA.FermatFourfold.Pham.Martinelli.localTopPrimitive_type
+#print axioms OMA.FermatFourfold.Pham.Martinelli.dbar_localTopPrimitive
+#print axioms OMA.FermatFourfold.Pham.Martinelli.projective_local_top_homotopy
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_smoothAt
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.dbar_pullThree
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.localTopPrimitive_overlap_closed
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.exists_localTopPrimitive_overlap
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.primitive_difference_cocycle
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.applyRow_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.exterior_determinantKernel
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.polarizedGram_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.applyRow_displacement
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayRow_smooth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayRow_normalized
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.polarizedForm_closed
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.exists_tangent_gram_frame
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.tangentFrame_metric
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.frame_real_det
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.frameJacobian_pos
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.frozen_density_tendsto
+#print axioms OMA.FermatFourfold.Pham.KoppelmanGram.frozen_singular_diagonal
+#print axioms OMA.FermatFourfold.Pham.KoppelmanDbar.realize_diff
+#print axioms OMA.FermatFourfold.Pham.KoppelmanDbar.realization_dbar
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.chart_lift_zero
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.solvedValue_ne
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.hefer_normal
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.graph_normal_det
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.residueFactor_graph
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.residueFactor_ne
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.polarizedGram_star
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.extDeriv_polarizedKernel
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.polarizedKernel_jointHol
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.mixedWedgeCoefficient_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.polarizedWedge_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.affineNumerator_apply
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.polarizedKernel_cancel
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.ordinaryKernel_cancel
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lift_smoothAt
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.chartForm_diff
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_chartForm
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_lerayChartForm
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.kernel_target_bound
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.kernel_source_bound
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.kernel_source_integrable
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.eta_row_normalized
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.mixedWedge_scale
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.flat_normalization_constant
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.graph_tangent_pivot
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.hefer_graph_tangent
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.residueFactor_frozen_determinant
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.ordinaryKernel_blowup
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.residueFactor_continuousOn
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_source_integrable
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.polarizedGram_tangentFrame
+#print axioms OMA.FermatFourfold.Pham.KoppelmanLeray.frozen_determinant_jacobian
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_jointSmooth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.kernel_annulus_limit
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.hasFDerivAt_compactIntegral
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbarThree_compactIntegral
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_const_smul
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_annulus_limit
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.normalized_lerayChartForm_annulus_limit
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_lerayIntegral
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_lerayIntegral_outside
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_cutoff_flux
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.exists_unit_leray_flux
