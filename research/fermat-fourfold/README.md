@@ -132,6 +132,22 @@ $$
 
 The pairing is complex bilinear. [Local integrability](src/HodgeFermatResidueMartinelli.lean) · [Off-origin derivatives](src/HodgeFermatResidueMartinelliDerivative.lean) · [Coefficient limits](src/HodgeFermatMartinelliCoefficientLimit.lean) · [Integration by parts](src/HodgeFermatMartinelliByParts.lean) · [Distributional identity](src/HodgeFermatMartinelliCurrent.lean)
 
+## The diagonal on the projective Fermat cubic
+
+At each point of the cubic $X$, choose a nonzero homogeneous coordinate and solve the local cubic equation for a second nonzero coordinate. A local branch of the cube root gives a chart with four complex parameters. On an overlap the transition $T$ is biholomorphic and its real Jacobian satisfies
+
+$$
+\det_{\mathbb R} DT=|\det_{\mathbb C}DT|^2>0.
+$$
+
+For a compactly supported $C^1$ test on the overlap, the translated Bochner–Martinelli integral in the target chart and its change of variables in the source chart both equal the test value at the center. The positive Jacobian multiplies the integrand, and the Jacobians multiply on triple overlaps. The regularized integrals agree for each positive regularization parameter and converge to the same point evaluation. [Four-parameter charts](src/HodgeFermatMartinelliAtlas.lean) · [Transition derivatives](src/HodgeFermatMartinelliTransitions.lean) · [Translated local identity](src/HodgeFermatMartinelliLocalDiagonal.lean) · [Change of variables](src/HodgeFermatMartinelliChangeOfVariables.lean) · [Signed overlap formula](src/HodgeFermatMartinelliOrientedOverlap.lean)
+
+For a $(0,4)$-form, pullback of the antiholomorphic volume frame contributes the complex factor $\overline{\det_{\mathbb C}DT}$. This factor obeys the triple-overlap cocycle law. Multiplying the signed diagonal evaluation of the target coefficient by the pulled-back frame gives the value of the pulled-back form at the center on every tuple of four real tangent vectors. [Antiholomorphic frame and diagonal evaluation](src/HodgeFermatMartinelliTopFrame.lean)
+
+Choose a smooth partition of unity $\{\rho_i\}$ subordinate on $X$ to a finite subcover. Each chart applies its local integral to $\rho_i\varphi$, with the weight inside the derivative. Summing gives $\sum_i\rho_i(x)\varphi(x)=\varphi(x)$. For a continuous two-point test $\Phi(x,y)$ that is $C^1$ in the second variable in each chart, integrating the center against a finite measure $\mu$ pairs $\Phi$ with the diagonal measure $\Delta_*\mu$. This constructs the scalar diagonal term on $X\times X$. [Finite partition](src/HodgeFermatMartinelliPartition.lean) · [Coordinate tests](src/HodgeFermatMartinelliChartTest.lean) · [Diagonal pairing](src/HodgeFermatMartinelliFiniteDiagonal.lean) · [Fermat specialization](src/HodgeFermatMartinelliGluing.lean)
+
+Expanding $\bar\partial(\rho_i\varphi)$ splits the scalar identity into the integrals of $\rho_i\bar\partial\varphi$ and $\varphi\bar\partial\rho_i$. Lean checks the integrability of both terms and proves that their sum over the charts equals $\varphi(x)$. For $\varphi=1$, the cutoff-derivative terms alone sum to $1$. The off-diagonal identity for the projective Koppelman kernel and its action on differential forms remain open in this formalization. [Local product formula](src/HodgeFermatMartinelliCutoff.lean) · [Global cutoff identity](src/HodgeFermatMartinelliParametrix.lean)
+
 ## Verification
 
 The local homology, relative homotopy and double-simplex fundamental class proofs use Jack McCarthy’s Apache-2.0 Hatcher formalization at revision `8246f1cb1fcc8a56ec0362024e8ca6be357d4aeb`. The port adapts the simplex weight identities and the proofs using the simplex and categorical APIs to Lean 4.33.1. [Upstream double-simplex proof](https://github.com/Deicyde/hatcher-at/blob/8246f1cb1fcc8a56ec0362024e8ca6be357d4aeb/Hatcher/Singular/DoubleSimplexFundamentalClass.lean) · [License](LICENSES/Apache-2.0.txt)

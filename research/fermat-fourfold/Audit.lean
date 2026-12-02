@@ -23,6 +23,11 @@ import HodgeFermatResidueComparisonSweep
 import HodgeFermatResidueHefer
 import HodgeFermatResidueMartinelliDerivative
 import HodgeFermatMartinelliCurrent
+import HodgeFermatMartinelliLocalDiagonal
+import HodgeFermatMartinelliOrientedOverlap
+import HodgeFermatMartinelliGluing
+import HodgeFermatMartinelliParametrix
+import HodgeFermatMartinelliTopFrame
 import HodgeFermatResidueRawTest
 import HodgeFermatResidueCanonical
 import HodgeFermatResidueHomologyTest
@@ -457,3 +462,47 @@ import HodgeFermatResidueWeights
 #print axioms OMA.FermatFourfold.Pham.Martinelli.integral_mul_wirtinger_eq_neg
 #print axioms OMA.FermatFourfold.Pham.Martinelli.integral_regularizedCoefficient_wirtinger
 #print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence
+#print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_at
+#print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_on
+#print axioms OMA.FermatFourfold.Pham.Martinelli.chartTest_zeroExtension
+#print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_chartTest
+#print axioms OMA.FermatFourfold.Pham.Martinelli.tendsto_normalizedDensity_at
+#print axioms OMA.FermatFourfold.Pham.Martinelli.integrableOn_coefficient_changeCoordinates
+#print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_changeCoordinates
+#print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_changeCoordinates_pos
+#print axioms OMA.FermatFourfold.Pham.Martinelli.tendsto_normalizedDensity_changeCoordinates
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.exists_chart_indices
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.exists_projectiveChart
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.symm_smoothOn
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_hol
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_det_ne
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_real_det
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_det_pos
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_cocycle
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_det_cocycle
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_center
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.oriented_overlap_diagonal
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.integral_oriented_overlap
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.tendsto_oriented_overlap
+#print axioms OMA.FermatFourfold.Pham.Martinelli.exists_finite_chart_partition
+#print axioms OMA.FermatFourfold.Pham.Martinelli.chartTest_spec
+#print axioms OMA.FermatFourfold.Pham.Martinelli.chartPairing_eq
+#print axioms OMA.FermatFourfold.Pham.Martinelli.chartPairing_overlap
+#print axioms OMA.FermatFourfold.Pham.Martinelli.chartPartition_exists
+#print axioms OMA.FermatFourfold.Pham.Martinelli.ChartPartition.pairing_eq
+#print axioms OMA.FermatFourfold.Pham.Martinelli.ChartPartition.integrable_pairing
+#print axioms OMA.FermatFourfold.Pham.Martinelli.ChartPartition.integral_eq_diagonal
+#print axioms OMA.FermatFourfold.Pham.Martinelli.projective_diagonal
+#print axioms OMA.FermatFourfold.Pham.Martinelli.projective_diagonal_ambient
+#print axioms OMA.FermatFourfold.Pham.Martinelli.projective_diagonal_measure
+#print axioms OMA.FermatFourfold.Pham.Martinelli.wirtinger_mul
+#print axioms OMA.FermatFourfold.Pham.Martinelli.cutoff_terms_integrable
+#print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_cutoff
+#print axioms OMA.FermatFourfold.Pham.Martinelli.projective_cutoff_identity
+#print axioms OMA.FermatFourfold.Pham.Martinelli.projective_cutoff_one
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiTopFrame_apply
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiTopFrame_type
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiTopFrame_standard
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.topFrame_transition
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiMultiplier_cocycle
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.topFrame_overlap_diagonal

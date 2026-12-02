@@ -13,16 +13,16 @@ noncomputable section
 private abbrev Six := Fin 6 → ℂ
 private abbrev Four := HChartSpace 4
 
-private def normalized (i : Fin 6) (x : HSpace 5) : Six := fun k => x (k,i) / x (i,i)
+def normalized (i : Fin 6) (x : HSpace 5) : Six := fun k => x (k,i) / x (i,i)
 
-private theorem normalized_diff (i : Fin 6) {x : HSpace 5} (h : x (i,i) ≠ 0) :
+theorem normalized_diff (i : Fin 6) {x : HSpace 5} (h : x (i,i) ≠ 0) :
     DifferentiableAt ℝ (normalized i) x := by
   apply differentiableAt_pi.mpr
   intro k
   simp only [normalized,div_eq_mul_inv]
   exact (differentiableAt_apply (k,i) x).mul ((differentiableAt_apply (i,i) x).inv h)
 
-private theorem diag_iff (i : Fin 6) {z : Six} (hz : z ≠ 0) :
+theorem diag_iff (i : Fin 6) {z : Six} (hz : z ≠ 0) :
     projPt z (i,i) ≠ 0 ↔ z i ≠ 0 := by
   change z i * star (z i) / _ ≠ 0 ↔ _
   constructor
@@ -32,7 +32,7 @@ private theorem diag_iff (i : Fin 6) {z : Six} (hz : z ≠ 0) :
   · intro hi
     exact div_ne_zero (mul_ne_zero hi (by simpa using hi)) (projPt_den_ne_zero hz)
 
-private theorem normalized_spec {i : Fin 6} {x : HSpace 5} (hx : x ∈ cubic) (hi : x (i,i) ≠ 0) :
+theorem normalized_spec {i : Fin 6} {x : HSpace 5} (hx : x ∈ cubic) (hi : x (i,i) ≠ 0) :
     normalized i x i = 1 ∧ (∑ k, normalized i x k ^ 3) = 0 ∧ projPt (normalized i x) = x := by
   obtain ⟨z,hz,rfl,hF⟩ := hx
   have hz' := (diag_iff i hz).mp hi
@@ -46,14 +46,14 @@ private theorem normalized_spec {i : Fin 6} {x : HSpace 5} (hx : x ∈ cubic) (h
   · simp [h,Pi.smul_apply,mul_pow,← Finset.mul_sum,hF]
   · rw [h,OMA.ProjectorCells.projector_scale _ (inv_ne_zero hz')]
 
-private def parameters (i : Fin 6) (j : Fin 5) (x : HSpace 5) : Four :=
+def parameters (i : Fin 6) (j : Fin 5) (x : HSpace 5) : Four :=
   fun k => normalized i x (i.succAbove (j.succAbove k))
 
-private def rhs (y : Four) : ℂ := -(1 + ∑ k, y k ^ 3)
+def rhs (y : Four) : ℂ := -(1 + ∑ k, y k ^ 3)
 
-private theorem rhs_diff : Differentiable ℂ rhs := by unfold rhs; fun_prop
+theorem rhs_diff : Differentiable ℂ rhs := by unfold rhs; fun_prop
 
-private theorem rhs_parameters {i : Fin 6} {j : Fin 5} {x : HSpace 5}
+theorem rhs_parameters {i : Fin 6} {j : Fin 5} {x : HSpace 5}
     (hx : x ∈ cubic) (hi : x (i,i) ≠ 0) :
     rhs (parameters i j x) = normalized i x (i.succAbove j) ^ 3 := by
   obtain ⟨hi',hF,_⟩ := normalized_spec hx hi
@@ -61,16 +61,16 @@ private theorem rhs_parameters {i : Fin 6} {j : Fin 5} {x : HSpace 5}
   unfold rhs parameters
   linear_combination -hF
 
-private def cubeChart (a : ℂ) (ha : a ≠ 0) : OpenPartialHomeomorph ℂ ℂ :=
+def cubeChart (a : ℂ) (ha : a ≠ 0) : OpenPartialHomeomorph ℂ ℂ :=
   ((hasStrictDerivAt_pow 3 a).hasStrictFDerivAt_equiv (by simpa using ha)).toOpenPartialHomeomorph _
 
-private theorem cube_source {a : ℂ} (ha : a ≠ 0) : a ∈ (cubeChart a ha).source :=
+theorem cube_source {a : ℂ} (ha : a ≠ 0) : a ∈ (cubeChart a ha).source :=
   ((hasStrictDerivAt_pow 3 a).hasStrictFDerivAt_equiv (by simpa using ha)).mem_toOpenPartialHomeomorph_source
 
-private def fill (i : Fin 6) (j : Fin 5) (Q : OpenPartialHomeomorph ℂ ℂ) (y : Four) : Six :=
+def fill (i : Fin 6) (j : Fin 5) (Q : OpenPartialHomeomorph ℂ ℂ) (y : Four) : Six :=
   i.insertNth 1 (j.insertNth (Q.symm (rhs y)) y)
 
-private theorem fill_hol {a : ℂ} (ha : a ≠ 0) (i : Fin 6) (j : Fin 5) :
+theorem fill_hol {a : ℂ} (ha : a ≠ 0) (i : Fin 6) (j : Fin 5) :
     let Q := cubeChart a ha
     HolLiftInto cubic (rhs ⁻¹' (Q.target ∩ {0}ᶜ)) (fill i j Q) := by
   let Q := cubeChart a ha
@@ -105,12 +105,8 @@ private theorem fill_hol {a : ℂ} (ha : a ≠ 0) (i : Fin 6) (j : Fin 5) :
     unfold rhs
     ring
 
-/-- Each point has an actual four-complex-dimensional holomorphic lift with a
-real-differentiable inverse defined in the ambient projector coordinates. -/
-theorem local_coordinates {x : HSpace 5} (hx : x ∈ cubic) :
-    ∃ (U : Set Four) (g : Four → Six) (p : HSpace 5 → Four),
-      HolLiftInto cubic U g ∧ p x ∈ U ∧ DifferentiableAt ℝ p x ∧
-        ∀ᶠ y in 𝓝 x, y ∈ cubic → projPt (g (p y)) = y := by
+theorem exists_chart_indices {x : HSpace 5} (hx : x ∈ cubic) :
+    ∃ (i : Fin 6) (j : Fin 5), x (i,i) ≠ 0 ∧ normalized i x (i.succAbove j) ≠ 0 := by
   obtain ⟨z,hz,he,hF⟩ := hx
   have hx' : x ∈ cubic := ⟨z,hz,he,hF⟩
   obtain ⟨i,hzi⟩ : ∃ i, z i ≠ 0 := by simpa [funext_iff] using hz
@@ -121,13 +117,22 @@ theorem local_coordinates {x : HSpace 5} (hx : x ∈ cubic) :
     rw [Fin.sum_univ_succAbove _ i] at hF
     simp [hn,h₀] at hF
   obtain ⟨j,hj⟩ := hex
+  exact ⟨i,j,hi,hj⟩
+
+/-- Each point has an actual four-complex-dimensional holomorphic lift with a
+real-differentiable inverse defined in the ambient projector coordinates. -/
+theorem local_coordinates {x : HSpace 5} (hx : x ∈ cubic) :
+    ∃ (U : Set Four) (g : Four → Six) (p : HSpace 5 → Four),
+      HolLiftInto cubic U g ∧ p x ∈ U ∧ DifferentiableAt ℝ p x ∧
+        ∀ᶠ y in 𝓝 x, y ∈ cubic → projPt (g (p y)) = y := by
+  obtain ⟨i,j,hi,hj⟩ := exists_chart_indices hx
   let a := normalized i x (i.succAbove j)
   let Q := cubeChart a hj
   have ha : a ∈ Q.source := cube_source hj
   have dnorm := normalized_diff i hi
   refine ⟨rhs ⁻¹' (Q.target ∩ {0}ᶜ),fill i j Q,parameters i j,fill_hol hj i j,?_,?_,?_⟩
   · change rhs (parameters i j x) ∈ Q.target ∩ {0}ᶜ
-    rw [rhs_parameters hx' hi]
+    rw [rhs_parameters hx hi]
     exact ⟨Q.map_source ha,pow_ne_zero _ hj⟩
   · apply differentiableAt_pi.mpr
     intro k
