@@ -1,4 +1,8 @@
 import HodgeFermatCriterion
+import HodgeFermatKoppelmanGlobalHomotopy
+import HodgeFermatKoppelmanGlobalRegular
+import HodgeFermatKoppelmanPrimitiveRegular
+import HodgeFermatKoppelmanIntrinsic
 import HodgeFermatGeometricDegree
 import HodgeFermatPrimitiveCap
 import HodgeFermatPrimitiveHodge
@@ -680,3 +684,37 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_eq
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_partition_independent
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_diagonal_measure
+#print axioms OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.lift_transition_deriv
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.polarizedKernel_target_overlap
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_target_overlap
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_source_overlap
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_source_density
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_two_point_overlap
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_uniform_bound
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_joint_locallyIntegrable
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_mixed_locallyIntegrable
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_separated_stokes
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChart_mixed_row
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChart_mixed_pairing_integrable
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChart_mixed_weak
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sourceForm_integrable
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_eval
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_overlap
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_antiSlot
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.source_diagonal_substitution
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.partition_source_pairing
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_partition_independent
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_weak
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.graphSecant_gram_pos
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.graphProfile_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.graphProfile_smoothAt
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.profileIntegral_C1
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sameChart_primitive_C1
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_C1
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_flux_expansion
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_of_weak_identity
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_linear
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_C1
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_globalPrimitive
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.projectiveTopHomotopy_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.projective_top_homotopy

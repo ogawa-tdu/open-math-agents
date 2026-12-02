@@ -77,7 +77,7 @@ private theorem shear_det (d : ℂ) (c : Fin 3 → ℂ) : (shear d c).det = d^4 
   rw [Matrix.det_of_isLowerTriangular _ ht]
   simp [Fin.prod_univ_succ, shear, pow_succ, mul_assoc]
 
-private theorem determinant_cancel (h n : Row) (v : Fin 3 → Row) (d : ℂ) (c : Fin 3 → ℂ) :
+theorem determinant_cancel (h n : Row) (v : Fin 3 → Row) (d : ℂ) (c : Fin 3 → ℂ) :
     determinant (Fin.cons h (Fin.cons (d • n) (fun i => d • v i + c i • n))) =
       d^4 * determinant (Fin.cons h (Fin.cons n v)) := by
   let M : Matrix (Fin 5) (Fin 5) ℂ := Fin.cons h (Fin.cons n v)

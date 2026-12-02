@@ -14,7 +14,7 @@ variable (P : ChartPartition fermatChart)
 def ChartPartition.chartWeight (i : P.indices) : V → ℂ :=
   chartTest (fermatChart i) (fun q => P.weight i q • (1 : ℂ))
 
-private theorem chartWeight_spec (i : P.indices) :
+theorem chartWeight_spec (i : P.indices) :
     ContDiff ℝ 1 (P.chartWeight i) ∧ HasCompactSupport (P.chartWeight i) ∧
       tsupport (P.chartWeight i) ⊆ (fermatChart i).target := by
   let : CompactSpace cubic := isCompact_iff_compactSpace.mp Infinity.cubic_compact

@@ -21,7 +21,8 @@ private theorem complexQuotient {f g : V × V → ℂ} {p : V × V}
   simp only [div_eq_mul_inv]
   exact hf.mul (hg.fun_inv hn)
 
-private theorem of_frameEvaluations {F : V × V → (V [⋀^Fin 3]→L[ℝ] ℂ)} {p : V × V}
+theorem of_frameEvaluations {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    {F : D → (V [⋀^Fin 3]→L[ℝ] ℂ)} {p : D}
     (h : ∀ v : Fin 3 → V, ContDiffAt ℝ 1 (fun q => F q v) p) : ContDiffAt ℝ 1 F p := by
   let b := Module.finBasis ℝ V
   let E := (Fin 3 → Fin (Module.finrank ℝ V)) → ℂ
@@ -41,10 +42,19 @@ private theorem of_frameEvaluations {F : V × V → (V [⋀^Fin 3]→L[ℝ] ℂ)
   rw [← hF]
   exact R.contDiff.contDiffAt.comp p he
 
-private theorem kernelEvaluations (A B : ProjectiveChart) {p : V × V}
-    (ha : p.1 ∈ A.target) (hy : p.2 ∈ B.target) (hne : A.point p.1 ≠ B.point p.2)
+def chartNumerator (A B : ProjectiveChart) (v : Fin 3 → V) (p : V × V) : ℂ :=
+  let w := A.lift p.1
+  let z := B.lift p.2
+  let u (i : Fin 3) := star (fderiv ℝ B.lift p.2 (v i))
+  (-6 * KoppelmanLeray.residueFactor A p.1) *
+    determinant (Fin.cons (affineRow A.pivot (Hefer.Projective.weightedHefer w z))
+      (Fin.cons (affineNumerator A.pivot w (star z - star w))
+        (fun i => affineNumerator A.pivot w (u i))))
+
+theorem chartNumerator_smooth (A B : ProjectiveChart) {p : V × V}
+    (ha : p.1 ∈ A.target) (hy : p.2 ∈ B.target)
     (v : Fin 3 → V) :
-    ContDiffAt ℝ 1 (fun q : V × V => lerayChartForm A B q.1 q.2 v) p := by
+    ContDiffAt ℝ 1 (chartNumerator A B v) p := by
   let w (q : V × V) := A.lift q.1
   let z (q : V × V) := B.lift q.2
   let u (q : V × V) (i : Fin 3) := star (fderiv ℝ B.lift q.2 (v i))
@@ -57,13 +67,6 @@ private theorem kernelEvaluations (A B : ProjectiveChart) {p : V × V}
       ContDiffAt ℝ 1 (fun q => f q i) p := (contDiffAt_pi.mp hf) i
   let hs := fun (q : V × V) => ∑ i, w q i * star (w q i)
   have hsp : hs p ≠ 0 := OMA.HolomorphicSurface.projPt_den_ne_zero (A.hol.2.2 p.1 ha).1
-  have hGram : KoppelmanGram.gram (w p) (z p) ≠ 0 :=
-    (KoppelmanGram.gram_pos (A.hol.2.2 p.1 ha).1 (B.hol.2.2 p.2 hy).1 hne).ne'
-  have hGs : ContDiffAt ℝ 1 (fun q => (KoppelmanGram.gram (w q) (z q) : ℂ)) p := by
-    simp_rw [KoppelmanGram.gram_complex]
-    fun_prop (disch := first | exact hc hw _ | exact hc hz _)
-  have hGnear : ∀ᶠ q in 𝓝 p, (KoppelmanGram.gram (w q) (z q) : ℂ) ≠ 0 :=
-    hGs.continuousAt.eventually_ne (Complex.ofReal_ne_zero.mpr hGram)
   let α (q : V × V) (t : Homogeneous) := Hefer.Projective.alpha (w q) t
   have hal {t : V × V → Homogeneous} (ht : ContDiffAt ℝ 1 t p) :
       ContDiffAt ℝ 1 (fun q => α q (t q)) p := by
@@ -102,11 +105,38 @@ private theorem kernelEvaluations (A B : ProjectiveChart) {p : V × V}
     apply ContDiffAt.mul contDiffAt_const
     exact complexQuotient contDiffAt_const (contDiffAt_const.mul (hsolved.pow 2))
       (mul_ne_zero (by norm_num) (pow_ne_zero _ (KoppelmanLeray.solvedValue_ne A ha)))
-  apply (hsource.mul (complexQuotient hd (hGs.pow 4) (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr hGram)))).congr_of_eventuallyEq
-  filter_upwards [hGnear] with q hq
-  change (-6 * KoppelmanLeray.residueFactor A q.1) *
-    polarizedKernel A.pivot (w q) (z q) (star (z q)) (u q) = _
-  rw [ordinaryKernel_cancel _ _ _ (Complex.ofReal_ne_zero.mp hq)]
+  exact hsource.mul hd
+
+theorem lerayChartForm_quotient (A B : ProjectiveChart) (x y : V) (v : Fin 3 → V) :
+    lerayChartForm A B x y v =
+      chartNumerator A B v (x,y) / (KoppelmanGram.gram (A.lift x) (B.lift y) : ℂ)^4 := by
+  let w := A.lift x
+  let z := B.lift y
+  let u (i : Fin 3) := star (fderiv ℝ B.lift y (v i))
+  change (-6 * KoppelmanLeray.residueFactor A x) * polarizedKernel A.pivot w z (star z) u = _
+  by_cases h : KoppelmanGram.gram w z = 0
+  · have hb : lerayRow A.pivot w z (star z) = 0 := by
+      ext j
+      simp [lerayRow,polarizedGram_star,h]
+    change _ * (numerator _ (lerayRow A.pivot w z (star z)) _) = _ / (KoppelmanGram.gram w z : ℂ)^4
+    simp [hb,h]
+  · rw [ordinaryKernel_cancel _ _ _ h]
+    unfold chartNumerator
+    ring
+
+private theorem kernelEvaluations (A B : ProjectiveChart) {p : V × V}
+    (ha : p.1 ∈ A.target) (hy : p.2 ∈ B.target) (hne : A.point p.1 ≠ B.point p.2)
+    (v : Fin 3 → V) :
+    ContDiffAt ℝ 1 (fun q : V × V => lerayChartForm A B q.1 q.2 v) p := by
+  have hGram := (KoppelmanGram.gram_pos (A.hol.2.2 p.1 ha).1 (B.hol.2.2 p.2 hy).1 hne).ne'
+  have hw := (lift_smoothAt A ha 1).comp p contDiffAt_fst
+  have hz := (lift_smoothAt B hy 1).comp p contDiffAt_snd
+  have hGs : ContDiffAt ℝ 1 (fun q : V × V => (KoppelmanGram.gram (A.lift q.1) (B.lift q.2) : ℂ)) p := by
+    simp_rw [KoppelmanGram.gram_complex]
+    fun_prop (disch := first | exact (contDiffAt_pi.mp hw) _ | exact (contDiffAt_pi.mp hz) _)
+  simp_rw [lerayChartForm_quotient]
+  exact complexQuotient (chartNumerator_smooth A B ha hy v) (hGs.pow 4)
+    (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr hGram))
 
 theorem lerayChartForm_jointSmooth (A B : ProjectiveChart) {a y : V}
     (ha : a ∈ A.target) (hy : y ∈ B.target) (hne : A.point a ≠ B.point y) :

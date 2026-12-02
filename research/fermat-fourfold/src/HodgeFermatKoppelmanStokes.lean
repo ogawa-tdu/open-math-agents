@@ -87,25 +87,22 @@ private theorem compact_frame_stokes {f : Fin 4 → V → ℂ} {φ : V → ℂ}
     (directionalWirtinger_compact (hc i) (v i)))]
   simp only [integral_directionalWirtinger (hprod _) (hc _), Finset.sum_const_zero]
 
-theorem lerayChartForm_off_stokes (A : ProjectiveChart) {x : V} (hx : x ∈ A.target)
+theorem lerayChartForm_separated_stokes (A B : ProjectiveChart) {x : V} (hx : x ∈ A.target)
     (L : V ≃L[ℂ] V) {φ : V → ℂ} (hφ : ContDiff ℝ 1 φ) (hs : HasCompactSupport φ)
-    (ht : tsupport φ ⊆ A.target \ {x}) :
-    (∑ i, ∫ y : V, lerayChartForm A A x y (fluxTriple L i) *
+    (ht : tsupport φ ⊆ B.target) (hn : ∀ y ∈ tsupport φ, A.point x ≠ B.point y) :
+    (∑ i, ∫ y : V, lerayChartForm A B x y (fluxTriple L i) *
       wirtinger (φ ∘ L.symm) (L y) i) = 0 := by
-  let F := lerayChartForm A A x
+  let F := lerayChartForm A B x
   let e (i : Fin 4) : V := L.symm (Pi.single i 1)
-  have hn {y : V} (hy : y ∈ tsupport φ) : A.point x ≠ A.point y := by
-    intro he
-    exact (ht hy).2 (by simpa [A.coord_point] using (congrArg A.coord he).symm)
   have hS {y : V} (hy : y ∈ tsupport φ) : ContDiffAt ℝ 1 F y :=
-    (lerayChartForm_jointSmooth A A hx (ht hy).1 (hn hy)).comp y
+    (lerayChartForm_jointSmooth A B hx (ht hy) (hn _ hy)).comp y
       (contDiffAt_const.prodMk (contDiffAt_id (𝕜 := ℝ)))
   simp_rw [wirtinger_in_frame (hφ.differentiable one_ne_zero _) L]
   apply compact_frame_stokes hφ hs e
   · intro y hy i
     exact (ContinuousAlternatingMap.apply ℝ V ℂ (fluxTriple L i)).contDiff.contDiffAt.comp y (hS hy)
   · intro y hy
-    have h := lerayChartForm_signed_divergence A A hx (ht hy).1 (hn hy) e
+    have h := lerayChartForm_signed_divergence A B hx (ht hy) (hn _ hy) e
     rw [← h]
     apply Finset.sum_congr rfl
     intro i _
@@ -121,6 +118,15 @@ theorem lerayChartForm_off_stokes (A : ProjectiveChart) {x : V} (hx : x ∈ A.ta
       (-1 : ℂ)^i.val * ((fderiv ℝ (fun z => F z (i.removeNth e)) y (e i) +
         Complex.I * fderiv ℝ (fun z => F z (i.removeNth e)) y (Complex.I • e i)) / 2)
     ring
+
+theorem lerayChartForm_off_stokes (A : ProjectiveChart) {x : V} (hx : x ∈ A.target)
+    (L : V ≃L[ℂ] V) {φ : V → ℂ} (hφ : ContDiff ℝ 1 φ) (hs : HasCompactSupport φ)
+    (ht : tsupport φ ⊆ A.target \ {x}) :
+    (∑ i, ∫ y : V, lerayChartForm A A x y (fluxTriple L i) *
+      wirtinger (φ ∘ L.symm) (L y) i) = 0 := by
+  apply lerayChartForm_separated_stokes A A hx L hφ hs (fun y hy => (ht hy).1)
+  intro y hy he
+  exact (ht hy).2 (by simpa [A.coord_point] using (congrArg A.coord he).symm)
 
 end
 end OMA.FermatFourfold.Pham.KoppelmanOff
