@@ -46,7 +46,7 @@ private theorem coordinate_det (v : V) (i : Fin 4) :
       ring
     _ = _ := by simp
 
-private theorem fluxTriple_det (L : V ≃L[ℂ] V) (i : Fin 4) (v : V) :
+theorem fluxTriple_det (L : V ≃L[ℂ] V) (i : Fin 4) (v : V) :
     L.toContinuousLinearMap.det * (Matrix.of (Fin.cons v (fluxTriple L i))).det = L v i := by
   let D := TopCoefficient.volume.toAlternatingMap
   let e := Pi.basisFun ℂ (Fin 4)

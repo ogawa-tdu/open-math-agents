@@ -61,6 +61,17 @@ import HodgeFermatKoppelmanOffIntegral
 import HodgeFermatKoppelmanLerayLimit
 import HodgeFermatKoppelmanSeparated
 import HodgeFermatKoppelmanFlux
+import HodgeFermatKoppelmanStokesDifferential
+import HodgeFermatKoppelmanFrameAlgebra
+import HodgeFermatKoppelmanStokes
+import HodgeFermatKoppelmanCutoffError
+import HodgeFermatKoppelmanTargetTest
+import HodgeFermatKoppelmanDilationTest
+import HodgeFermatKoppelmanFluxFrame
+import HodgeFermatKoppelmanExcision
+import HodgeFermatKoppelmanChartCurrent
+import HodgeFermatKoppelmanChartDiagonal
+import HodgeFermatKoppelmanProjectiveCurrent
 
 #print axioms OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal
 #print axioms OMA.HolomorphicSurface.rotation_on_smaller_lifts
@@ -632,3 +643,40 @@ import HodgeFermatKoppelmanFlux
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dbar_lerayIntegral_outside
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_cutoff_flux
 #print axioms OMA.FermatFourfold.Pham.KoppelmanOff.exists_unit_leray_flux
+#print axioms OMA.FermatFourfold.Pham.Martinelli.exists_conjugate_wirtinger_direction
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxTriple_det
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.wirtinger_in_frame
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_rotated
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_signed_divergence
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxTriple_removeNth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_off_stokes
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_contDiff
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_compact
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_one
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_zero
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_norm_le_one
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_bulk_limit
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_wirtinger_off
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_moving_test
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_weighted_cutoff_flux
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_test_flux
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.leray_target_test_integrableOn
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.leray_target_test_integrable
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.dilatedTest_smooth
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.frameDerivative_dilation
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.frameDerivative_excision
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.integral_translate_dilate
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.boundary_rescale
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.wirtinger_frame_contraction
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.wirtinger_frame_vanish
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.standard_cutoff_flux
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.standard_test_flux
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.chart_current_of_flux
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_tangent_dirac
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_chart_dirac
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartPairing_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartPairing_iterated_diagonal
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.leraySubordinatePairing_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_eq
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_partition_independent
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_diagonal_measure

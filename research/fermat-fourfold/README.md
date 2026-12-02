@@ -172,7 +172,21 @@ Along $y=x+\lambda v$ with $v\ne0$, multiplying the determinant coefficient by $
 
 On the fixed annulus $1\le\lVert v\rVert\le2$ in chart coordinates, the rescaled nonlinear determinant converges against every continuous scalar test to this directional profile. For a triple $b$ of fixed chart vectors, the same limit for the normalized Leray chart form has numerator $-(6/\pi^4)J\,\overline{\det(v,b)}$, where $J$ is the positive Jacobian of the tangent frame, and denominator $G(W(x),DW_xv)^4$. [Weak limit on the annulus](src/HodgeFermatKoppelmanAnnulus.lean) · [Normalized Leray chart form](src/HodgeFermatKoppelmanLerayLimit.lean)
 
-Take a compactly supported $C^1$ cutoff $\varphi$ whose Wirtinger derivatives in the tangent frame vanish off this annulus. Pairing these derivatives with the rescaled Leray chart form on the four complementary triples of frame vectors gives a flux tending to $\varphi(0)$. A smooth bump equal to one in the unit ball and vanishing outside the ball of radius two therefore gives limiting flux $+1$ for the actual chart kernel. A distributional identity across the diagonal for arbitrary tests still requires a Stokes argument. The transition laws for the full kernel and its global pushforward also remain open in this formalization. [Cutoff flux and unit mass](src/HodgeFermatKoppelmanFlux.lean)
+Take a compactly supported $C^1$ cutoff $\varphi$ whose Wirtinger derivatives in the tangent frame vanish off this annulus. Pairing these derivatives with the rescaled Leray chart form on the four complementary triples of frame vectors gives a flux tending to $\varphi(0)$. A smooth bump equal to one in the unit ball and vanishing outside the ball of radius two therefore gives limiting flux $+1$ for the actual chart kernel. [Cutoff flux and unit mass](src/HodgeFermatKoppelmanFlux.lean)
+
+## The local distributional identity for the projective kernel
+
+Fix a source point $x$ in a Fermat graph chart $A$. Write $K_i(x,y)$ for the Leray three-form evaluated on the oriented triple complementary to chart direction $i$. For every $C^1$ test $f$ supported on a compact subset of $A$, the four ordinary chart Wirtinger derivatives satisfy
+
+$$
+\frac{1}{\pi^4}\sum_{i=1}^{4}\int_A K_i(x,y)\,\frac{\partial f}{\partial\bar y_i}(y)\,dy=f(x).
+$$
+
+Here $dy$ denotes real eight-dimensional Lebesgue volume. The factor $-6$ from the mixed wedge is included in $K_i$. On the punctured chart, the vanishing exterior derivative gives a zero pairing by integration by parts. Excision at radius $t$ contributes $t^8$ from volume and $t^{-1}$ from the cutoff derivative. The bound of order $\lVert y-x\rVert^{-7}$ gives absolute integrability, and the annular flux with the moving weight $f(x+tv)$ tends to $f(x)$. [Punctured Stokes identity](src/HodgeFermatKoppelmanStokes.lean) · [Moving cutoff weight](src/HodgeFermatKoppelmanCutoffError.lean) · [Dilation](src/HodgeFermatKoppelmanDilationTest.lean) · [Excision](src/HodgeFermatKoppelmanExcision.lean) · [Chart-coordinate Dirac identity](src/HodgeFermatKoppelmanChartCurrent.lean)
+
+For a two-point test $\Phi(x,y)$ continuous on $S\times A$ and $C^1$ in $y$, each target slice may have its own compact support in $A$. Integrating the target pairing first and then the source $x$ against $\rho\,d\mu$ on a compact $S\subset A$ gives $\int_S \rho(x)\Phi(x,x)\,d\mu(x)$ for every locally finite $\mu$ and continuous $\rho$ on $S$. [Local tests and iterated diagonal pairing](src/HodgeFermatKoppelmanChartDiagonal.lean)
+
+On the projective cubic, a finite chart partition applies the local Leray pairing to each partition-weighted test. The sum gives $f(x)$ independently of the partition. For a continuous two-point test with chartwise $C^1$ target slices and a finite center measure $\mu$, the integrated sum equals the pairing with the diagonal measure $\Delta_*\mu$. Constructing the global homotopy still requires the transition laws for the full two-point kernel and its pushforward on forms. [Projective scalar current and partition independence](src/HodgeFermatKoppelmanProjectiveCurrent.lean)
 
 ## Verification
 

@@ -35,6 +35,12 @@ private def conjugatePart (D : V →L[ℝ] ℂ) : V →L[ℂ] ℂ := by
 private theorem conjugatePart_apply (D : V →L[ℝ] ℂ) (v : V) :
     star (conjugatePart D v) = antiPart D v := star_star _
 
+/-- Conjugating the antiholomorphic part of a real differential gives a
+complex-linear covector, evaluated here on arbitrary real tangent vectors. -/
+theorem exists_conjugate_wirtinger_direction (D : V →L[ℝ] ℂ) :
+    ∃ P : V →L[ℂ] ℂ, ∀ v : V, star (P v) = (D v + Complex.I * D (Complex.I • v)) / 2 :=
+  ⟨conjugatePart D, fun v => (conjugatePart_apply D v).trans (antiPart_apply D v)⟩
+
 private theorem top_laplace (D : V →L[ℂ] ℂ) (a : V) (v : Fin 4 → V) :
     ∑ i, (-1 : ℂ)^i.val * D (v i) * TopCoefficient.volume (Fin.cons a (i.removeNth v)) =
       D a * TopCoefficient.volume v := by
