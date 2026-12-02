@@ -3,6 +3,7 @@ import JointDiagonalization.CommonLine
 import JointDiagonalization.Example
 import JointDiagonalization.Obstruction
 import JointDiagonalization.Triangular
+import JointDiagonalization.ZeroInfimum
 
 namespace JointDiagonalization
 

@@ -10,6 +10,23 @@ import JointDiagonalization
 #print axioms JointDiagonalization.positive_lower_bound_of_nonsingular_commutator
 #print axioms JointDiagonalization.norm_det_commutator_le_loss
 #print axioms JointDiagonalization.hasMinimizer_iff_nonsingular_commutator
+#print axioms JointDiagonalization.jointlyTriangularizable_of_arbitrarilySmall
+#print axioms JointDiagonalization.arbitrarilySmall_iff_jointlyTriangularizable
+#print axioms JointDiagonalization.iInf_loss_eq_zero_iff_jointlyTriangularizable
+
+namespace JointDiagonalization
+
+/-- A noncommuting pair in a common upper triangular basis has zero infimum and no minimizer. -/
+theorem zero_infimum_unattained_of_triangularizable {n : ℕ} {A B : Mat n}
+    (ht : JointlyTriangularizable A B) (hn : ¬ Commute A B) :
+    (⨅ V : BasisChange n, loss V A B) = 0 ∧ ¬ HasMinimizer A B :=
+  ⟨(iInf_loss_eq_zero_iff_jointlyTriangularizable A B).mpr ht,
+    not_hasMinimizer_of_arbitrarilySmall_of_not_commute
+      (arbitrarilySmall_of_jointlyTriangularizable ht) hn⟩
+
+#print axioms zero_infimum_unattained_of_triangularizable
+
+end JointDiagonalization
 
 namespace ReviewCounterexample171879
 
@@ -31,5 +48,19 @@ private theorem classification_at_review_pair :
     norm_num [Matrix.det_fin_two]
 
 #print axioms classification_at_review_pair
+
+/-- Apply the arbitrary-dimensional corollary to the two matrices in the review. -/
+private theorem review_pair_by_general_criterion :
+    (⨅ V : BasisChange 2, loss V A B) = 0 ∧ ¬ HasMinimizer A B := by
+  have upper (a : ℂ) : Upper (perturbedProjection a) := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> norm_num [perturbedProjection] at *
+  apply zero_infimum_unattained_of_triangularizable
+  · exact ⟨1, by simpa [conjugate, A] using upper 1,
+      by simpa [conjugate, B] using upper (-1)⟩
+  · rw [perturbedProjection_commute_iff]
+    norm_num
+
+#print axioms review_pair_by_general_criterion
 
 end ReviewCounterexample171879
