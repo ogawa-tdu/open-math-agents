@@ -109,9 +109,28 @@ Six projective chart equations suffice for a candidate $B$. A solution on any op
 
 **Classical constructions outside Lean.** The conjugate $\overline K$ of the $(4,0)$ correction is $\bar\partial$-closed because it has top antiholomorphic degree. Andersson's global Koppelman formula gives an explicit integral operator $\mathcal K$ on the cubic. Here $N=5$, $d=3$, $s=0$, $\kappa=2$ and $k=4$, so the projection term vanishes and $B_X=\overline{\mathcal K(\overline K)}$ satisfies $\partial B_X=K$. Lean verifies the Fermat Hefer one-form's polynomial contraction identity and its normalization on the diagonal. The singular integral identity is the remaining analytic step in this construction. [Fermat Hefer form](src/HodgeFermatResidueHefer.lean) · [Andersson, Proposition 8.1 and equation (8.3)](https://doi.org/10.1007/s12220-018-0078-3)
 
-For the flat Bochner–Martinelli kernel on $\mathbb C^4$, Lean bounds each coefficient by $\|z\|^{-7}$, proves local integrability across the origin in eight real dimensions, and verifies vanishing of its $\bar\partial$ divergence away from the origin. [Coefficient bound and integrability](src/HodgeFermatResidueMartinelli.lean) · [Wirtinger derivatives](src/HodgeFermatResidueMartinelliDerivative.lean)
-
 Hodge theory gives a second expression. On a smooth cubic fourfold $H^{0,4}(X)=0$, so Dolbeault Hodge decomposition gives $\overline K=\bar\partial\bar\partial^*G\overline K$ for the Green operator $G$ of a Hermitian metric. Thus one may take $B_X=\overline{\bar\partial^*G\overline K}$. In either construction $M-dB_X$ is a closed $(3,1)$ representative. Pulling $B_X$ back along the smooth neighborhood retraction and multiplying by a cutoff supported there and equal to one near $X$ extends the potential to the official ambient vector space. [Huybrechts, middle Hodge numbers](https://www.math.uni-bonn.de/people/huybrech/Notes.pdf#page=19) · [Demailly, Chapter VI §7](https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf#page=309) · [Verified retraction](src/HodgeFermatResidueNeighborhood.lean)
+
+## The Bochner–Martinelli kernel on four complex coordinates
+
+Write $s(z)=\sum_{j=1}^4|z_j|^2$ and $dV=\prod_{j=1}^4 dx_j\,dy_j$. For $\varepsilon>0$, the smooth coefficients $K_{j,\varepsilon}=\bar z_j/(s+\varepsilon)^4$ have antiholomorphic divergence
+
+$$
+\sum_{j=1}^4 \frac{\partial K_{j,\varepsilon}}{\partial\bar z_j}
+=\frac{4\varepsilon}{(s+\varepsilon)^5}.
+$$
+
+Its integral over $\mathbb C^4$ equals $\pi^4/6$ for every $\varepsilon>0$. The proof transfers the product volume to eight orthogonal real coordinates and evaluates the radial integral using the primitive $\tfrac12(r^2/(r^2+\varepsilon))^4$. [Wirtinger computation](src/HodgeFermatMartinelliRegularized.lean) · [Lebesgue mass](src/HodgeFermatMartinelliMass.lean)
+
+Multiplying the divergence by $6/\pi^4$ gives a probability density $\rho_\varepsilon$. The dilation $z=\sqrt\varepsilon\,w$ takes $\rho_\varepsilon(z)\,dV(z)$ to $\rho_1(w)\,dV(w)$. Dominated convergence gives $\int\rho_\varepsilon\varphi\,dV\to\varphi(0)$ as $\varepsilon\downarrow0$ for every bounded continuous test, including functions with values in a real Banach space. [Dilation and convergence](src/HodgeFermatMartinelliWeakLimit.lean) · [Normalized divergence theorem](src/HodgeFermatMartinelliDiagonal.lean)
+
+The singular coefficients $K_j=\bar z_j/s^4$ are locally integrable, and their divergence vanishes off the origin. For every compactly supported complex-valued $C^1$ test, passing to the limit in integration by parts proves the distributional identity
+
+$$
+-\frac{6}{\pi^4}\sum_{j=1}^4\int_{\mathbb C^4}K_j\,\frac{\partial\varphi}{\partial\bar z_j}\,dV=\varphi(0).
+$$
+
+The pairing is complex bilinear. [Local integrability](src/HodgeFermatResidueMartinelli.lean) · [Off-origin derivatives](src/HodgeFermatResidueMartinelliDerivative.lean) · [Coefficient limits](src/HodgeFermatMartinelliCoefficientLimit.lean) · [Integration by parts](src/HodgeFermatMartinelliByParts.lean) · [Distributional identity](src/HodgeFermatMartinelliCurrent.lean)
 
 ## Verification
 

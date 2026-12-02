@@ -22,6 +22,7 @@ import HodgeFermatResiduePrism
 import HodgeFermatResidueComparisonSweep
 import HodgeFermatResidueHefer
 import HodgeFermatResidueMartinelliDerivative
+import HodgeFermatMartinelliCurrent
 import HodgeFermatResidueRawTest
 import HodgeFermatResidueCanonical
 import HodgeFermatResidueHomologyTest
@@ -438,3 +439,21 @@ import HodgeFermatResidueWeights
 #print axioms OMA.FermatFourfold.Pham.Martinelli.coefficient_locallyIntegrable
 #print axioms OMA.FermatFourfold.Pham.Martinelli.wirtinger_coefficient
 #print axioms OMA.FermatFourfold.Pham.Martinelli.sum_wirtinger_eq_zero
+#print axioms OMA.FermatFourfold.Pham.Martinelli.regularizedCoefficient_smooth
+#print axioms OMA.FermatFourfold.Pham.Martinelli.regularized_wirtinger
+#print axioms OMA.FermatFourfold.Pham.Martinelli.regularized_sum_wirtinger
+#print axioms OMA.FermatFourfold.Pham.Martinelli.mass_integrable
+#print axioms OMA.FermatFourfold.Pham.Martinelli.mass_integral
+#print axioms OMA.FermatFourfold.Pham.Martinelli.normalizedDensity_dilation
+#print axioms OMA.FermatFourfold.Pham.Martinelli.integral_normalizedDensity_dilate
+#print axioms OMA.FermatFourfold.Pham.Martinelli.normalizedDensity_nonneg
+#print axioms OMA.FermatFourfold.Pham.Martinelli.normalizedDensity_integrable
+#print axioms OMA.FermatFourfold.Pham.Martinelli.integral_normalizedDensity
+#print axioms OMA.FermatFourfold.Pham.Martinelli.tendsto_normalizedDensity
+#print axioms OMA.FermatFourfold.Pham.Martinelli.tendsto_integral_wirtinger
+#print axioms OMA.FermatFourfold.Pham.Martinelli.norm_regularizedCoefficient_le
+#print axioms OMA.FermatFourfold.Pham.Martinelli.tendsto_regularizedCoefficient
+#print axioms OMA.FermatFourfold.Pham.Martinelli.tendsto_integral_regularizedCoefficient
+#print axioms OMA.FermatFourfold.Pham.Martinelli.integral_mul_wirtinger_eq_neg
+#print axioms OMA.FermatFourfold.Pham.Martinelli.integral_regularizedCoefficient_wirtinger
+#print axioms OMA.FermatFourfold.Pham.Martinelli.distributional_divergence
