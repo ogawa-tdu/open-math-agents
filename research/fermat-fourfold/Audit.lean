@@ -1,3 +1,18 @@
+import HodgeFermatPhamAnchorIntersection
+import HodgeFermatPhamUnimodularTests
+import HodgeFermatPhamIntersectionSigns
+import HodgeFermatIntegralIncidenceBound
+import HodgeFermatIntegralNinePlaneBound
+import HodgeFermatIntegralPlaneIndex
+import HodgeFermatIntegralPlaneQuotient
+import HodgeFermatIntegralIntersection
+import HodgeFermatIntegralIntersectionRelative
+import HodgeFermatIntegralPuncturedPlane
+import HodgeFermatIntegralHyperplaneSquare
+import HodgeFermatIntegralPlaneClasses
+import HodgeFermatIntegralPlaneSaturation
+import HodgeFermatIntegralKernelGenerators
+import HodgeFermatIntegralPlaneGenerator
 import HodgeFermatIntegralPeriodLattice
 import HodgeFermatIntegralAffineSpan
 import HodgeFermatIntegralAffineDetector
@@ -904,3 +919,80 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.FlagThom.flatThomWith
 #print axioms OMA.FermatFourfold.FlagThom.realConnectingIsoWith
 #print axioms OMA.FermatFourfold.LinePurity.chartHomologyIsoWith
+#print axioms OMA.FermatFourfold.Pham.integral_chern_square
+#print axioms OMA.FermatFourfold.Pham.integral_plane_square
+#print axioms OMA.FermatFourfold.Pham.integralStandardPlaneChain_rat
+#print axioms OMA.FermatFourfold.Pham.integralStandardPlaneChain_closed
+#print axioms OMA.FermatFourfold.Pham.integralToSupported_standardPlane
+#print axioms OMA.FermatFourfold.Pham.integralToSupported_planeClass
+#print axioms OMA.FermatFourfold.Pham.integralToOfficial_yangYu
+#print axioms OMA.FermatFourfold.Pham.integralYangYu_linearIndependent
+#print axioms OMA.FermatFourfold.Pham.integralYangYuSpan_le_periodKernel
+#print axioms OMA.FermatFourfold.Pham.integralYangYuSpan_finrank
+#print axioms OMA.FermatFourfold.Pham.integralToSupported_zero_iff_torsion
+#print axioms OMA.FermatFourfold.Pham.integral_period_zero_iff_multiple_in_plane_span
+#print axioms OMA.FermatFourfold.Pham.affineGriffithsPeriod_basis
+#print axioms OMA.FermatFourfold.Pham.phamCharacterPair_value
+#print axioms OMA.FermatFourfold.Pham.nonpivotMonomial_card
+#print axioms OMA.FermatFourfold.Pham.correctedAffineClass_zero_period
+#print axioms OMA.FermatFourfold.Pham.affine_kernel_expansion
+#print axioms OMA.FermatFourfold.Pham.affinePeriodKernelBasis_apply
+#print axioms OMA.FermatFourfold.Pham.affine_period_kernel_rank
+#print axioms OMA.FermatFourfold.Pham.integral_period_kernel_generators
+#print axioms OMA.FermatFourfold.Pham.integral_projective_plane_cyclic
+#print axioms OMA.FermatFourfold.Pham.integralStandardPlaneClass_generates
+#print axioms OMA.FermatFourfold.Pham.integral_plane_generator_sign
+#print axioms OMA.FermatFourfold.Pham.integralPlaneClass_generates
+#print axioms OMA.FermatFourfold.Pham.integral_kernel_iff_named_generators
+#print axioms OMA.FermatFourfold.PlaneLocalClass.integral_punctured_three_zero
+#print axioms OMA.FermatFourfold.PlaneLocalClass.integral_point_projection_surjective
+#print axioms OMA.Chern.integralCochain_eval
+#print axioms OMA.Chern.chernCochain_integral
+#print axioms OMA.Chern.integralCochain_closed
+#print axioms OMA.FermatFourfold.IntersectionComparison.away_excisionWith
+#print axioms OMA.FermatFourfold.IntersectionComparison.supported_restriction_isoWith
+#print axioms OMA.FermatFourfold.LinePurity.flatHomologyIsoWith
+#print axioms OMA.FermatFourfold.LinePurity.flatHomology_isZeroWith
+#print axioms OMA.FermatFourfold.LinePurity.punctured_isZeroWith
+#print axioms OMA.FermatFourfold.CubicLinePurity.removedLine_vanishingWith
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.puncturedPlaneIsoWith
+#print axioms OMA.FermatFourfold.StandardPlaneNormal.cubicPlaneRelativeIsoWith
+#print axioms OMA.FermatFourfold.StandardPlane.normalProjection_section
+#print axioms OMA.FermatFourfold.PlaneLocalClass.punctured_dominated_by_line
+#print axioms OMA.FermatFourfold.Pham.affinePeriodKernelBasis
+#print axioms OMA.FermatFourfold.Pham.integral_period_kernel_finitely_generated
+#print axioms OMA.FermatFourfold.Pham.integral_period_plane_quotient_finite
+#print axioms OMA.FermatFourfold.Pham.standardIntersection_integral
+#print axioms OMA.FermatFourfold.Pham.auxiliaryEvaluation_integral
+#print axioms OMA.FermatFourfold.StandardPlane.integral_normalProjection_section
+#print axioms OMA.FermatFourfold.StandardPlane.normal_section_lifts
+#print axioms OMA.FermatFourfold.Pham.integral_period_plane_quotient_torsion
+#print axioms OMA.FermatFourfold.Pham.integral_period_kernel_rank
+#print axioms OMA.FermatFourfold.Pham.integral_plane_span_eq_iff_corrected_cycles
+#print axioms OMA.FermatFourfold.Pham.nineIncidenceInverse_mul
+#print axioms OMA.FermatFourfold.Pham.mul_nineIncidenceInverse
+#print axioms OMA.FermatFourfold.Pham.nineIncidenceInverse_first
+#print axioms OMA.FermatFourfold.Pham.incidence_denominator_iff
+#print axioms OMA.FermatFourfold.Pham.auxiliaryIncidence_inverse
+#print axioms OMA.FermatFourfold.Pham.auxiliaryIncidence_inverse_first
+#print axioms OMA.FermatFourfold.Pham.nine_rationalized_in_plane_span
+#print axioms OMA.FermatFourfold.Pham.nine_rationalized_period_zero
+#print axioms OMA.FermatFourfold.Pham.incidence_cokernel_card
+#print axioms OMA.FermatFourfold.Pham.periodKernelEvaluation_cast
+#print axioms OMA.FermatFourfold.Pham.periodKernelEvaluation_injective
+#print axioms OMA.FermatFourfold.Pham.planeQuotientEvaluation_injective
+#print axioms OMA.FermatFourfold.Pham.rationalized_plane_index_dvd
+#print axioms OMA.FermatFourfold.Pham.dsBaseRow_eq_formula
+#print axioms OMA.FermatFourfold.Pham.dsRotatedRow_eq_formula
+#print axioms OMA.FermatFourfold.Pham.dsLocalSign
+#print axioms OMA.FermatFourfold.Pham.dsTranslatedRow
+#print axioms OMA.FermatFourfold.Pham.dsBaseRow
+#print axioms OMA.FermatFourfold.Pham.dsRotatedRow
+#print axioms OMA.FermatFourfold.Pham.mixedPhamIncidence_det
+#print axioms OMA.FermatFourfold.Pham.rationalized_planes_of_two_integral_pham_tests
+#print axioms OMA.FermatFourfold.Pham.dsOrderedChamber_rep
+#print axioms OMA.FermatFourfold.Pham.dsOrderedCycle_chain
+#print axioms OMA.FermatFourfold.Pham.dsChamber_avoids_first_pair
+#print axioms OMA.FermatFourfold.Pham.dsOrdered_intersection_zero
+#print axioms OMA.FermatFourfold.Pham.ds_anchor_zero_columns
+#print axioms OMA.FermatFourfold.Pham.ds_anchor_rows_agree

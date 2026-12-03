@@ -32,10 +32,13 @@ private theorem domMid : domain X R ⊆ mid X Q R := fun _ h => ⟨h.1,fun hh =>
 omit [TopologicalSpace E] in
 private theorem awayMid : away X Q ⊆ mid X Q R := fun _ h => ⟨h.1,fun hh => h.2 hh.1⟩
 
+universe u v
+variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{0} C]
+
 /-- Excision identifies the supported pair after removing the common part of
 the support and the residual locus. -/
-theorem away_excision (hQ : IsClosed Q) (hR : IsClosed R) (n : ℕ) :
-    IsIso ((Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) n).map
+theorem away_excisionWith (M : C) (hQ : IsClosed Q) (hR : IsClosed R) (n : ℕ) :
+    IsIso ((Hatcher.Relative.homologyFunctor M n).map
       (pairInclusion (Set.sdiff_subset : domain X R \ Q ⊆ domain X R) (awayMid X Q R)
         (domMid X Q R) (fun _ h => ⟨h.1.1,h.2⟩))) := by
   let g := pairInclusion (Set.sdiff_subset : domain X R \ Q ⊆ domain X R) (awayMid X Q R)
@@ -58,13 +61,19 @@ theorem away_excision (hQ : IsClosed Q) (hR : IsClosed R) (n : ℕ) :
     ext x
     exact ⟨fun ⟨z,hz⟩ => hz ▸ ⟨z.property.1.2,z.property.2⟩,
       fun h => ⟨⟨x.val,⟨x.property.1,h.1⟩,h.2⟩,rfl⟩⟩) (by
-    rw [hr₁,hr₂]; exact hcl) (ModuleCat.of ℚ ℚ)
+    rw [hr₁,hr₂]; exact hcl) M
   obtain ⟨e,he⟩ := he
   have hi : IsIso (HomologicalComplex.homologyMap
-      (SSetPair.chainComplexMap (TopPair.toSSetPair.map g) (ModuleCat.of ℚ ℚ)) n) := by
+      (SSetPair.chainComplexMap (TopPair.toSSetPair.map g) M) n) := by
     rw [← he]
     exact (e.toHomologyIso n).isIso_hom
   exact hi
+
+theorem away_excision (hQ : IsClosed Q) (hR : IsClosed R) (n : ℕ) :
+    IsIso ((Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) n).map
+      (pairInclusion (Set.sdiff_subset : domain X R \ Q ⊆ domain X R) (awayMid X Q R)
+        (domMid X Q R) (fun _ h => ⟨h.1.1,h.2⟩))) :=
+  away_excisionWith X Q R (ModuleCat.of ℚ ℚ) hQ hR n
 
 /-- If relative degree five along the omitted support vanishes, the map from
 the smaller supported pair is injective in degree four. -/
@@ -83,10 +92,37 @@ theorem supported_restriction_mono (hQ : IsClosed Q) (hR : IsClosed R)
     (domMid X Q R) (fun _ h => ⟨h.1.1,h.2⟩)
   let f := Hatcher.Relative.TopTriple.pairABToXB T
   let F := Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) 4
-  haveI : IsIso (F.map g) := away_excision X Q R hQ hR 4
-  haveI : Mono (F.map f) :=
+  have : IsIso (F.map g) := away_excision X Q R hQ hR 4
+  have : Mono (F.map f) :=
     ((Hatcher.Relative.tripleSequence_exact T (ModuleCat.of ℚ ℚ) 5 4 rfl).exact 2).mono_g (h₅.eq_of_src _ _)
   exact (show Mono (F.map (g ≫ f)) by rw [F.map_comp]; infer_instance)
+
+/-- Restriction is an isomorphism if both adjacent relative groups of the
+discarded intersection vanish. -/
+theorem supported_restriction_isoWith (M : C) (hQ : IsClosed Q) (hR : IsClosed R)
+    (h₄ : IsZero ((Hatcher.Relative.homologyFunctor M 4).obj
+      (TopPair.ofSubsets (X := TopCat.of E) (Set.sdiff_subset : mid X Q R ⊆ X))))
+    (h₅ : IsZero ((Hatcher.Relative.homologyFunctor M 5).obj
+      (TopPair.ofSubsets (X := TopCat.of E) (Set.sdiff_subset : mid X Q R ⊆ X)))) :
+    IsIso ((Hatcher.Relative.homologyFunctor M 4).map
+      (pairInclusion (Set.sdiff_subset : domain X R \ Q ⊆ domain X R) Set.sdiff_subset
+        Set.sdiff_subset (fun _ h => ⟨h.1.1,h.2⟩ : _ ⊆ away X Q))) := by
+  let T : Hatcher.Relative.TopTriple := ⟨TopCat.of X,TopCat.of (mid X Q R),TopCat.of (away X Q),
+    TopCat.ofHom (ContinuousMap.inclusion (awayMid X Q R)),
+    TopCat.ofHom (ContinuousMap.inclusion Set.sdiff_subset),IsEmbedding.inclusion (awayMid X Q R),
+    IsEmbedding.inclusion (Set.sdiff_subset : mid X Q R ⊆ X)⟩
+  let g : TopPair.ofSubsets (X := TopCat.of E) (Set.sdiff_subset : domain X R \ Q ⊆ domain X R) ⟶
+      Hatcher.Relative.TopTriple.pairAB.obj T := pairInclusion Set.sdiff_subset (awayMid X Q R)
+    (domMid X Q R) (fun _ h => ⟨h.1.1,h.2⟩)
+  let f := Hatcher.Relative.TopTriple.pairABToXB T
+  let F := Hatcher.Relative.homologyFunctor M 4
+  have : IsIso (F.map g) := away_excisionWith X Q R M hQ hR 4
+  have : Mono (F.map f) :=
+    ((Hatcher.Relative.tripleSequence_exact T M 5 4 rfl).exact 2).mono_g (h₅.eq_of_src _ _)
+  have : Epi (F.map f) :=
+    ((Hatcher.Relative.tripleSequence_exact T M 5 4 rfl).exact 3).epi_f (h₄.eq_of_tgt _ _)
+  have : IsIso (F.map f) := isIso_of_mono_of_epi _
+  exact (show IsIso (F.map (g ≫ f)) by rw [F.map_comp]; infer_instance)
 
 end
 end OMA.FermatFourfold.IntersectionComparison

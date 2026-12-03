@@ -18,6 +18,8 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology Hatcher.Relative Set
 noncomputable section
 
 private abbrev Two := Fin 2 → ℂ
+universe u v
+variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{0} C]
 private abbrev R := ModuleCat.of ℚ ℚ
 private abbrev F := homologyFunctor R 4
 private abbrev Mid := cubic \ removedLine
@@ -79,8 +81,8 @@ private theorem modelChart_mem (p : window) :
 
 /-- With the missing line deleted, the relative group for the full affine
 piece of the standard plane is one copy of the rational coefficient object. -/
-def puncturedPlaneIso :
-    F.obj (TopPair.ofSubsets (X := TopCat.of (HSpace 5)) away_subset_mid) ≅ R := by
+def puncturedPlaneIsoWith (M : C) :
+    (homologyFunctor M 4).obj (TopPair.ofSubsets (X := TopCat.of (HSpace 5)) away_subset_mid) ≅ M := by
   let A : Set Mid := (Subtype.val : Mid → HSpace 5) ⁻¹' Away
   let D := LinePurity.offSection Two 2
   have ha : A = (Subtype.val : Mid → HSpace 5) ⁻¹' plane.carrierᶜ := by
@@ -103,11 +105,14 @@ def puncturedPlaneIso :
   have he (p : window) : p.val ∈ A ↔ (modelChart p).val ∈ D := by
     rw [ha]
     exact (modelChart_mem p).not
-  let e := LinePurity.chartHomologyIso (ha ▸ hclosed.isOpen_compl.preimage continuous_subtype_val) ho hc
+  let e := LinePurity.chartHomologyIsoWith M (ha ▸ hclosed.isOpen_compl.preimage continuous_subtype_val) ho hc
     (show IsOpen D from isClosed_singleton.isOpen_compl.preimage continuous_snd)
     (sliceTarget_open.preimage separate.symm.continuous) ht modelChart he 4
-  exact F.mapIso (LinePurity.ambientPairIso away_subset_mid) ≪≫ e ≪≫
-    LinePurity.flatHomologyIso Two 2 3 3 rfl ≪≫ (Hatcher.Sphere.reducedHomology_sphere.{0} R 3).1.some
+  exact (homologyFunctor M 4).mapIso (LinePurity.ambientPairIso away_subset_mid) ≪≫ e ≪≫
+    LinePurity.flatHomologyIsoWith Two 2 M 3 3 rfl ≪≫ (Hatcher.Sphere.reducedHomology_sphere.{0} M 3).1.some
+
+def puncturedPlaneIso :
+    F.obj (TopPair.ofSubsets (X := TopCat.of (HSpace 5)) away_subset_mid) ≅ R := puncturedPlaneIsoWith R
 
 private def restoration : TopTriple where
   X := TopCat.of cubic
@@ -120,15 +125,19 @@ private def restoration : TopTriple where
 
 /-- The rational relative intersection space is one-dimensional also on the
 whole cubic. Degree four and five along the omitted line both vanish. -/
+def cubicPlaneRelativeIsoWith (M : C) :
+    (homologyFunctor M 4).obj (TopPair.ofSubsets (X := TopCat.of (HSpace 5))
+      (Set.sdiff_subset : cubic \ plane.carrier ⊆ cubic)) ≅ M := by
+  let g := (homologyFunctor M 4).map (TopTriple.pairABToXB restoration)
+  have h := tripleSequence_exact restoration M 5 4 rfl
+  haveI : Mono g := (h.exact 2).mono_g ((CubicLinePurity.removedLine_vanishingWith M 4 (by decide) (by decide)).eq_of_src _ _)
+  haveI : Epi g := (h.exact 3).epi_f ((CubicLinePurity.removedLine_vanishingWith M 3 (by decide) (by decide)).eq_of_tgt _ _)
+  haveI : IsIso g := isIso_of_mono_of_epi g
+  exact (asIso g).symm ≪≫ puncturedPlaneIsoWith M
+
 def cubicPlaneRelativeIso :
     F.obj (TopPair.ofSubsets (X := TopCat.of (HSpace 5))
-      (Set.sdiff_subset : cubic \ plane.carrier ⊆ cubic)) ≅ R := by
-  let g := F.map (TopTriple.pairABToXB restoration)
-  have h := tripleSequence_exact restoration R 5 4 rfl
-  haveI : Mono g := (h.exact 2).mono_g (CubicLinePurity.removedLine_degreeFive.eq_of_src _ _)
-  haveI : Epi g := (h.exact 3).epi_f (CubicLinePurity.removedLine_degreeFour.eq_of_tgt _ _)
-  haveI : IsIso g := isIso_of_mono_of_epi g
-  exact (asIso g).symm ≪≫ puncturedPlaneIso
+      (Set.sdiff_subset : cubic \ plane.carrier ⊆ cubic)) ≅ R := cubicPlaneRelativeIsoWith R
 
 theorem cubicPlaneRelative_finrank :
     Module.finrank ℚ (F.obj (TopPair.ofSubsets (X := TopCat.of (HSpace 5))

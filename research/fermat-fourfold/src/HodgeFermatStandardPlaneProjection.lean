@@ -121,22 +121,32 @@ theorem normalProjection_vertex_iff (x : projectionDomain) :
 def projectionIntersection : FourHomology projectionDomain →ₗ[ℚ] ℚ :=
   hyperplaneSquareDegree.comp (moveFourHomology normalProjection)
 
+/-- The transverse plane gives a global section of the normal projection. -/
+def normalSection : C(projectorPlane,projectionDomain) :=
+  (ContinuousMap.inclusion last_subset_projectionDomain).comp
+    ⟨(yangYuPlane 20).projectiveHomeomorph,(yangYuPlane 20).projectiveHomeomorph.continuous⟩
+
+theorem normalProjection_section : normalProjection.comp normalSection = ContinuousMap.id _ := by
+  let P := yangYuPlane 20
+  let f : C(projectorPlane,P.carrier) := ⟨P.projectiveHomeomorph,P.projectiveHomeomorph.continuous⟩
+  let j := ContinuousMap.inclusion last_subset_projectionDomain
+  ext x : 1
+  apply Subtype.ext
+  obtain ⟨w,hw,he⟩ := x.property
+  have hne : P.embedding w ≠ 0 := fun h => hw (P.embedding_injective (h.trans P.embedding.map_zero.symm))
+  have hp : projPt (P.embedding w) = (j (f x)).val := by
+    obtain rfl : x = ⟨projPt w,w,hw,rfl⟩ := Subtype.ext he.symm
+    exact (P.projectiveHomeomorph_rep w hw).symm
+  change (normalProjection (j (f x))).val = x.val
+  rw [normalProjection_rep _ _ hne hp,projectionVector_embedding,he]
+
 theorem projectionIntersection_last :
     projectionIntersection (includeFourHomology last_subset_projectionDomain
       (fourCycleClass _ (yangYuPlane 20).planeCycle)) = 1 := by
   let P := yangYuPlane 20
   let f : C(projectorPlane,P.carrier) := ⟨P.projectiveHomeomorph,P.projectiveHomeomorph.continuous⟩
   let j := ContinuousMap.inclusion last_subset_projectionDomain
-  have e : normalProjection.comp (j.comp f) = ContinuousMap.id _ := by
-    ext x : 1
-    apply Subtype.ext
-    obtain ⟨w,hw,he⟩ := x.property
-    have hne : P.embedding w ≠ 0 := fun h => hw (P.embedding_injective (h.trans P.embedding.map_zero.symm))
-    have hp : projPt (P.embedding w) = (j (f x)).val := by
-      obtain rfl : x = ⟨projPt w,w,hw,rfl⟩ := Subtype.ext he.symm
-      exact (P.projectiveHomeomorph_rep w hw).symm
-    change (normalProjection (j (f x))).val = x.val
-    rw [normalProjection_rep _ _ hne hp,projectionVector_embedding,he]
+  have e : normalProjection.comp (j.comp f) = ContinuousMap.id _ := normalProjection_section
   change hyperplaneSquareDegree (moveFourHomology normalProjection
     (includeFourHomology _ (moveFourHomology f (fourCycleClass _ OMA.SegreQuadratic.namedPlaneCycle)))) = 1
   rw [← moveFourHomology_inclusion]

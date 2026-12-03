@@ -69,20 +69,29 @@ private def excise (M : C) {Y : TopCat.{0}} {A W : Set Y} (h : Hatcher.Excision.
 
 /-- A positive-degree relative group in the flat model is the reduced homology
 of the linking sphere, in degree one lower. -/
-def flatHomologyIso (d j : ℕ) (hd : 2*k = d+1) :
-    (Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) (j+1)).obj (flatPair B k) ≅
-    (Hatcher.Reduced.homologyFunctor (ModuleCat.of ℚ ℚ) j).obj (TopCat.sphere.{0} d) := by
-  let R := ModuleCat.of ℚ ℚ
+def flatHomologyIsoWith (M : C) (d j : ℕ) (hd : 2*k = d+1) :
+    (Hatcher.Relative.homologyFunctor M (j+1)).obj (flatPair B k) ≅
+    (Hatcher.Reduced.homologyFunctor M j).obj (TopCat.sphere.{0} d) := by
+  let R := M
   let : ContractibleSpace (flatPair B k).fst := inferInstanceAs (ContractibleSpace (B × (Fin k → ℂ)))
   exact Hatcher.Relative.contractibleAmbientRelativeHomologyIso (flatPair B k) R (j+1) j rfl ≪≫
     Hatcher.Reduced.homologyIsoOfHomotopyEquiv
       ((offSectionHomeomorph B k).toHomotopyEquiv.trans
         ((forgetFactor _ B).trans (puncturedSphere k d hd))) R j
 
+def flatHomologyIso (d j : ℕ) (hd : 2*k = d+1) :
+    (Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) (j+1)).obj (flatPair B k) ≅
+    (Hatcher.Reduced.homologyFunctor (ModuleCat.of ℚ ℚ) j).obj (TopCat.sphere.{0} d) :=
+  flatHomologyIsoWith B k (ModuleCat.of ℚ ℚ) d j hd
+
+theorem flatHomology_isZeroWith (M : C) (d j : ℕ) (hd : 2*k = d+1) (hj : j ≠ d) :
+    IsZero ((Hatcher.Relative.homologyFunctor M (j+1)).obj (flatPair B k)) :=
+  ((Hatcher.Sphere.reducedHomology_sphere.{0} M d).2 j hj).of_iso
+    (flatHomologyIsoWith B k M d j hd)
+
 theorem flatHomology_isZero (d j : ℕ) (hd : 2*k = d+1) (hj : j ≠ d) :
     IsZero ((Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) (j+1)).obj (flatPair B k)) :=
-  ((Hatcher.Sphere.reducedHomology_sphere.{0} (ModuleCat.of ℚ ℚ) d).2 j hj).of_iso
-    (flatHomologyIso B k d j hd)
+  flatHomology_isZeroWith B k (ModuleCat.of ℚ ℚ) d j hd hj
 
 omit [ContractibleSpace B] in
 private theorem cover {W : Set (B × (Fin k → ℂ))} (hW : IsOpen W)
@@ -116,15 +125,20 @@ theorem flatLine_vanishing :
   ⟨flatHomology_isZero ℂ 3 5 3 rfl (by decide), flatHomology_isZero ℂ 3 5 4 rfl (by decide)⟩
 
 /-- The same vanishing calculation for a point in a coordinate neighborhood. -/
-theorem punctured_isZero (k d j : ℕ) (hd : 2*k = d+1) (hj : j ≠ d) :
-    IsZero ((Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) (j+1)).obj
+theorem punctured_isZeroWith (M : C) (k d j : ℕ) (hd : 2*k = d+1) (hj : j ≠ d) :
+    IsZero ((Hatcher.Relative.homologyFunctor M (j+1)).obj
       (TopPair.ofSubset (X := TopCat.of (Fin k → ℂ)) ({0}ᶜ : Set (Fin k → ℂ)))) := by
   let P := TopPair.ofSubset (X := TopCat.of (Fin k → ℂ)) ({0}ᶜ : Set (Fin k → ℂ))
-  let R := ModuleCat.of ℚ ℚ
+  let R := M
   let : ContractibleSpace P.fst := inferInstanceAs (ContractibleSpace (Fin k → ℂ))
   exact ((Hatcher.Sphere.reducedHomology_sphere.{0} R d).2 j hj).of_iso
     (Hatcher.Relative.contractibleAmbientRelativeHomologyIso P R (j+1) j rfl ≪≫
       Hatcher.Reduced.homologyIsoOfHomotopyEquiv (puncturedSphere k d hd) R j)
+
+theorem punctured_isZero (k d j : ℕ) (hd : 2*k = d+1) (hj : j ≠ d) :
+    IsZero ((Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) (j+1)).obj
+      (TopPair.ofSubset (X := TopCat.of (Fin k → ℂ)) ({0}ᶜ : Set (Fin k → ℂ)))) :=
+  punctured_isZeroWith (ModuleCat.of ℚ ℚ) k d j hd hj
 
 section Charts
 

@@ -177,6 +177,45 @@ private def homotopy : (ContinuousMap.inclusion (Set.sdiff_subset : punctured �
         fin_cases i <;> simp [deformation]
       _ = _ := hpad.symm
 
+/-- Shrinking the first coordinate stays in the punctured plane at every
+time, so its identity factors through the projective line up to homotopy. -/
+theorem punctured_dominated_by_line :
+    ∃ (f : C(punctured,points 1)) (g : C(points 1,punctured)),
+      (ContinuousMap.id punctured).Homotopic (g.comp f) := by
+  have away {a : Fin 3 → ℂ} (hn : (![a 1,a 2] : Fin 2 → ℂ) ≠ 0) :
+      projPt a ≠ vertex := by
+    intro h
+    have hv : (![1,0,0] : Fin 3 → ℂ) ≠ 0 := fun e => one_ne_zero (congrFun e 0)
+    obtain ⟨k,hk⟩ := scalar_multiple_of_projPt_eq hv h
+    apply hn
+    rw [hk]
+    ext i
+    fin_cases i <;> simp
+  have pad_away (x : points 1) : (pad x).val ∈ punctured := by
+    obtain ⟨u,hu,he⟩ := x.property
+    refine ⟨(pad x).property,?_⟩
+    rw [pad_rep x u hu he]
+    apply away
+    intro hz
+    apply hu
+    funext i
+    fin_cases i
+    · exact congrFun hz 0
+    · exact congrFun hz 1
+  have stays (t : unitInterval) (x : punctured) : (shrink (t,x)).val ∈ punctured := by
+    obtain ⟨u,hu,he⟩ := x.property.1
+    refine ⟨(shrink (t,x)).property,?_⟩
+    rw [shrink_rep t x u hu he]
+    exact away (tail_ne_zero u hu (he.symm ▸ x.property))
+  let g : C(points 1,punctured) := ⟨fun x => ⟨(pad x).val,pad_away x⟩,
+    (continuous_subtype_val.comp pad.continuous).subtype_mk _⟩
+  refine ⟨cut,g,⟨?_⟩⟩
+  exact {
+    toFun := fun p => ⟨(shrink p).val,stays p.1 p.2⟩
+    continuous_toFun := (continuous_subtype_val.comp shrink.continuous).subtype_mk _
+    map_zero_left := fun x => Subtype.ext (congrArg (fun p : projectorPlane => p.val) (homotopy.map_zero_left x))
+    map_one_left := fun x => Subtype.ext (congrArg (fun p : projectorPlane => p.val) (homotopy.map_one_left x)) }
+
 private theorem line_four_zero : Subsingleton (FourHomology (points 1)) := by
   let _ := projectiveCW 1
   have sparse (n : ℕ) : ¬ (Nonempty (RelCWComplex.cell (points 1) n) ∧
