@@ -15,7 +15,7 @@ private abbrev whole := (Set.univ : Set (skeleton 5))
 private def toChart : C(whole, lastChart) :=
   (skeletonToChart.comp smoothReweight).comp ⟨Subtype.val,continuous_subtype_val⟩
 
-private def fromChart : C(lastChart, whole) :=
+def fromChart : C(lastChart, whole) :=
   (⟨(Homeomorph.Set.univ _).symm,(Homeomorph.Set.univ _).symm.continuous⟩ : C(skeleton 5,whole)).comp
     ((retract 5).comp ⟨lastChartEquiv,lastChartEquiv.continuous⟩)
 
@@ -99,6 +99,13 @@ theorem smoothAffine_eq_affineCycleMap :
   simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Pi.basisFun_apply]
   rw [toBinary_single, signedChamberEquiv_single, smoothAffineClass_signed]
   rw [show asTuple (Infinity.binaryOf j) = j from rfl]
+
+/-- Retraction reads the signed top cycle of an arbitrary affine Pham combination. -/
+theorem retract_affineCycleMap (u : AffineModule) :
+    moveFourHomology fromChart (Infinity.affineCycleMap u) =
+      skeletonClass (signedChamberEquiv (fun b => u (asTuple b))) := by
+  rw [← smoothAffine_eq_affineCycleMap]
+  exact return_smoothAffineClass _
 
 theorem affineCycleMap_injective_of_difference (h : fourCycleClass _ differenceCycle ≠ 0) :
     Function.Injective Infinity.affineCycleMap := by

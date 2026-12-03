@@ -63,40 +63,48 @@ private def lowerEquiv : lower A ≃ₕ (Y × ℝ) where
     map_zero_left p := by ext <;> simp [slide]
     map_one_left p := by ext <;> simp [slide] }⟩
 
-private theorem lower_relative_zero (n : ℕ) : IsZero ((rel n).obj (TopTriple.pairXB.obj (filtration A))) := by
+universe u v
+variable {C : Type u} [Category.{v} C] [Abelian C] [CategoryTheory.Limits.HasCoproducts.{0} C]
+
+private theorem lower_relative_zero (M : C) (n : ℕ) : IsZero ((homologyFunctor M n).obj (TopTriple.pairXB.obj (filtration A))) := by
   let D := TopPair.diag.obj (TopCat.of (lower A))
   let P := singularPairFunctor.obj D
   have : IsIso D.map := by change IsIso (𝟙 _); infer_instance
   have : IsIso P.hom := by change IsIso (TopCat.toSSet.map D.map); infer_instance
-  have hz : IsZero ((rel n).obj D) := ((P.chainComplex coeff).acyclic_of_isZero (P.isZero_chainComplex coeff) n).isZero_homology
+  have hz : IsZero ((homologyFunctor M n).obj D) := ((P.chainComplex M).acyclic_of_isZero (P.isZero_chainComplex M) n).isZero_homology
   let f : D ⟶ TopTriple.pairXB.obj (filtration A) :=
     TopPair.ofHom (TopCat.ofHom (lowerEquiv A).toFun) (𝟙 _) (by ext; rfl)
-  have hf : IsIso ((rel n).map f) := by
+  have hf : IsIso ((homologyFunctor M n).map f) := by
     apply homologyMap_isIso_of_components
     · intro j
-      change IsIso (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) j).obj coeff).map (𝟙 _))
+      change IsIso (((AlgebraicTopology.singularHomologyFunctor C j).obj M).map (𝟙 _))
       infer_instance
     · intro j
-      exact (Hatcher.Singular.homologyIsoOfHomotopyEquiv (lowerEquiv A) coeff j).isIso_hom
+      exact (Hatcher.Singular.homologyIsoOfHomotopyEquiv (lowerEquiv A) M j).isIso_hom
   exact hz.of_iso (@asIso _ _ _ _ _ hf).symm
 
-def realConnectingIso (n : ℕ) : (rel (n+1)).obj (TopPair.ofSubset (X := TopCat.of (Y × ℝ)) (realOff A)) ≅
-    (rel n).obj (TopPair.ofSubsets (X := TopCat.of (Y × ℝ)) (lower_le A)) := by
+def realConnectingIsoWith (M : C) (n : ℕ) : (homologyFunctor M (n+1)).obj (TopPair.ofSubset (X := TopCat.of (Y × ℝ)) (realOff A)) ≅
+    (homologyFunctor M n).obj (TopPair.ofSubsets (X := TopCat.of (Y × ℝ)) (lower_le A)) := by
   let T := filtration A
-  let hS := tripleChainComplexShortComplex_shortExact T coeff
-  let d := tripleConnecting T coeff (n+1) n rfl
-  haveI : Mono d := hS.mono_δ (n+1) n (by simp) (lower_relative_zero A (n+1))
-  haveI : Epi d := hS.epi_δ (n+1) n (by simp) (lower_relative_zero A n)
+  let hS := tripleChainComplexShortComplex_shortExact T M
+  let d := tripleConnecting T M (n+1) n rfl
+  haveI : Mono d := hS.mono_δ (n+1) n (by simp) (lower_relative_zero A M (n+1))
+  haveI : Epi d := hS.epi_δ (n+1) n (by simp) (lower_relative_zero A M n)
   have hd : IsIso d := isIso_of_mono_of_epi d
   exact @asIso _ _ _ _ d hd
 
-theorem realShift_zero : IsZero ((rel 0).obj (TopPair.ofSubset (X := TopCat.of (Y × ℝ)) (realOff A))) := by
+theorem realShift_zeroWith (M : C) : IsZero ((homologyFunctor M 0).obj (TopPair.ofSubset (X := TopCat.of (Y × ℝ)) (realOff A))) := by
   let T := filtration A
-  let S := tripleChainComplexShortComplex T coeff
-  have : Epi S.g := (tripleChainComplexShortComplex_shortExact T coeff).epi_g
+  let S := tripleChainComplexShortComplex T M
+  have : Epi S.g := (tripleChainComplexShortComplex_shortExact T M).epi_g
   let g := HomologicalComplex.homologyMap S.g 0
   have h : Epi g := HomologicalComplex.epi_homologyMap_of_epi_of_not_rel S.g 0 (by simp)
-  exact @IsZero.of_epi _ _ _ _ _ g h (lower_relative_zero A 0)
+  exact @IsZero.of_epi _ _ _ _ _ g h (lower_relative_zero A M 0)
+
+abbrev realConnectingIso (n : ℕ) := realConnectingIsoWith A coeff n
+
+theorem realShift_zero : IsZero ((rel 0).obj (TopPair.ofSubset (X := TopCat.of (Y × ℝ)) (realOff A))) :=
+  realShift_zeroWith A coeff
 
 end
 end OMA.FermatFourfold.FlagThom

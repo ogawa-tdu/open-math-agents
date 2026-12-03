@@ -9,7 +9,7 @@ namespace OMA.ProjectiveDegreeFour
 
 open OMA.S_wp_hodge_conjecture OMA.HodgeFourCycles OMA.SegreGeometry OMA.SegreQuadratic
 open OMA.FermatFourfold OMA.ProjectorCells OMA.ProjectiveCW OMA.SegreAllDegrees
-open Topology
+open Topology CategoryTheory
 noncomputable section
 
 def padVector (u : Fin 3 → ℂ) (i : Fin 6) : ℂ :=
@@ -97,6 +97,30 @@ private theorem skeleton_subset : fourSkeleton ⊆ points 5 := by
   let _ := projectiveCW 5
   exact (CWComplex.skeleton (points 5) (4 : ℕ∞)).subset_complex
 
+private theorem skeleton_factor :
+    standardInclusion.comp restriction = ContinuousMap.inclusion skeleton_subset := by
+  ext t : 1
+  obtain ⟨u,hu,e⟩ := skeleton_vectors t.property
+  apply Subtype.ext
+  change padMatrix (cutMatrix t.val) = t.val
+  rw [← e,cut_pad]
+
+/-- The coordinate plane carries the whole fourth integral homology of projective five-space. -/
+theorem standardInclusion_integral_surjective : Function.Surjective
+    (HomologicalComplex.homologyMap (SkeletalSupport.chainMapZ standardInclusion) 4) := by
+  let _ := projectiveCW 5
+  intro x
+  obtain ⟨y,hy⟩ := (Hatcher.ClassicalCW.skeletonToSpaceHomologyStability (points 5) 4 4).1 le_rfl x
+  refine ⟨HomologicalComplex.homologyMap (SkeletalSupport.chainMapZ restriction) 4 y,?_⟩
+  let F := ((AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj IntegralSingular.Zcoeff) ⋙
+    HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) 4
+  change F.map (TopCat.ofHom standardInclusion) (F.map (TopCat.ofHom restriction) y) = x
+  refine (ConcreteCategory.congr_hom (F.map_comp (TopCat.ofHom restriction)
+    (TopCat.ofHom standardInclusion)) y).symm.trans ?_
+  change F.map (TopCat.ofHom (standardInclusion.comp restriction)) y = x
+  rw [skeleton_factor]
+  exact hy
+
 /-- The four-skeleton supports representatives for fourth homology, and its points
 factor through the standard coordinate inclusion. -/
 theorem standardInclusion_surjective : Function.Surjective (moveFourHomology standardInclusion) := by
@@ -107,13 +131,7 @@ theorem standardInclusion_surjective : Function.Surjective (moveFourHomology sta
   obtain ⟨y,hy⟩ := (mem_supportedRepresentatives_iff_class_in_range skeleton_subset c).mp h
   refine ⟨moveFourHomology restriction y, ?_⟩
   rw [moveFourHomology_comp]
-  have he : standardInclusion.comp restriction = ContinuousMap.inclusion skeleton_subset := by
-    ext t : 1
-    obtain ⟨u,hu,e⟩ := skeleton_vectors t.property
-    apply Subtype.ext
-    change padMatrix (cutMatrix t.val) = t.val
-    rw [← e,cut_pad]
-  rw [he]
+  rw [skeleton_factor]
   exact (moveFourHomology_inclusion skeleton_subset y).trans hy
 
 private def cellsFour := cellIndices 5 4

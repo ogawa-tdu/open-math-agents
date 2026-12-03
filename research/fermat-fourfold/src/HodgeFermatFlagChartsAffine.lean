@@ -132,11 +132,14 @@ private def chart (j k : ℕ) : source j k ≃ₜ target j k := by
 theorem offSplit_open (j k : ℕ) : IsOpen (offSplit j k) :=
   isClosed_singleton.isOpen_compl.preimage (continuous_snd.comp continuous_subtype_val)
 
-def splitFlatIso (j k n : ℕ) :
-    (Hatcher.Relative.homologyFunctor coeff n).obj (TopPair.ofSubset (X := TopCat.of (Split j k)) (offSplit j k)) ≅
-    (Hatcher.Relative.homologyFunctor coeff n).obj (LinePurity.flatPair (Fibre j) k) := by
+universe u v
+variable {C : Type u} [Category.{v} C] [Abelian C] [CategoryTheory.Limits.HasCoproducts.{0} C]
+
+def splitFlatIsoWith (M : C) (j k n : ℕ) :
+    (Hatcher.Relative.homologyFunctor M n).obj (TopPair.ofSubset (X := TopCat.of (Split j k)) (offSplit j k)) ≅
+    (Hatcher.Relative.homologyFunctor M n).obj (LinePurity.flatPair (Fibre j) k) := by
   have hz : normalOK (0 : Vec k) := by simp [normalOK,mass]
-  apply LinePurity.chartHomologyIso (offSplit_open j k)
+  apply LinePurity.chartHomologyIsoWith M (offSplit_open j k)
     (normalOK_open.preimage (continuous_snd.comp continuous_subtype_val)) _
     (isClosed_singleton.isOpen_compl.preimage continuous_snd)
     (normalOK_open.preimage continuous_snd) _ (chart j k) (fun _ => Iff.rfl) n
@@ -148,6 +151,8 @@ def splitFlatIso (j k n : ℕ) :
     have e : p.2 = 0 := by simpa [LinePurity.offSection] using hp
     change normalOK p.2
     rwa [e]
+
+abbrev splitFlatIso (j k n : ℕ) := splitFlatIsoWith coeff j k n
 
 end
 end OMA.FermatFourfold.Pham.Flag

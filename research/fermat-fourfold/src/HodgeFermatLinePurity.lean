@@ -59,10 +59,13 @@ private def offSectionHomeomorph :
 
 variable [ContractibleSpace B]
 
-private def excise {Y : TopCat.{0}} {A W : Set Y} (h : Hatcher.Excision.CoverCondition A W)
+universe u v
+variable {C : Type u} [Category.{v} C] [Abelian C] [CategoryTheory.Limits.HasCoproducts.{0} C]
+
+private def excise (M : C) {Y : TopCat.{0}} {A W : Set Y} (h : Hatcher.Excision.CoverCondition A W)
     (n : ℕ) := @asIso _ _ _ _
-      ((Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) n).map (Hatcher.Excision.coverPairHom h))
-      (Hatcher.Excision.coverHomologyMap_isIso h (ModuleCat.of ℚ ℚ) n)
+      ((Hatcher.Relative.homologyFunctor M n).map (Hatcher.Excision.coverPairHom h))
+      (Hatcher.Excision.coverHomologyMap_isIso h M n)
 
 /-- A positive-degree relative group in the flat model is the reduced homology
 of the linking sphere, in degree one lower. -/
@@ -103,7 +106,7 @@ theorem flatNeighborhood_isZero {W : Set (B × (Fin k → ℂ))} (hW : IsOpen W)
         (Set.inter_subset_right : offSection B k ∩ W ⊆ W)))
         (Topology.IsEmbedding.inclusion (Set.inter_subset_right : offSection B k ∩ W ⊆ W)))) := by
   exact (flatHomology_isZero B k d j hd hj).of_iso
-    (excise (cover B k hW hzero) (j+1))
+    (excise (ModuleCat.of ℚ ℚ) (cover B k hW hzero) (j+1))
 
 /-- A complex line in a complex fourfold has flat normal complex dimension
 three, so the two obstruction groups in the triple sequence vanish. -/
@@ -153,6 +156,18 @@ private theorem chartCover {A W : Set Y} (hA : IsOpen A) (hW : IsOpen W) (hc : A
 
 /-- Excision in the two ambient spaces and the chart identify their
 relative homology groups, in every degree. -/
+def chartHomologyIsoWith (M : C) {A W : Set Y} {D V : Set Z}
+    (hA : IsOpen A) (hW : IsOpen W) (hc : Aᶜ ⊆ W)
+    (hD : IsOpen D) (hV : IsOpen V) (ht : Dᶜ ⊆ V)
+    (e : W ≃ₜ V) (he : ∀ w : W, w.val ∈ A ↔ (e w).val ∈ D) (n : ℕ) :
+    (Hatcher.Relative.homologyFunctor M n).obj
+        (TopPair.ofSubset (X := TopCat.of Y) A) ≅
+      (Hatcher.Relative.homologyFunctor M n).obj
+        (TopPair.ofSubset (X := TopCat.of Z) D) :=
+  (excise M (chartCover hA hW hc) n).symm ≪≫
+  (Hatcher.Relative.homologyFunctor M n).mapIso (chartPairIso e he) ≪≫
+  excise M (chartCover hD hV ht) n
+
 def chartHomologyIso {A W : Set Y} {D V : Set Z}
     (hA : IsOpen A) (hW : IsOpen W) (hc : Aᶜ ⊆ W)
     (hD : IsOpen D) (hV : IsOpen V) (ht : Dᶜ ⊆ V)
@@ -161,9 +176,7 @@ def chartHomologyIso {A W : Set Y} {D V : Set Z}
         (TopPair.ofSubset (X := TopCat.of Y) A) ≅
       (Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) n).obj
         (TopPair.ofSubset (X := TopCat.of Z) D) :=
-  (excise (chartCover hA hW hc) n).symm ≪≫
-  (Hatcher.Relative.homologyFunctor (ModuleCat.of ℚ ℚ) n).mapIso (chartPairIso e he) ≪≫
-  excise (chartCover hD hV ht) n
+  chartHomologyIsoWith (ModuleCat.of ℚ ℚ) hA hW hc hD hV ht e he n
 
 /-- Reinterpret an inclusion of subsets as the subset in the larger carrier. -/
 def ambientPairIso {A X : Set Y} (h : A ⊆ X) :

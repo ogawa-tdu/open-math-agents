@@ -161,6 +161,29 @@ def signedChamberEquiv : (BinaryLabel → ℚ) ≃ₗ[ℚ] TopCycles :=
   change synthesis _ = _
   simp [synthesis, LinearMap.sum_apply, Pi.single_apply, ite_smul]
 
+/-- The outer corners read off the signed chamber coordinates up to a unit sign. -/
+theorem signedChamberEquiv_coordinates_integral (w : BinaryLabel → ℚ)
+    (h : ∀ a : Label, ∃ n : ℤ, (signedChamberEquiv w).val a = n) (b : BinaryLabel) :
+    ∃ n : ℤ, w b = n := by
+  obtain ⟨n,hn⟩ := h (corner b)
+  have hc := synthesis_corner w b
+  change (signedChamberEquiv w).val (corner b) = w b * sign b at hc
+  have signs (s : Finset (Fin 5)) :
+      (∏ i ∈ s, outerSign (b i)) = 1 ∨ (∏ i ∈ s, outerSign (b i)) = -1 := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | insert i s hi ih =>
+      rw [Finset.prod_insert hi]
+      have hsign : outerSign (b i) = 1 ∨ outerSign (b i) = -1 := by
+        generalize b i = u
+        fin_cases u <;> decide
+      rcases hsign with hp | hp <;> rcases ih with ht | ht <;> simp [hp,ht]
+  rcases signs Finset.univ with h₁ | h₁
+  · exact ⟨n,by simpa only [(show sign b = 1 from h₁),mul_one] using hc.symm.trans hn⟩
+  · refine ⟨-n,?_⟩
+    rw [hn,(show sign b = -1 from h₁),mul_neg_one] at hc
+    simpa using (congrArg Neg.neg hc).symm
+
 theorem topCycles_finrank : Module.finrank ℚ TopCycles = 32 := by
   rw [← signedChamberEquiv.finrank_eq]
   simp [BinaryLabel]

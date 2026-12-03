@@ -143,16 +143,19 @@ private theorem split_off (j k : ℕ) (h : j+k=5) (x : pivotWindow j k h) :
       exact hn (funext hz)
     exact ⟨x.val.property.1,_,tail_image j k h i,(hi i).mp hi'⟩
 
-def relativeFlatIso (j k : ℕ) (h : j+k=5) (n : ℕ) :
-    (Hatcher.Relative.homologyFunctor coeff n).obj
+universe u v
+variable {C : Type u} [Category.{v} C] [Abelian C] [CategoryTheory.Limits.HasCoproducts.{0} C]
+
+def relativeFlatIsoWith (M : C) (j k : ℕ) (h : j+k=5) (n : ℕ) :
+    (Hatcher.Relative.homologyFunctor M n).obj
       (TopPair.ofSubsets (X := TopCat.of (HSpace 5)) (step j)) ≅
-    (Hatcher.Relative.homologyFunctor coeff n).obj (LinePurity.flatPair (Fibre j) k) := by
-  let F := Hatcher.Relative.homologyFunctor coeff n
+    (Hatcher.Relative.homologyFunctor M n).obj (LinePurity.flatPair (Fibre j) k) := by
+  let F := Hatcher.Relative.homologyFunctor M n
   let c := splitChart j k h
   let e := c.trans (Homeomorph.Set.univ (Split j k)).symm
   refine F.mapIso (LinePurity.ambientPairIso (step j)) ≪≫
-    LinePurity.chartHomologyIso (tail_open j) ?_ ?_ (offSplit_open j k) isOpen_univ
-      (Set.subset_univ _) e (split_off j k h) n ≪≫ splitFlatIso j k n
+    LinePurity.chartHomologyIsoWith M (tail_open j) ?_ ?_ (offSplit_open j k) isOpen_univ
+      (Set.subset_univ _) e (split_off j k h) n ≪≫ splitFlatIsoWith M j k n
   · exact isClosed_singleton.isOpen_compl.preimage ((continuous_apply _).comp continuous_subtype_val)
   · intro x hx
     obtain ⟨hc,a,ha,hd⟩ := x.property
@@ -160,6 +163,8 @@ def relativeFlatIso (j k : ℕ) (h : j+k=5) (n : ℕ) :
     · change x.val (pivot j k h,pivot j k h) ≠ 0
       rwa [← (show a = pivot j k h from Fin.ext e)]
     · exact (hx ⟨hc,a,by omega,hd⟩).elim
+
+abbrev relativeFlatIso (j k : ℕ) (h : j+k=5) (n : ℕ) := relativeFlatIsoWith coeff j k h n
 
 end
 end OMA.FermatFourfold.Pham.Flag

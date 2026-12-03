@@ -14,7 +14,7 @@ noncomputable section
 private def pinnedMap : TopCat.of (Weights 5) ⟶ TopCat.of (StandardSimplex 4) :=
   TopCat.ofHom ⟨pinnedSimplexHomeomorph 4,(pinnedSimplexHomeomorph 4).continuous⟩
 
-private def toOrderedDouble : doubleChamber 5 ⟶ doubleSimplex 4 :=
+def toOrderedDouble : doubleChamber 5 ⟶ doubleSimplex 4 :=
   pushout.desc (pinnedMap ≫ doubleSimplexFirstInclusion 4) (pinnedMap ≫ doubleSimplexSecondInclusion 4) (by
     ext t
     obtain ⟨i, hi⟩ := t.property
@@ -23,14 +23,14 @@ private def toOrderedDouble : doubleChamber 5 ⟶ doubleSimplex 4 :=
     exact ConcreteCategory.congr_hom (pushout.condition (f := standardSimplexBoundaryInclusion 4)
       (g := standardSimplexBoundaryInclusion 4)) ⟨pinnedSimplexHomeomorph 4 t.val,hm⟩)
 
-private theorem push_first : toOrderedDouble.hom.comp (firstCopy 5) =
+theorem push_first : toOrderedDouble.hom.comp (firstCopy 5) =
     (doubleSimplexFirstInclusion 4).hom.comp pinnedMap.hom := by
   ext t : 1
   have h : pushout.inl (boundaryInclusion 5) (boundaryInclusion 5) ≫ toOrderedDouble =
       pinnedMap ≫ doubleSimplexFirstInclusion 4 := by apply pushout.inl_desc
   exact ConcreteCategory.congr_hom h t
 
-private theorem push_second : toOrderedDouble.hom.comp (secondCopy 5) =
+theorem push_second : toOrderedDouble.hom.comp (secondCopy 5) =
     (doubleSimplexSecondInclusion 4).hom.comp pinnedMap.hom := by
   ext t : 1
   have h : pushout.inr (boundaryInclusion 5) (boundaryInclusion 5) ≫ toOrderedDouble =

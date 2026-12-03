@@ -1,6 +1,6 @@
 import HodgeFermatFlagThom
 
-/-! # Rational Thom isomorphism for trivial complex normal bundles -/
+/-! # Thom isomorphism for trivial complex normal bundles -/
 
 namespace OMA.FermatFourfold.FlagThom
 
@@ -57,34 +57,37 @@ private def splitPair (d : ℕ) : realPair B (d+1) ≅
     TopPair.ofSubset (X := TopCat.of ((B × (Fin d → ℝ)) × ℝ)) (realOff (off B d)) :=
   pairIso (split B d) (split_off B d)
 
-private def baseIso (n : ℕ) : (rel n).obj (realPair B 0) ≅ (standard B).homology n := by
+universe u v
+variable {C : Type u} [Category.{v} C] [Abelian C] [CategoryTheory.Limits.HasCoproducts.{0} C]
+
+private def baseIso (M : C) (n : ℕ) : (homologyFunctor M n).obj (realPair B 0) ≅ ((sing B).chainComplex M).homology n := by
   let P := singularPairFunctor.obj (realPair B 0)
   have h : ¬ P.left.Nonempty := by
     rintro ⟨x⟩
     let z := (TopCat.toSSetObjEquiv _ _ x) default
     exact z.property (Subsingleton.elim _ _)
   letI : P.left.HasDimensionLT 0 := P.left.notNonempty_iff_hasDimensionLT_zero.mp h
-  have : IsIso (P.chainComplexπ coeff) := inferInstance
-  let e := (HomologicalComplex.homologyFunctor (ModuleCat ℚ) (ComplexShape.down ℕ) n).mapIso (asIso (P.chainComplexπ coeff))
-  exact e.symm ≪≫ Hatcher.Singular.homologyIsoOfHomotopyEquiv (Homeomorph.prodUnique B (Fin 0 → ℝ)).toHomotopyEquiv coeff n
+  have : IsIso (P.chainComplexπ M) := inferInstance
+  let e := (HomologicalComplex.homologyFunctor C (ComplexShape.down ℕ) n).mapIso (asIso (P.chainComplexπ M))
+  exact e.symm ≪≫ Hatcher.Singular.homologyIsoOfHomotopyEquiv (Homeomorph.prodUnique B (Fin 0 → ℝ)).toHomotopyEquiv M n
 
-private def shiftMany (d n : ℕ) : (rel (n+d)).obj (realPair B d) ≅ (standard B).homology n := by
+private def shiftMany (M : C) (d n : ℕ) : (homologyFunctor M (n+d)).obj (realPair B d) ≅ ((sing B).chainComplex M).homology n := by
   induction d with
-  | zero => exact baseIso B n
+  | zero => exact baseIso B M n
   | succ d ih =>
-    exact (rel (n+d+1)).mapIso (splitPair B d) ≪≫
-      realShift (off B d) (isClosed_singleton.isOpen_compl.preimage continuous_snd) (n+d) ≪≫ ih
+    exact (homologyFunctor M (n+d+1)).mapIso (splitPair B d) ≪≫
+      realShiftWith (off B d) M (isClosed_singleton.isOpen_compl.preimage continuous_snd) (n+d) ≪≫ ih
 
-private theorem below (d n : ℕ) (h : n < d) : IsZero ((rel n).obj (realPair B d)) := by
+private theorem below (M : C) (d n : ℕ) (h : n < d) : IsZero ((homologyFunctor M n).obj (realPair B d)) := by
   induction d generalizing n with
   | zero => omega
   | succ d ih =>
-    apply IsZero.of_iso _ ((rel n).mapIso (splitPair B d))
+    apply IsZero.of_iso _ ((homologyFunctor M n).mapIso (splitPair B d))
     cases n with
-    | zero => exact realShift_zero (off B d)
+    | zero => exact realShift_zeroWith (off B d) M
     | succ n =>
       exact (ih n (by omega)).of_iso
-        (realShift (off B d) (isClosed_singleton.isOpen_compl.preimage continuous_snd) n)
+        (realShiftWith (off B d) M (isClosed_singleton.isOpen_compl.preimage continuous_snd) n)
 
 private def realify (k : ℕ) : (Fin k → ℂ) ≃L[ℝ] (Fin (2*k) → ℝ) :=
   (Module.finBasisOfFinrankEq ℝ (Fin k → ℂ) (n := 2*k)
@@ -95,13 +98,18 @@ private def flatPairIso (k : ℕ) : LinePurity.flatPair B k ≅ realPair B (2*k)
     change p.2 ≠ 0 ↔ realify k p.2 ≠ 0
     rw [map_ne_zero_iff _ (realify k).injective]
 
-/-- Relative rational homology of a trivial complex `k`-plane bundle in its shifted degrees. -/
-def flatThom (k n : ℕ) : (rel (n+2*k)).obj (LinePurity.flatPair B k) ≅ (standard B).homology n :=
-  (rel _).mapIso (flatPairIso B k) ≪≫ shiftMany B (2*k) n
+/-- Relative homology of a trivial complex `k`-plane bundle in its shifted degrees. -/
+def flatThomWith (M : C) (k n : ℕ) : (homologyFunctor M (n+2*k)).obj (LinePurity.flatPair B k) ≅ ((sing B).chainComplex M).homology n :=
+  (homologyFunctor M _).mapIso (flatPairIso B k) ≪≫ shiftMany B M (2*k) n
 
 /-- Relative homology vanishes strictly below twice the complex normal rank. -/
+theorem flatThomBelowWith (M : C) (k n : ℕ) (h : n < 2*k) : IsZero ((homologyFunctor M n).obj (LinePurity.flatPair B k)) :=
+  (below B M (2*k) n h).of_iso ((homologyFunctor M n).mapIso (flatPairIso B k))
+
+abbrev flatThom (k n : ℕ) := flatThomWith B coeff k n
+
 theorem flatThomBelow (k n : ℕ) (h : n < 2*k) : IsZero ((rel n).obj (LinePurity.flatPair B k)) :=
-  (below B (2*k) n h).of_iso ((rel n).mapIso (flatPairIso B k))
+  flatThomBelowWith B coeff k n h
 
 end
 end OMA.FermatFourfold.FlagThom

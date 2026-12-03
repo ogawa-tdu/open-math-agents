@@ -20,7 +20,7 @@ def AtMostOne (V : ModuleCat ℚ) := Module.Finite ℚ V ∧ Module.finrank ℚ 
 theorem atMostOne_iso {V W : ModuleCat ℚ} (e : V ≅ W) (hw : AtMostOne W) : AtMostOne V :=
   ⟨let _ := hw.1; e.toLinearEquiv.symm.finiteDimensional,e.toLinearEquiv.finrank_eq.le.trans hw.2⟩
 
-private def triple {Z : Type} [TopologicalSpace Z] {B A X : Set Z} (i : B ⊆ A) (j : A ⊆ X) :
+def subsetsTriple {Z : Type} [TopologicalSpace Z] {B A X : Set Z} (i : B ⊆ A) (j : A ⊆ X) :
     TopTriple where
   X := TopCat.of X
   A := TopCat.of A
@@ -33,7 +33,7 @@ private def triple {Z : Type} [TopologicalSpace Z] {B A X : Set Z} (i : B ⊆ A)
 private theorem atMostOne_of_left_zero {Z : Type} [TopologicalSpace Z] {B A X : Set Z}
     (i : B ⊆ A) (j : A ⊆ X) (hl : IsZero (relFour i)) (hr : AtMostOne (relFour j)) :
     AtMostOne (relFour (i.trans j)) := by
-  let T := triple i j
+  let T := subsetsTriple i j
   let S := tripleSequence T coeff 4 3 rfl
   let f : relFour (i.trans j) ⟶ relFour j := S.map' 1 2
   have hex := tripleSequence_exact T coeff 4 3 rfl
@@ -45,7 +45,7 @@ private theorem atMostOne_of_left_zero {Z : Type} [TopologicalSpace Z] {B A X : 
 private theorem atMostOne_of_right_zero {Z : Type} [TopologicalSpace Z] {B A X : Set Z}
     (i : B ⊆ A) (j : A ⊆ X) (hl : AtMostOne (relFour i)) (hr : IsZero (relFour j)) :
     AtMostOne (relFour (i.trans j)) := by
-  let T := triple i j
+  let T := subsetsTriple i j
   let S := tripleSequence T coeff 4 3 rfl
   let f : relFour i ⟶ relFour (i.trans j) := S.map' 0 1
   have hex := tripleSequence_exact T coeff 4 3 rfl

@@ -1,3 +1,27 @@
+import HodgeFermatIntegralPeriodLattice
+import HodgeFermatIntegralAffineSpan
+import HodgeFermatIntegralAffineDetector
+import HodgeFermatIntegralAffineRepresentatives
+import HodgeFermatIntegralCompactification
+import HodgeFermatIntegralPhamPeriods
+import HodgeFermatIntegralPlaneDegree
+import HodgeFermatIntegralAffine
+import HodgeFermatFlagFibres
+import HodgeProjectiveDegreeFour
+import HodgeFermatJoinAffineClasses
+import HodgeFermatJoinDoubleComparison
+import HodgeFermatJoinExcision
+import HodgeFermatIntegralCoproduct
+import HodgeFermatLinePurity
+import HodgeFermatFlagThomShift
+import HodgeFermatFlagThom
+import HodgeFermatFlagThomComplex
+import HodgeFermatFlagChartsAffine
+import HodgeFermatFlagCharts
+import HodgeFermatFlagSequence
+import HodgeFermatIntegralInfinity
+import HodgeFermatIntegralPhamCycles
+import HodgeFermatIntegralNaturality
 import HodgeFermatPeriodCoordinates
 import HodgeFermatGriffithsCharacter
 import HodgeFermatResidueTranslates
@@ -767,7 +791,6 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_overlap
 #print axioms OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_pure
 #print axioms OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_derivative
-#print axioms OMA.FermatFourfold.Eigenperiod.rotate_offDiagonal
 #print axioms OMA.FermatFourfold.Eigenperiod.project_descend_orbit
 #print axioms OMA.FermatFourfold.Pham.orbitPeriod_rank_lower
 #print axioms OMA.FermatFourfold.Pham.diagonal_eq_plane_span_of_residue
@@ -808,3 +831,76 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.eisenstein_value_injective
 #print axioms OMA.FermatFourfold.Pham.residue_coordinate_formula
 #print axioms OMA.FermatFourfold.Pham.residue_range
+#print axioms OMA.FermatFourfold.LinePurity.flatHomology_isZero
+#print axioms OMA.FermatFourfold.LinePurity.flatNeighborhood_isZero
+#print axioms OMA.FermatFourfold.LinePurity.flatLine_vanishing
+#print axioms OMA.FermatFourfold.LinePurity.punctured_isZero
+#print axioms OMA.FermatFourfold.FlagThom.lower_le
+#print axioms OMA.FermatFourfold.FlagThom.realOff_open
+#print axioms OMA.FermatFourfold.FlagThom.lower_open
+#print axioms OMA.FermatFourfold.FlagThom.realShift_zeroWith
+#print axioms OMA.FermatFourfold.FlagThom.realShift_zero
+#print axioms OMA.FermatFourfold.FlagThom.flatThomBelowWith
+#print axioms OMA.FermatFourfold.Pham.Flag.grouping_normal
+#print axioms OMA.FermatFourfold.Pham.Flag.offSplit_open
+#print axioms OMA.FermatFourfold.Pham.Flag.step
+#print axioms OMA.FermatFourfold.Pham.Flag.lastChart_iff_diag
+#print axioms OMA.FermatFourfold.Pham.Flag.atMostOne_iso
+#print axioms OMA.FermatFourfold.Pham.Flag.relative_four_flag_bound
+#print axioms OMA.FermatFourfold.Pham.Flag.integral_infinity_cyclic
+#print axioms OMA.FermatFourfold.Pham.rat_integralTranslatedChain
+#print axioms OMA.FermatFourfold.Pham.integralTranslatedChain_closed
+#print axioms OMA.FermatFourfold.Pham.integralToSupported_classIn
+#print axioms OMA.FermatFourfold.Pham.integralToOfficial_translated
+#print axioms OMA.FermatFourfold.Pham.integralToSupported_affineTranslated
+#print axioms OMA.FermatFourfold.Pham.integralToOfficial_pham
+#print axioms OMA.FermatFourfold.Pham.translatedSpan_le_integralImage
+#print axioms OMA.FermatFourfold.Pham.singularIntegralCycle_i
+#print axioms OMA.FermatFourfold.Pham.singularIntegralCycle_class
+#print axioms OMA.FermatFourfold.Pham.integralToSupported_cycle
+#print axioms OMA.FermatFourfold.Pham.integralToSupported_natural
+#print axioms OMA.IntegralSingular.integerCoproductIso
+#print axioms OMA.FermatFourfold.AffineSkeleton.punctureRelativeIso
+#print axioms OMA.FermatFourfold.AffineSkeleton.toOrderedDouble
+#print axioms OMA.FermatFourfold.AffineSkeleton.push_first
+#print axioms OMA.FermatFourfold.AffineSkeleton.push_second
+#print axioms OMA.FermatFourfold.AffineSkeleton.retract_affineCycleMap
+#print axioms OMA.ProjectiveDegreeFour.standardInclusion_integral_surjective
+#print axioms OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.reduced_skeleton_isZeroWith
+#print axioms OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreFour_two_zeroWith
+#print axioms OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreThree_zero_equivWith
+#print axioms OMA.FermatFourfold.AffineSkeleton.affineIntegralEquiv
+#print axioms OMA.FermatFourfold.AffineSkeleton.affine_integral_rank
+#print axioms OMA.FermatFourfold.Pham.integral_plane_ambient_surjective
+#print axioms OMA.FermatFourfold.Pham.integral_ambient_lift_on_plane
+#print axioms OMA.FermatFourfold.Pham.period_push_from_plane
+#print axioms OMA.FermatFourfold.Pham.integral_ambient_period_zero_lift
+#print axioms OMA.FermatFourfold.Pham.integralPhamSpan
+#print axioms OMA.FermatFourfold.Pham.translatedClass_mem_integralPhamSpan
+#print axioms OMA.FermatFourfold.Pham.integralPhamPair_mem
+#print axioms OMA.FermatFourfold.Pham.integralPhamPair_period
+#print axioms OMA.FermatFourfold.Pham.monomialValue_integral
+#print axioms OMA.FermatFourfold.Pham.period_mem_integralPhamSpan_image_iff
+#print axioms OMA.FermatFourfold.Pham.integral_affine_natural
+#print axioms OMA.FermatFourfold.Pham.integral_degree_zero_iff_affine
+#print axioms OMA.FermatFourfold.Pham.integral_affine_plane_decomposition
+#print axioms OMA.FermatFourfold.AffineSkeleton.HasIntegralRepresentative.move
+#print axioms OMA.FermatFourfold.AffineSkeleton.integralToSupported_representative
+#print axioms OMA.FermatFourfold.AffineSkeleton.integralToSupported_affine_injective
+#print axioms OMA.FermatFourfold.AffineSkeleton.folded_double_bounds
+#print axioms OMA.FermatFourfold.AffineSkeleton.integral_skeleton_coefficient
+#print axioms OMA.FermatFourfold.AffineSkeleton.integral_affine_coefficients
+#print axioms OMA.FermatFourfold.AffineSkeleton.integralAffinePhamBasis
+#print axioms OMA.FermatFourfold.AffineSkeleton.integralAffinePhamBasis_apply
+#print axioms OMA.FermatFourfold.Pham.integral_affine_image_in_pham
+#print axioms OMA.FermatFourfold.Pham.integralGriffithsPeriod
+#print axioms OMA.FermatFourfold.Pham.integral_period_pair
+#print axioms OMA.FermatFourfold.Pham.integral_period_image_iff
+#print axioms OMA.FermatFourfold.Pham.integral_minimum_period
+#print axioms OMA.FermatFourfold.Pham.Join.signedChamberEquiv_coordinates_integral
+#print axioms OMA.FermatFourfold.Pham.Flag.relativeFlatIsoWith
+#print axioms OMA.FermatFourfold.Pham.Flag.splitFlatIsoWith
+#print axioms OMA.FermatFourfold.FlagThom.realShiftWith
+#print axioms OMA.FermatFourfold.FlagThom.flatThomWith
+#print axioms OMA.FermatFourfold.FlagThom.realConnectingIsoWith
+#print axioms OMA.FermatFourfold.LinePurity.chartHomologyIsoWith
