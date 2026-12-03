@@ -21,26 +21,32 @@ private theorem complexQuotient {n : WithTop ℕ∞} {f g : V × V → ℂ} {p :
   simp only [div_eq_mul_inv]
   exact hf.mul (hg.fun_inv hn)
 
-theorem of_frameEvaluations_order {n : WithTop ℕ∞} {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
-    {F : D → (V [⋀^Fin 3]→L[ℝ] ℂ)} {p : D}
-    (h : ∀ v : Fin 3 → V, ContDiffAt ℝ n (fun q => F q v) p) : ContDiffAt ℝ n F p := by
-  let b := Module.finBasis ℝ V
-  let E := (Fin 3 → Fin (Module.finrank ℝ V)) → ℂ
-  let e : (V [⋀^Fin 3]→L[ℝ] ℂ) →ₗ[ℝ] E := LinearMap.pi fun t =>
-    (ContinuousAlternatingMap.apply ℝ V ℂ (fun j => b (t j))).toLinearMap
+theorem of_finiteFrameEvaluations {n : WithTop ℕ∞} {D E₀ : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+    {F : D → (E₀ [⋀^Fin 3]→L[ℝ] ℂ)} {p : D}
+    (h : ∀ v : Fin 3 → E₀, ContDiffAt ℝ n (fun q => F q v) p) : ContDiffAt ℝ n F p := by
+  let b := Module.finBasis ℝ E₀
+  let E := (Fin 3 → Fin (Module.finrank ℝ E₀)) → ℂ
+  let e : (E₀ [⋀^Fin 3]→L[ℝ] ℂ) →ₗ[ℝ] E := LinearMap.pi fun t =>
+    (ContinuousAlternatingMap.apply ℝ E₀ ℂ (fun j => b (t j))).toLinearMap
   have hinj : Function.Injective e := by
     intro f g hfg
     have he : f.toAlternatingMap = g.toAlternatingMap :=
       b.ext_alternating fun t _ => congrFun hfg t
     ext v
-    exact congrArg (fun f => (f : V [⋀^Fin 3]→ₗ[ℝ] ℂ) v) he
+    exact congrArg (fun f => (f : E₀ [⋀^Fin 3]→ₗ[ℝ] ℂ) v) he
   obtain ⟨r,hr⟩ := e.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr hinj)
-  let R : E →L[ℝ] (V [⋀^Fin 3]→L[ℝ] ℂ) := r.toContinuousLinearMap
+  let R : E →L[ℝ] (E₀ [⋀^Fin 3]→L[ℝ] ℂ) := r.toContinuousLinearMap
   have he : ContDiffAt ℝ n (fun q => e (F q)) p := contDiffAt_pi.mpr fun t => h _
   have hF : (fun q => R (e (F q))) = F := funext fun q =>
     DFunLike.congr_fun hr (F q)
   rw [← hF]
   exact R.contDiff.contDiffAt.comp p he
+
+theorem of_frameEvaluations_order {n : WithTop ℕ∞} {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    {F : D → (V [⋀^Fin 3]→L[ℝ] ℂ)} {p : D}
+    (h : ∀ v : Fin 3 → V, ContDiffAt ℝ n (fun q => F q v) p) : ContDiffAt ℝ n F p :=
+  of_finiteFrameEvaluations h
 
 theorem of_frameEvaluations {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
     {F : D → (V [⋀^Fin 3]→L[ℝ] ℂ)} {p : D}

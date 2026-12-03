@@ -1,0 +1,115 @@
+Rational middle Hodge classes of the Fermat cubic fourfold, 2026-12-03
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit d309a24ce09c19f75ba8fed27802694572da77d0
+Audit.lean SHA-256 f5b02e17c2287777ee30cf968b1f1ea9db6fffe2ac90198ee6cfa8260a62fb27
+
+The isolated verifier compared source digests and transitive imports against the preceding verified build.
+It rebuilt new and changed modules and their reverse dependencies. The development build was outside LEAN_PATH.
+The distributed verify.py reproduces the full package from source in a fresh directory.
+
+Changed or added Lean source digests
+src/HodgeFermatEigenperiodRotation.lean  08081a4f75199b8c91e2c028df191e1f40787a307a0db56066b6e5442c4cf4b8
+src/HodgeFermatKoppelmanOffRegular.lean  cc600c4dddb2491db922a70486749b080ebcd9a4f042ec22f0192acd570af85f
+src/HodgeFermatMiddleHodge.lean  3c3ece506dbfe9b6538a78f406667908f6c53cb54a2d002d740a15af3dc4ed5a
+src/HodgeFermatPureGriffiths.lean  95f27755e956a378dfebc56e17b3204b22b684a19091c4c8cd262738a1fd0791
+src/HodgeFermatResidueAtlasExtension.lean  ea2af7c467197bc0a31f53625c932f699fa2e8d0ebba1f93c596d701b746bde0
+src/HodgeFermatResidueGraphFactor.lean  2aeb4a88296a0b467a324d67bc315d79d144c086933876bb083ce5770d8270b8
+src/HodgeFermatResidueGraphPotential.lean  81cefd75b3acdad9480f151ec40470a5efcc655ea2abd751292d755adc4b3f42
+src/HodgeFermatResidueIntrinsicCorrection.lean  a1c17d57ec5f9c8b602fb5f6af5a7280831f676d81000fefd2b3e181783d7d6a
+src/HodgeFermatResidueIntrinsicPotential.lean  c99c49d1c5beb04443af3b5ce36a7e97f5253be773c4d159efb259cf93fa4a9f
+src/HodgeFermatResidueOrbit.lean  27b7d888b2cdc4d9f7ca06c4b8d8ed1313b0726cf49330774eb64be8ac44dfa8
+src/HodgeFermatResiduePlaneSpan.lean  7e37fce9d639ca302db69a68cc2e9c42c3a73ea27e28b4e7402d0c02a0656f5a
+
+dec2-global-dec3-middle-base
+Retained 390 previously verified, byte-identical modules with unchanged inputs.
+[391/428] HodgeFermatEigenperiodRotation
+[392/428] HodgeFermatResiduePlaneSpan
+[393/428] HodgeFermatEigenperiodForms
+[394/428] HodgeFermatPhamComparison
+[395/428] HodgeFermatKoppelmanOffRegular
+[396/428] HodgeFermatKoppelmanSeparated
+[397/428] HodgeFermatKoppelmanTargetTest
+[398/428] HodgeFermatKoppelmanStokesDifferential
+[399/428] HodgeFermatKoppelmanJointBound
+[400/428] HodgeFermatKoppelmanStokes
+[401/428] HodgeFermatKoppelmanExcision
+[402/428] HodgeFermatKoppelmanChartCurrent
+[403/428] HodgeFermatKoppelmanChartDiagonal
+[404/428] HodgeFermatKoppelmanFubini
+[405/428] HodgeFermatKoppelmanIntegralForms
+[406/428] HodgeFermatKoppelmanProjectiveCurrent
+[407/428] HodgeFermatKoppelmanGlobalPrimitive
+[408/428] HodgeFermatKoppelmanMixedBound
+[409/428] HodgeFermatKoppelmanSmoothFar
+[410/428] HodgeFermatKoppelmanIntrinsic
+[411/428] HodgeFermatKoppelmanFarRegular
+[412/428] HodgeFermatKoppelmanLinearity
+[413/428] HodgeFermatKoppelmanMixedFubini
+[414/428] HodgeFermatKoppelmanSmoothInput
+[415/428] HodgeFermatKoppelmanPrimitiveRegular
+[416/428] HodgeFermatKoppelmanSourcePairing
+[417/428] HodgeFermatKoppelmanMixedRegular
+[418/428] HodgeFermatKoppelmanGlobalHomotopy
+[419/428] HodgeFermatResidueAtlasExtension
+[420/428] HodgeFermatKoppelmanWeakFrame
+[421/428] HodgeFermatKoppelmanWeakRegular
+[422/428] HodgeFermatKoppelmanGlobalRegular
+[423/428] HodgeFermatKoppelmanSmoothTop
+[424/428] HodgeFermatDolbeaultForms
+[425/428] HodgeFermatDolbeaultTop
+[426/428] HodgeFermatDolbeaultVanishing
+[427/428] HodgeFermatResidueIntrinsicCorrection
+[428/428] HodgeFermatResidueIntrinsicPotential
+Verified 428 source modules and 672 axiom audits.
+
+dec2-global-dec3-middle-residue
+Retained 427 previously verified, byte-identical modules with unchanged inputs.
+[428/432] HodgeFermatResidueGraphFactor
+[429/432] HodgeFermatResiduePlaneSpan
+[430/432] HodgeFermatResidueGraphPotential
+[431/432] HodgeFermatPureGriffiths
+[432/432] HodgeFermatResidueOrbit
+Verified 432 source modules and 683 axiom audits.
+
+dec2-global-dec3-middle-final
+Retained 432 previously verified, byte-identical modules with unchanged inputs.
+[433/433] HodgeFermatMiddleHodge
+Verified 433 source modules and 693 axiom audits.
+
+Added declaration audits
+OMA.FermatFourfold.Pham.KoppelmanOff.of_finiteFrameEvaluations  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.exists_ambient_extension  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.conjugateCorrection_eval  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.conjugateCorrectionCoeff_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_overlap  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_pure  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_derivative  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Eigenperiod.project_descend_orbit  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.orbitPeriod_rank_lower  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.diagonal_eq_plane_span_of_residue  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.exists_graph_factor  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.exists_normalizedChart_graph  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.GlobalResidue.graphPotential_to_chartPotential  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.exists_griffiths_potential  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.griffithsTest_spec  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.griffithsTest_type  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.griffithsTest_pham_ne_zero  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.orbitPhamPair_independent  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.orbitPeriod_kernel  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.orbitPeriod_rank  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.planePhamBasis_apply  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_hodge_eq_plane_span  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_hodge_finrank  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_hodge_eq_period_kernel  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_hodge_iff_two_periods  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middlePrimitiveBasis_apply  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_primitive_finrank  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_hodge_support  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.orbitPeriod_yangYu  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_support_of_two_periods  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.fermat_middle_hodge_case  [propext, Classical.choice, Quot.sound]
+
+Verified 433 source modules and 693 axiom audits.

@@ -9,7 +9,7 @@ open OMA.S_wp_hodge_conjecture OMA.HodgeFourCycles OMA.HolomorphicSurface
 
 noncomputable section
 
-private theorem rotate_lift {d : ℕ} {U : Set (HChartSpace d)} {g : HChartSpace d → Fin 6 → ℂ}
+theorem rotate_lift {d : ℕ} {U : Set (HChartSpace d)} {g : HChartSpace d → Fin 6 → ℂ}
     (h : HolLiftInto cubic U g) : HolLiftInto cubic U (rotateVector ∘ g) := by
   refine ⟨h.1, ?_, ?_⟩
   · let D : (Fin 6 → ℂ) →ₗ[ℂ] (Fin 6 → ℂ) := LinearMap.pi fun i =>

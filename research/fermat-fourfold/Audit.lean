@@ -1,4 +1,10 @@
 import HodgeFermatCriterion
+import HodgeFermatResidueAtlasExtension
+import HodgeFermatResidueIntrinsicPotential
+import HodgeFermatEigenperiodRotation
+import HodgeFermatResiduePlaneSpan
+import HodgeFermatMiddleHodge
+import HodgeFermatResidueOrbit
 import HodgeFermatKoppelmanGlobalHomotopy
 import HodgeFermatKoppelmanGlobalRegular
 import HodgeFermatKoppelmanSmoothInput
@@ -748,3 +754,36 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.FermatDolbeault.h04_subsingleton
 #print axioms OMA.FermatFourfold.Pham.FermatDolbeault.h04_eq_zero
 #print axioms OMA.FermatFourfold.Pham.FermatDolbeault.h04_finrank
+#print axioms OMA.FermatFourfold.Pham.KoppelmanOff.of_finiteFrameEvaluations
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.exists_ambient_extension
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.conjugateCorrection_eval
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.conjugateCorrectionCoeff_smooth
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_smooth
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_overlap
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_pure
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.intrinsicPotential_derivative
+#print axioms OMA.FermatFourfold.Eigenperiod.rotate_offDiagonal
+#print axioms OMA.FermatFourfold.Eigenperiod.project_descend_orbit
+#print axioms OMA.FermatFourfold.Pham.orbitPeriod_rank_lower
+#print axioms OMA.FermatFourfold.Pham.diagonal_eq_plane_span_of_residue
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.exists_graph_factor
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.exists_normalizedChart_graph
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.graphPotential_to_chartPotential
+#print axioms OMA.FermatFourfold.Pham.exists_griffiths_potential
+#print axioms OMA.FermatFourfold.Pham.griffithsTest_spec
+#print axioms OMA.FermatFourfold.Pham.griffithsTest_type
+#print axioms OMA.FermatFourfold.Pham.griffithsTest_pham_ne_zero
+#print axioms OMA.FermatFourfold.Pham.orbitPhamPair_independent
+#print axioms OMA.FermatFourfold.Pham.orbitPeriod_kernel
+#print axioms OMA.FermatFourfold.Pham.orbitPeriod_rank
+#print axioms OMA.FermatFourfold.Pham.planePhamBasis_apply
+#print axioms OMA.FermatFourfold.Pham.middle_hodge_eq_plane_span
+#print axioms OMA.FermatFourfold.Pham.middle_hodge_finrank
+#print axioms OMA.FermatFourfold.Pham.middle_hodge_eq_period_kernel
+#print axioms OMA.FermatFourfold.Pham.middle_hodge_iff_two_periods
+#print axioms OMA.FermatFourfold.Pham.middlePrimitiveBasis_apply
+#print axioms OMA.FermatFourfold.Pham.middle_primitive_finrank
+#print axioms OMA.FermatFourfold.Pham.middle_hodge_support
+#print axioms OMA.FermatFourfold.Pham.orbitPeriod_yangYu
+#print axioms OMA.FermatFourfold.Pham.middle_support_of_two_periods
+#print axioms OMA.FermatFourfold.Pham.fermat_middle_hodge_case
