@@ -1,3 +1,8 @@
+import HodgeFermatPeriodCoordinates
+import HodgeFermatGriffithsCharacter
+import HodgeFermatResidueTranslates
+import HodgeFermatResidueDiagonalAction
+import HodgeFermatSinglePeriod
 import HodgeFermatCriterion
 import HodgeFermatResidueAtlasExtension
 import HodgeFermatResidueIntrinsicPotential
@@ -787,3 +792,19 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.orbitPeriod_yangYu
 #print axioms OMA.FermatFourfold.Pham.middle_support_of_two_periods
 #print axioms OMA.FermatFourfold.Pham.fermat_middle_hodge_case
+#print axioms OMA.FermatFourfold.Pham.GlobalResidue.mixed_translate
+#print axioms OMA.FermatFourfold.Pham.translatedCycle_smooth
+#print axioms OMA.FermatFourfold.Pham.period_translate
+#print axioms OMA.FermatFourfold.Pham.period_of_character_on
+#print axioms OMA.FermatFourfold.Pham.mixed_period_translate
+#print axioms OMA.FermatFourfold.Pham.residue_translated_pham
+#print axioms OMA.FermatFourfold.Pham.griffiths_translated_tube
+#print axioms OMA.FermatFourfold.Pham.residue_rotate_pham
+#print axioms OMA.FermatFourfold.Pham.residue_eigen
+#print axioms OMA.FermatFourfold.Pham.diagonal_eq_single_period_kernel
+#print axioms OMA.FermatFourfold.Pham.middle_hodge_iff_single_period
+#print axioms OMA.FermatFourfold.Pham.middle_support_of_single_period
+#print axioms OMA.FermatFourfold.Pham.residue_in_planePhamBasis
+#print axioms OMA.FermatFourfold.Pham.eisenstein_value_injective
+#print axioms OMA.FermatFourfold.Pham.residue_coordinate_formula
+#print axioms OMA.FermatFourfold.Pham.residue_range

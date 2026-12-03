@@ -9,7 +9,7 @@ noncomputable section
 
 set_option maxRecDepth 4096
 
-private def matrixAction (j : Monomial) : HSpace 5 →L[ℝ] HSpace 5 :=
+def matrixAction (j : Monomial) : HSpace 5 →L[ℝ] HSpace 5 :=
   (show HSpace 5 →ₗ[ℂ] HSpace 5 from
     { toFun := translate j
       map_add' := by intro x y; funext i; simp [translate,mul_add]
@@ -68,25 +68,46 @@ theorem translatedCycle_smooth (j : Monomial) : IsSmoothChain (translatedCycle j
   · exact he ▸ image_smooth j (chamber_smooth s)
   · simp [he] at hσ
 
-theorem translated_affinePeriod (j : Monomial) :
-    period affineForm (translatedCycle j).val = monomialValue j * period affineForm cycle.val := by
-  rw [translatedCycle_val,← periodLinear_apply,← periodLinear_apply]
-  change periodLinear affineForm (pushAlong _ 4 chain) = monomialValue j * periodLinear affineForm chain
-  rw [chain,map_sum,map_sum,map_sum,Finset.mul_sum]
+/-- Integration on a smooth chain commutes with every binary diagonal
+coordinate translation, including for chains that meet the hyperplane at infinity. -/
+theorem period_translate (j : Monomial) (ω : AmbientForm (HSpace 5) 4)
+    (c : Chain 4 (HSpace 5)) (hs : IsSmoothChain c) :
+    period ω (pushAlong (ambientTranslate j) 4 c) = period (linearPullback (matrixAction j) ω) c := by
+  classical
+  have hc : (∑ s ∈ c.support, Finsupp.single s (c s)) = c := Finsupp.sum_single _
+  rw [← periodLinear_apply,← periodLinear_apply,← hc,map_sum,map_sum,map_sum]
   apply Finset.sum_congr rfl
-  intro s _
+  intro s h
   rw [pushAlong_single]
-  have he : simplexPeriod affineForm ((ambientTranslate j).comp (chamber s)) =
-      monomialValue j * simplexPeriod affineForm (chamber s) := by
-    change simplexPeriod affineForm (linearImageSimplex (matrixAction j) (chamber s)) = _
-    rw [simplexPeriod_linear_image _ _ (chamber_smooth s),simplexPeriod,simplexPeriod,← integral_const_mul]
+  change periodLinear ω (Finsupp.single (linearImageSimplex (matrixAction j) s) (c s)) = _
+  simp only [periodLinear,Finsupp.linearCombination_single,
+    simplexPeriod_linear_image _ _ (hs s (Finsupp.mem_support_iff.mp h))]
+
+/-- A period on a supported smooth chain scales by the character of the form
+on that support. -/
+theorem period_of_character_on {X : Set (HSpace 5)} (ω η : AmbientForm (HSpace 5) 4) (μ : ℂ)
+    (he : ∀ x ∈ X, ∀ v, η x v = μ * ω x v) (c : Chain 4 (HSpace 5))
+    (hs : IsSmoothChain c) (hX : ChainIn X c) : period η c = μ * period ω c := by
+  change (∑ s ∈ c.support, (c s : ℂ) * simplexPeriod η s) = μ * ∑ s ∈ c.support, (c s : ℂ) * simplexPeriod ω s
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro s h
+  have hn := Finsupp.mem_support_iff.mp h
+  have hv : simplexPeriod η s = μ * simplexPeriod ω s := by
+    unfold simplexPeriod
+    rw [← integral_const_mul]
     apply setIntegral_congr_fun affine_compact.measurableSet
     intro t ht
-    have hp := extension_mapsTo (chamber_smooth s) (fun b => (show chamber s b ∈ lastChart from
-      ⟨chamber_mem_cubic s b,chamber_affine s b⟩)) ht
-    exact form_translated j ⟨_,hp⟩ _
-  simp only [periodLinear,Finsupp.linearCombination_single,he,Rat.smul_def]
-  ring
+    exact he _ (extension_mapsTo (hs s hn) (hX s hn) ht) _
+  rw [hv,mul_left_comm]
+
+theorem translated_affinePeriod (j : Monomial) :
+    period affineForm (translatedCycle j).val = monomialValue j * period affineForm cycle.val := by
+  rw [translatedCycle_val]
+  change period affineForm (pushAlong (ambientTranslate j) 4 cycle.val) = _
+  rw [period_translate j _ _ cycle_smooth]
+  exact period_of_character_on (X := lastChart) _ _ _ (fun p hp => form_translated j ⟨p,hp⟩)
+    cycle.val cycle_smooth (fun s hs t => ⟨cycle.property.1 s hs t,cycle_affine s hs t⟩)
 
 theorem translated_tubePeriod (R : ℝ) (hr : 0 < R) (hs : R ≤ 1/2) (j : Monomial) :
     tubePeriod R (translatedCycle j).val = monomialValue j * tubePeriod R cycle.val := by
