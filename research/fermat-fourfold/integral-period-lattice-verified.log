@@ -1,0 +1,338 @@
+Integral Griffiths period lattice of the Fermat cubic fourfold, 2026-12-03
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit e38c8d3b372a19cd7010166b3f7d977f1fcfd00d
+Audit.lean SHA-256 5767ee9b3f7eb9ec484a5e69a1010d283e55eda8dfbc5f254d0af60b1e1a9691
+
+The isolated verifier checked the pinned source digests and the import dependencies of every retained module.
+It rebuilt modules whose source or transitive inputs had changed. The development build was outside LEAN_PATH.
+The distributed verify.py reproduces the full package from source in a fresh directory.
+
+Changed and added Lean source digests
+src/HodgeFermatBettiChambers.lean  eceb29bd7d93bd1786fc17dafacd76ad9d37d3a046216705bf8c4e02796317db
+src/HodgeFermatFlagCharts.lean  33c119a6c3d4b75b28509a067f15b6a5361a704ab1aa37d95081a399446f85a2
+src/HodgeFermatFlagChartsAffine.lean  20b11fd08007e2fd3a39ad3d29b5fdfc0df6eb9c8636735c9f47532013cd9387
+src/HodgeFermatFlagFibres.lean  778f7a732eec849c31d7aed63082b69a1e74bc4c21bb3e638699a9daabb5e59c
+src/HodgeFermatFlagSequence.lean  f77a35178a3f1cc0ed3c048cb1667a3badad34567440e67d5e06a066356aabee
+src/HodgeFermatFlagThom.lean  8e7839bfa54ff70b6752d9d5802f7bc0715fd867233c001dbb2d72b1b87eda62
+src/HodgeFermatFlagThomComplex.lean  a4b5e2abc2328626715f670f9a9621ae202ad9f432980e6ee02c126b1b935025
+src/HodgeFermatFlagThomShift.lean  9f89265c786664196621c2c63bf15488f777d3859fb467ee58a03b8365493977
+src/HodgeFermatIntegralAffine.lean  7703eb65e7d2b0d025c58492e53899ac4f27932615003045d75ef3a5685eafd2
+src/HodgeFermatIntegralAffineDetector.lean  2be44665af55af99b4fc1862f34a49adc41d303ee2f09fa631a957d2590244e4
+src/HodgeFermatIntegralAffineRepresentatives.lean  61e60baa699244e059c111743958854ae08995f344e0032e4c9cf447b9da74d9
+src/HodgeFermatIntegralAffineSpan.lean  25fb9bf1259ca2e5ed2983f7829b9d3605a8aae91978f7213d203255db182831
+src/HodgeFermatIntegralCompactification.lean  679c84ca83e8a1c8f50655545b77b8328f6dc6fcd6e2f5bce96a37ae24ed445d
+src/HodgeFermatIntegralCoproduct.lean  38b1b623f88136d02251c1426a05317d9b83e8c11ac6f33348a0114bead6fabd
+src/HodgeFermatIntegralInfinity.lean  a3483b15dc0cf23dfb968a7128df3ff4a8e8d776366a2b6c33a95226c920d837
+src/HodgeFermatIntegralNaturality.lean  31e3ceed06fe66215b35f366e73c7333cfbe02312e8f63cad9d8fc970c54fe81
+src/HodgeFermatIntegralPeriodLattice.lean  3ef54b413e17f26e6b591c2fa51b68833066598187695872867c6a3ff9528b5f
+src/HodgeFermatIntegralPhamCycles.lean  bad760f97d1ec665fa8f145c41151c1ad0515f438eab4cd2cdd35603b6cfb867
+src/HodgeFermatIntegralPhamPeriods.lean  0df40cbaab3ef25f7369d724ead4a90aabf0618ceb5f685014df96308550399b
+src/HodgeFermatIntegralPlaneDegree.lean  f3da71191faf90644e93f2cf8f155dc3bc1e0e400392a57c1fd4d0eb290063fe
+src/HodgeFermatJoinAffineClasses.lean  2a334b1543782bb6ff232fd721cc5d24af6e4c150cca45245b1e1793d461269b
+src/HodgeFermatJoinDoubleComparison.lean  86eb7351ae9023e1e62afe5d83de53ba30849f857d0194d96c4ef13db408da0e
+src/HodgeFermatJoinExcision.lean  50e1d94bcb2ca6579aba3bc9f32693e12f966664aca826e13dcae4a47ef73f27
+src/HodgeFermatLinePurity.lean  19e8507e6defe61e4b9280432c4b0e8ebcc34f96dd934a45536bb8556e327d48
+src/HodgeProjectiveDegreeFour.lean  fab57c0f147c605b74f5a8785206a747c7e087e2a9a07d6aa84ab8a22ca8c48f
+
+Frozen source verification
+Retained 233 previously verified, byte-identical modules with unchanged inputs.
+[234/449] HodgeFermatIntegralCoproduct
+[235/449] HodgeFermatFlagFibres
+[236/449] HodgeProjectiveDegreeFour
+[237/449] HodgeProjectiveHyperplaneSquare
+[238/449] HodgeFermatGeometricDegree
+[239/449] HodgeFermatAffineDegree
+[240/449] HodgeFermatPlaneIntersectionConstruction
+[241/449] HodgeFermatBetti
+[242/449] HodgeFermatPhamChart
+[243/449] HodgeFermatBettiChambers
+[244/449] HodgeFermatBettiCharacter
+[245/449] HodgeFermatFlagChartsAffine
+[246/449] HodgeFermatBettiCycles
+[247/449] HodgeFermatFlagCharts
+[248/449] HodgeFermatBettiRealization
+[249/449] HodgeFermatBettiRotations
+[250/449] HodgeFermatInfinityProjection
+[251/449] HodgeFermatBettiEigencharacter
+[252/449] HodgeFermatInfinityFibres
+[253/449] HodgeFermatInfinityAction
+[254/449] HodgeFermatInfinityOrbits
+[255/449] HodgeFermatJoinExcision
+[256/449] HodgeFermatSharedLine
+[257/449] HodgeFermatInfinityTube
+[258/449] HodgeFermatInfinitySequence
+[259/449] HodgeFermatIntegralAffine
+[260/449] HodgeFermatIntegralPhamCycles
+[261/449] HodgeFermatInfinityExcision
+[262/449] HodgeFermatInfinitySwap
+[263/449] HodgeFermatFlagSequence
+[264/449] HodgeFermatIntegralNaturality
+[265/449] HodgeFermatFlagBounds
+[266/449] HodgeFermatMartinelliPartition
+[267/449] HodgeFermatJoinPinch
+[268/449] HodgeFermatResidueTube
+[269/449] HodgeFermatPlaneCapLine
+[270/449] HodgeFermatJoinOrientation
+[271/449] HodgeFermatJoinDoubleComparison
+[272/449] HodgeFermatJoinReweight
+[273/449] HodgeFermatPrimitiveCap
+[274/449] HodgeFermatResidueCharacter
+[275/449] HodgeFermatJoinAffineClasses
+[276/449] HodgeFermatResidueClosed
+[277/449] HodgeFermatResidueHefer
+[278/449] HodgeFermatIntegralAffineRepresentatives
+[279/449] HodgeFermatJoinDetection
+[280/449] HodgeFermatInfinityPresentation
+[281/449] HodgeFermatFourHomology
+[282/449] HodgeFermatKoppelmanHefer
+[283/449] HodgeFermatIntegralAffineDetector
+[284/449] HodgeFermatIntegralInfinity
+[285/449] HodgeFermatGlobalResidue
+[286/449] HodgeFermatKoppelmanHeferWeight
+[287/449] HodgeFermatResidueComparisonExact
+[288/449] HodgeFermatGlobalResidueLifts
+[289/449] HodgeFermatResiduePeriod
+[290/449] HodgeFermatResidueCech
+[291/449] HodgeFermatResidueAdjunctionFrame
+[292/449] HodgeFermatResiduePrism
+[293/449] HodgeFermatResidueReduction
+[294/449] HodgeFermatResidueComparison
+[295/449] HodgeFermatGlobalResidueRetraction
+[296/449] HodgeFermatResidueComparisonPrimitive
+[297/449] HodgeFermatResidueComparisonSweep
+[298/449] HodgeFermatGlobalResidueType
+[299/449] HodgeFermatResidueTopCoefficient
+[300/449] HodgeFermatResidueComparisonGauge
+[301/449] HodgeFermatResidueMartinelli
+[302/449] HodgeFermatMartinelliDensity
+[303/449] HodgeFermatResidueComparisonChart
+[304/449] HodgeFermatMartinelliMass
+[305/449] HodgeFermatMartinelliWeakLimit
+[306/449] HodgeFermatResidueMartinelliDerivative
+[307/449] HodgeFermatResidueTranslates
+[308/449] HodgeFermatMartinelliRegularized
+[309/449] HodgeFermatGlobalResidueCorrection
+[310/449] HodgeFermatPhamSurvival
+[311/449] HodgeFermatMartinelliByParts
+[312/449] HodgeFermatMartinelliCoefficientLimit
+[313/449] HodgeFermatMartinelliDiagonal
+[314/449] HodgeFermatMartinelliCurrent
+[315/449] HodgeFermatGlobalResidueMixed
+[316/449] HodgeFermatMartinelliLocalDiagonal
+[317/449] HodgeFermatGlobalResiduePermutation
+[318/449] HodgeFermatKoppelmanLocal
+[319/449] HodgeFermatGlobalResidueMeridian
+[320/449] HodgeFermatMartinelliChangeOfVariables
+[321/449] HodgeFermatMartinelliChartTest
+[322/449] HodgeFermatMartinelliCutoff
+[323/449] HodgeFermatMartinelliFiniteDiagonal
+[324/449] HodgeFermatResidueComparisonHermitian
+[325/449] HodgeFermatResidueCorrectionLine
+[326/449] HodgeFermatGlobalResidueLocalChart
+[327/449] HodgeFermatResidueWeights
+[328/449] HodgeFermatResidueChamberChain
+[329/449] HodgeFermatMartinelliAtlas
+[330/449] HodgeFermatKoppelmanGram
+[331/449] HodgeFermatKoppelmanLeray
+[332/449] HodgeFermatResidueChamberIntegral
+[333/449] HodgeFermatKoppelmanTangent
+[334/449] HodgeFermatMartinelliGluing
+[335/449] HodgeFermatKoppelmanMetric
+[336/449] HodgeFermatMartinelliParametrix
+[337/449] HodgeFermatMartinelliTransitions
+[338/449] HodgeFermatResidueChamberPeriod
+[339/449] HodgeFermatGlobalResidueClosed
+[340/449] HodgeFermatKoppelmanLiftTransition
+[341/449] HodgeFermatMartinelliOrientedOverlap
+[342/449] HodgeFermatResidueComparisonWeight
+[343/449] HodgeFermatMartinelliTopFrame
+[344/449] HodgeFermatResidueDiagonalAction
+[345/449] HodgeFermatKoppelmanDbar
+[346/449] HodgeFermatResidueComparisonCorrectionPeriod
+[347/449] HodgeFermatKoppelmanLocalForms
+[348/449] HodgeFermatKoppelmanOffExterior
+[349/449] HodgeFermatKoppelmanLocalHomotopy
+[350/449] HodgeFermatKoppelmanOffIntegral
+[351/449] HodgeFermatKoppelmanLocalOverlap
+[352/449] HodgeFermatKoppelmanOffPolarized
+[353/449] HodgeFermatResidueLineChart
+[354/449] HodgeFermatResidueExactPeriod
+[355/449] HodgeFermatResidueNeighborhood
+[356/449] HodgeFermatResidueLineFrame
+[357/449] HodgeFermatKoppelmanOffDiagonal
+[358/449] HodgeFermatKoppelmanOffWedge
+[359/449] HodgeFermatResidueTopObstruction
+[360/449] HodgeFermatKoppelmanNormalization
+[361/449] HodgeFermatKoppelmanProjective
+[362/449] HodgeFermatKoppelmanSingularity
+[363/449] HodgeFermatKoppelmanSecant
+[364/449] HodgeFermatKoppelmanCofactor
+[365/449] HodgeFermatKoppelmanCofactorMetric
+[366/449] HodgeFermatKoppelmanBlowup
+[367/449] HodgeFermatResiduePotentialTest
+[368/449] HodgeFermatKoppelmanOffRegular
+[369/449] HodgeFermatKoppelmanSingularityBound
+[370/449] HodgeFermatKoppelmanSeparated
+[371/449] HodgeFermatKoppelmanAnnulus
+[372/449] HodgeFermatKoppelmanIntegrability
+[373/449] HodgeFermatKoppelmanLerayLimit
+[374/449] HodgeFermatKoppelmanSmoothProfileIntegral
+[375/449] HodgeFermatKoppelmanProfileIntegral
+[376/449] HodgeFermatKoppelmanSourceOverlapCore
+[377/449] HodgeFermatKoppelmanSourceOverlapFrame
+[378/449] HodgeFermatKoppelmanMovingProfile
+[379/449] HodgeFermatKoppelmanTargetOverlapAlgebra
+[380/449] HodgeFermatKoppelmanSourceOverlap
+[381/449] HodgeFermatKoppelmanTargetTest
+[382/449] HodgeFermatKoppelmanTargetOverlap
+[383/449] HodgeFermatKoppelmanJointBound
+[384/449] HodgeFermatResidueGraphFactor
+[385/449] HodgeFermatResiduePotentialExtension
+[386/449] HodgeFermatKoppelmanFlux
+[387/449] HodgeFermatResidueRawTest
+[388/449] HodgeFermatKoppelmanDilationTest
+[389/449] HodgeFermatKoppelmanFrameAlgebra
+[390/449] HodgeFermatKoppelmanIntegralForms
+[391/449] HodgeFermatKoppelmanCutoffError
+[392/449] HodgeFermatKoppelmanStokesDifferential
+[393/449] HodgeFermatKoppelmanGlobalPrimitive
+[394/449] HodgeFermatKoppelmanFluxFrame
+[395/449] HodgeFermatKoppelmanMixedBound
+[396/449] HodgeFermatKoppelmanIntrinsic
+[397/449] HodgeFermatKoppelmanSmoothInput
+[398/449] HodgeFermatKoppelmanSmoothFar
+[399/449] HodgeFermatKoppelmanLinearity
+[400/449] HodgeFermatKoppelmanSourcePairing
+[401/449] HodgeFermatKoppelmanFarRegular
+[402/449] HodgeFermatKoppelmanStokes
+[403/449] HodgeFermatKoppelmanPrimitiveRegular
+[404/449] HodgeFermatKoppelmanMixedRegular
+[405/449] HodgeFermatKoppelmanExcision
+[406/449] HodgeFermatResidueAtlasExtension
+[407/449] HodgeFermatKoppelmanChartCurrent
+[408/449] HodgeFermatKoppelmanChartDiagonal
+[409/449] HodgeFermatResidueGraphPotential
+[410/449] HodgeFermatKoppelmanWeakFrame
+[411/449] HodgeFermatKoppelmanFubini
+[412/449] HodgeFermatKoppelmanProjectiveCurrent
+[413/449] HodgeFermatKoppelmanWeakRegular
+[414/449] HodgeFermatSmoothPlane
+[415/449] HodgeFermatStandardPlaneProjection
+[416/449] HodgeFermatPrimitiveHodge
+[417/449] HodgeFermatProjectionOnPlanes
+[418/449] HodgeFermatKoppelmanMixedFubini
+[419/449] HodgeFermatResidualExcision
+[420/449] HodgeFermatResidueDescent
+[421/449] HodgeFermatKoppelmanGlobalHomotopy
+[422/449] HodgeFermatStandardPlaneIntersection
+[423/449] HodgeFermatResidueDescentContinuous
+[424/449] HodgeFermatKoppelmanGlobalRegular
+[425/449] HodgeFermatTransverseIntersection
+[426/449] HodgeFermatResidueHomologyTest
+[427/449] HodgeFermatDolbeaultForms
+[428/449] HodgeFermatKoppelmanSmoothTop
+[429/449] HodgeFermatPlaneTransport
+[430/449] HodgeFermatYangYuIndependence
+[431/449] HodgeFermatDolbeaultTop
+[432/449] HodgeFermatDolbeaultVanishing
+[433/449] HodgeFermatEigenperiodRotation
+[434/449] HodgeFermatResiduePlaneSpan
+[435/449] HodgeFermatEigenperiodForms
+[436/449] HodgeFermatResidueIntrinsicCorrection
+[437/449] HodgeFermatPhamComparison
+[438/449] HodgeFermatResidueIntrinsicPotential
+[439/449] HodgeFermatPureGriffiths
+[440/449] HodgeFermatGriffithsCharacter
+[441/449] HodgeFermatResidueOrbit
+[442/449] HodgeFermatMiddleHodge
+[443/449] HodgeFermatIntegralPlaneDegree
+[444/449] HodgeFermatSinglePeriod
+[445/449] HodgeFermatPeriodCoordinates
+[446/449] HodgeFermatIntegralCompactification
+[447/449] HodgeFermatIntegralPhamPeriods
+[448/449] HodgeFermatIntegralAffineSpan
+[449/449] HodgeFermatIntegralPeriodLattice
+Verified 449 source modules and 775 axiom audits.
+
+Final declaration audit
+Retained 449 previously verified, byte-identical modules with unchanged inputs.
+Verified 449 source modules and 781 axiom audits.
+
+Additional declaration audits
+OMA.FermatFourfold.LinePurity.flatHomology_isZero  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.LinePurity.flatNeighborhood_isZero  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.LinePurity.flatLine_vanishing  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.LinePurity.punctured_isZero  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.lower_le  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.realOff_open  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.lower_open  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.realShift_zeroWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.realShift_zero  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.flatThomBelowWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.grouping_normal  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.offSplit_open  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.step  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.lastChart_iff_diag  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.atMostOne_iso  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.relative_four_flag_bound  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.integral_infinity_cyclic  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.rat_integralTranslatedChain  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralTranslatedChain_closed  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralToSupported_classIn  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralToOfficial_translated  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralToSupported_affineTranslated  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralToOfficial_pham  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.translatedSpan_le_integralImage  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.singularIntegralCycle_i  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.singularIntegralCycle_class  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralToSupported_cycle  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralToSupported_natural  [propext, Classical.choice, Quot.sound]
+OMA.IntegralSingular.integerCoproductIso  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.punctureRelativeIso  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.toOrderedDouble  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.push_first  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.push_second  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.retract_affineCycleMap  [propext, Classical.choice, Quot.sound]
+OMA.ProjectiveDegreeFour.standardInclusion_integral_surjective  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.reduced_skeleton_isZeroWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreFour_two_zeroWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreThree_zero_equivWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.affineIntegralEquiv  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.affine_integral_rank  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_plane_ambient_surjective  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_ambient_lift_on_plane  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.period_push_from_plane  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_ambient_period_zero_lift  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralPhamSpan  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.translatedClass_mem_integralPhamSpan  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralPhamPair_mem  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralPhamPair_period  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.monomialValue_integral  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.period_mem_integralPhamSpan_image_iff  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_affine_natural  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_degree_zero_iff_affine  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_affine_plane_decomposition  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.HasIntegralRepresentative.move  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.integralToSupported_representative  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.integralToSupported_affine_injective  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.folded_double_bounds  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.integral_skeleton_coefficient  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.integral_affine_coefficients  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.integralAffinePhamBasis  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.AffineSkeleton.integralAffinePhamBasis_apply  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_affine_image_in_pham  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integralGriffithsPeriod  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_period_pair  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_period_image_iff  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.integral_minimum_period  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Join.signedChamberEquiv_coordinates_integral  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.relativeFlatIsoWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.Flag.splitFlatIsoWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.realShiftWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.flatThomWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.FlagThom.realConnectingIsoWith  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.LinePurity.chartHomologyIsoWith  [propext, Classical.choice, Quot.sound]
+
+Verified 449 source modules and 781 axiom audits.
