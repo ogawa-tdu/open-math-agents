@@ -81,7 +81,7 @@ def normalizeCubic (Q : PlaneData) : C(cubic,cubic) := by
       (project_rep cubic_subset_projective (normalizeVector Q) (vec_inj Q) x hu he).symm,(cube_sum Q u).trans hc⟩
   exact ⟨fun x => ⟨(f x).val, hmem x⟩,(continuous_subtype_val.comp f.continuous).subtype_mk hmem⟩
 
-private theorem normalize_rep (Q : PlaneData) (x : cubic) {u : Vec} (hu : u ≠ 0) (he : projPt u = x.val) :
+theorem normalize_rep (Q : PlaneData) (x : cubic) {u : Vec} (hu : u ≠ 0) (he : projPt u = x.val) :
     (normalizeCubic Q x).val = projPt (normalizeVector Q u) :=
   project_rep cubic_subset_projective (normalizeVector Q) (vec_inj Q) x hu he
 

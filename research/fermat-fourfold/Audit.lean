@@ -1,3 +1,4 @@
+import HodgeFermatPhamFirstPositiveIntersection
 import HodgeFermatPhamAnchorIntersection
 import HodgeFermatPhamUnimodularTests
 import HodgeFermatPhamIntersectionSigns
@@ -996,3 +997,13 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.dsOrdered_intersection_zero
 #print axioms OMA.FermatFourfold.Pham.ds_anchor_zero_columns
 #print axioms OMA.FermatFourfold.Pham.ds_anchor_rows_agree
+#print axioms OMA.FermatFourfold.Pham.positiveChambers_inter_plane
+#print axioms OMA.FermatFourfold.Pham.positiveChamber_weighted_det
+#print axioms OMA.FermatFourfold.Pham.positiveNormalProjection_rep
+#print axioms OMA.FermatFourfold.Pham.chartEndMap_homology
+#print axioms OMA.FermatFourfold.Pham.LocalEvaluation.project_upperNormalClass
+#print axioms OMA.FermatFourfold.Pham.LocalChamber.star_class_at_centered_simplex
+#print axioms OMA.FermatFourfold.Pham.PlaneCalibration.reference_difference
+#print axioms OMA.FermatFourfold.Pham.PlaneCalibration.centeredRelative_generator
+#print axioms OMA.FermatFourfold.Pham.PlaneCalibration.ds_first_intersection_one
+#print axioms OMA.FermatFourfold.Pham.PlaneCalibration.ds_first_intersection_eq_formula

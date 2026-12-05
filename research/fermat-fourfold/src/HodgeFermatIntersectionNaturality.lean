@@ -12,7 +12,7 @@ variable {S T : Type} [TopologicalSpace S] [TopologicalSpace T]
 abbrev rationalSingularMap (f : C(S,T)) : standard S ⟶ standard T :=
   ((singularChainComplexFunctor (ModuleCat ℚ)).obj coeff).map (TopCat.ofHom f)
 
-private theorem push_natural (f : C(S,T)) (n : ℕ) (a : Chain n S) :
+theorem push_natural (f : C(S,T)) (n : ℕ) (a : Chain n S) :
     chainEquiv T n (pushAlong f n a) = (rationalSingularMap f).f n (chainEquiv S n a) := by
   induction a using Finsupp.induction_linear with
   | zero => simp
@@ -26,7 +26,7 @@ private theorem push_natural (f : C(S,T)) (n : ℕ) (a : Chain n S) :
 private abbrev liftCarrier (A : Set S) : C(A, (Set.univ : Set A)) :=
   ⟨(Homeomorph.Set.univ A).symm,(Homeomorph.Set.univ A).symm.continuous⟩
 
-private theorem lift_move {X : Set S} {Y : Set T} (f : C(X,Y)) (n : ℕ)
+theorem lift_move {X : Set S} {Y : Set T} (f : C(X,Y)) (n : ℕ)
     (a : Chain n S) (ha : ChainIn X a) :
     moveChain (liftCarrier Y) n (moveChain f n a) =
       pushAlong f n (moveChain (liftCarrier X) n a) := by
@@ -49,13 +49,13 @@ private def abstractCycleMap (U : Type) [TopologicalSpace U] :
     (degreeFour U).moduleCatLeftHomologyData.K ⟶ (standard U).cycles 4 :=
   (degreeFour U).moduleCatCyclesIso.inv ≫ ((standard U).cyclesIsoSc' 5 4 3 (by simp) (by simp)).inv
 
-private theorem abstractCycle_underlying (U : Type) [TopologicalSpace U] :
+theorem abstractCycle_underlying (U : Type) [TopologicalSpace U] :
     abstractCycleMap U ≫ (standard U).iCycles 4 = (degreeFour U).moduleCatLeftHomologyData.i := by
   unfold abstractCycleMap
   rw [Category.assoc,HomologicalComplex.cyclesIsoSc'_inv_iCycles]
   exact (degreeFour U).moduleCatCyclesIso_inv_iCycles
 
-private theorem abstractCycle_class (X : Set S) (c : fourCycles X) :
+theorem abstractCycle_class (X : Set S) (c : fourCycles X) :
     supportedHomologyEquiv X (fourCycleClass X c) =
       (standard X).homologyπ 4 (abstractCycleMap X (concreteCycle X c)) := by
   let K := standard X
