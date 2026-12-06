@@ -1,3 +1,7 @@
+import HodgeFermatPhamAnchorVertex
+import HodgeFermatPhamIntegralTests
+import HodgeFermatPhamSymmetricIntersection
+import HodgeFermatPlaneLatticeCongruences
 import HodgeFermatPhamFirstPositiveIntersection
 import HodgeFermatPhamAnchorIntersection
 import HodgeFermatPhamUnimodularTests
@@ -1007,3 +1011,24 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.PlaneCalibration.centeredRelative_generator
 #print axioms OMA.FermatFourfold.Pham.PlaneCalibration.ds_first_intersection_one
 #print axioms OMA.FermatFourfold.Pham.PlaneCalibration.ds_first_intersection_eq_formula
+#print axioms OMA.FermatFourfold.Pham.dsOrderedChamber_mem_plane_iff
+#print axioms OMA.FermatFourfold.Pham.dsAnchor_incident_count
+#print axioms OMA.FermatFourfold.Pham.dsOrderedChambers_inter_plane_eq
+#print axioms OMA.FermatFourfold.Pham.ds_nonempty_zero_predictions_count
+#print axioms OMA.FermatFourfold.Pham.SymmetricIntersection.swap_bounds
+#print axioms OMA.FermatFourfold.Pham.SymmetricIntersection.normalized_thirteen_eq_neg
+#print axioms OMA.FermatFourfold.Pham.SymmetricIntersection.ds_thirteen_intersection_neg_one
+#print axioms OMA.FermatFourfold.Pham.SymmetricIntersection.ds_thirteen_intersection_eq_formula
+#print axioms OMA.FermatFourfold.Pham.dsOrderedIntegerChain_rat
+#print axioms OMA.FermatFourfold.Pham.dsOrderedIntegerChain_closed
+#print axioms OMA.FermatFourfold.Pham.integralToOfficial_dsOrdered
+#print axioms OMA.FermatFourfold.Pham.integralPlaneEvaluation_cast
+#print axioms OMA.FermatFourfold.Pham.dsOrdered_integral_plane_row
+#print axioms OMA.FermatFourfold.Pham.integral_ds_first_intersection_one
+#print axioms OMA.FermatFourfold.Pham.dsFirstSplitting
+#print axioms OMA.FermatFourfold.Pham.dsFirstSplitting_apply_first
+#print axioms OMA.FermatFourfold.Pham.dsOrdered_primitive
+#print axioms OMA.FermatFourfold.Pham.incidenceCokernelResidueEquiv
+#print axioms OMA.FermatFourfold.Pham.mem_incidenceColumnLattice_iff_residues
+#print axioms OMA.FermatFourfold.Pham.mem_rationalizedPlaneLattice_iff_residues
+#print axioms OMA.FermatFourfold.Pham.rationalizedPlaneLattice_eq_top_iff_corrected_residues
