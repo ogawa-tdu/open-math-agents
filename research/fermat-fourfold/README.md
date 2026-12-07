@@ -34,7 +34,21 @@ The unrotated Pham cycle has intersection number $+1$ with the first Yang–Yu p
 
 The coordinate transposition exchanging $z_2$ and $z_4$ carries the first plane to column $13$ (the fourteenth plane). Three explicit five-chains on the cubic give the change of orientation of the signed Pham cycle. Its intersection with this plane is $-1$. For all 28 entries with nonzero anchor exponent, the plane and chamber images share a single vertex, with 16 incident chambers. These include 15 entries whose predicted intersection number is zero. [Signed boundary under the transposition](src/HodgeFermatPhamSymmetricIntersectionPrism.lean) · [Negative geometric intersection](src/HodgeFermatPhamSymmetricIntersection.lean) · [Supports for all 42 pairs](src/HodgeFermatPhamAnchorVertex.lean)
 
-Both ordered Pham cycles have intersection number zero with the second Yang–Yu plane (column $1$), although each chamber union meets it at $[1:0:0:0:-\zeta^2:0]$. The transposition $z_1\leftrightarrow z_3$ preserves its equation $z_1+z_3=0$ and fixes $z_5$, the rotated coordinate. In standard coordinates the transposition reorders one pair. The transverse normalization fixes the same oriented intersection functional on all of rational fourth homology. For each cycle a five-chain on the cubic bounds its sum with the swapped cycle. The resulting negative sign forces its evaluation to vanish, also on the integral lift. The 18 verified entries among the 42 comprise 16 zeros, one $+1$ and one $-1$. [Plane and functional invariance](src/HodgeFermatPhamSecondSwapFunctional.lean) · [Orientation reversal on both cycles](src/HodgeFermatPhamSecondSwapOrientation.lean) · [Zero evaluations and common point](src/HodgeFermatPhamSecondIntersection.lean)
+Both ordered Pham cycles have intersection number zero with the second Yang–Yu plane (column $1$), although each chamber union meets it at $[1:0:0:0:-\zeta^2:0]$. The transposition $z_1\leftrightarrow z_3$ preserves its equation $z_1+z_3=0$ and fixes $z_5$, the rotated coordinate. In standard coordinates the transposition reorders one pair. The transverse normalization fixes the same oriented intersection functional on all of rational fourth homology. For each cycle a five-chain on the cubic bounds its sum with the swapped cycle. The resulting negative sign forces its evaluation to vanish, also on the integral lift. [Plane and functional invariance](src/HodgeFermatPhamSecondSwapFunctional.lean) · [Orientation reversal on both cycles](src/HodgeFermatPhamSecondSwapOrientation.lean) · [Zero evaluations and common point](src/HodgeFermatPhamSecondIntersection.lean)
+
+All 29 predicted zero entries in the two Pham rows are now proved in rational homology and on the integral lifts. Fourteen are disjoint intersections and fifteen are point intersections. With the two previously proved nonzero entries, 31 of the 42 geometric values are certified. The 11 outstanding entries all have nonzero predictions. [Zero evaluations](src/HodgeFermatPhamZeroIntersections.lean) · [Coordinate witnesses](src/HodgeFermatPhamZeroWitnesses.lean)
+
+For the thirteen point intersections beyond the second plane, the table gives the actual coordinate exchange. Columns and homogeneous coordinates are indexed from zero. In the row labeled by $\alpha$, the two coordinates map by $(z_a,z_b)\mapsto(\alpha^{-1}z_b,\alpha z_a)$. This involution preserves the plane equation $\alpha z_a+z_b=0$ and the normalized intersection functional. Conjugation by the row rotation reduces the action on the Pham class to a transposition on its five non-anchor coordinates. A five-chain on the cubic realizes the sign change. [Plane symmetry](src/HodgeFermatPhamSwapPlane.lean) · [Conjugation](src/HodgeFermatPhamSwapConjugation.lean) · [Orientation on the base row](src/HodgeFermatPhamSwapSign.lean)
+
+| Coordinates $(a,b)$ | Factor $\alpha$ | Base columns | Rotated columns |
+|---|---|---|---|
+| $(2,4)$ | $1$ | 3, 5 | 3, 5 |
+| $(2,5)$ | $1$ | 6, 16 | — |
+| $(3,4)$ | $1$ | 10 | 10 |
+| $(1,3)$ | $1$ | 14 | 14 |
+| $(4,5)$ | $1$ | 15 | — |
+| $(1,5)$ | $\zeta$ | — | 4 |
+| $(3,5)$ | $\zeta$ | — | 11 |
 
 Both ordered cycles lift to integral homology. The first plane evaluates to one on the base lift, so that lift generates a direct summand of the full integral fourth homology. The first coordinate of the splitting is intersection with the first plane. [Integral cycles and splitting](src/HodgeFermatPhamIntegralTests.lean)
 

@@ -1,3 +1,4 @@
+import HodgeFermatPhamZeroIntersections
 import HodgeFermatPhamSecondIntersection
 import HodgeFermatPhamAnchorVertex
 import HodgeFermatPhamIntegralTests
@@ -1046,3 +1047,24 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.SecondSwap.second_intersections_eq_formula
 #print axioms OMA.FermatFourfold.Pham.SecondSwap.integral_second_intersection_zero
 #print axioms OMA.FermatFourfold.Pham.SecondSwap.second_chambers_inter_plane
+#print axioms OMA.FermatFourfold.Pham.RowSwap.permute_rep
+#print axioms OMA.FermatFourfold.Pham.RowRotation.rotate_rep
+#print axioms OMA.FermatFourfold.Pham.RowRotation.orderedCycle
+#print axioms OMA.FermatFourfold.Pham.RowRotation.orderedClass
+#print axioms OMA.FermatFourfold.Pham.RowSwap.parameter_swap_bounds
+#print axioms OMA.FermatFourfold.Pham.RowSwap.ordered_base_swap_bounds
+#print axioms OMA.FermatFourfold.Pham.RowSwap.ordered_base_swap_neg
+#print axioms OMA.FermatFourfold.Pham.SwapPlane.onCubic_rep
+#print axioms OMA.FermatFourfold.Pham.SwapPlane.onCubic_involutive
+#print axioms OMA.FermatFourfold.Pham.SwapPlane.plane_iff
+#print axioms OMA.FermatFourfold.Pham.SwapPlane.intersection_invariant
+#print axioms OMA.FermatFourfold.Pham.RowSwap.rotation_intertwines
+#print axioms OMA.FermatFourfold.Pham.RowSwap.selected_phase
+#print axioms OMA.FermatFourfold.Pham.RowSwap.selected_nonanchor
+#print axioms OMA.FermatFourfold.Pham.RowSwap.remaining_singleton_zeros
+#print axioms OMA.FermatFourfold.Pham.RowSwap.predicted_zero_count
+#print axioms OMA.FermatFourfold.Pham.RowSwap.compatible_swap_neg
+#print axioms OMA.FermatFourfold.Pham.RowSwap.selected_symmetry
+#print axioms OMA.FermatFourfold.Pham.RowSwap.intersection_zero_of_predicted_zero
+#print axioms OMA.FermatFourfold.Pham.RowSwap.integral_intersection_zero_of_predicted_zero
+#print axioms OMA.FermatFourfold.Pham.RowSwap.thirteen_point_intersections
