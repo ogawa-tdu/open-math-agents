@@ -1,6 +1,6 @@
 import HodgeFermatPhamIntersectionSigns
 import HodgeFermatPhamChamber
-import HodgeFermatPlaneTransport
+import HodgeFermatPlaneFunctionalSupport
 
 /-! Disjoint supports in the chart and ordering of Degtyarev–Shimada, §3. -/
 namespace OMA.FermatFourfold.Pham
@@ -151,22 +151,6 @@ theorem dsChamber_avoids_first_pair (b : Bool) (i : Fin 21) (h : (yangYuCoordina
   apply positive_ray_ne (r j) hr _ hp hphase
   linear_combination eqn
 
-private theorem intersection_away (P : PlaneData) (x : FourHomology (cubic \ P.carrier)) :
-    P.intersectionFunctional (includeFourHomology Set.sdiff_subset x) = 0 := by
-  let A := cubic \ P.carrier
-  let B := cubic \ StandardPlane.standard.carrier
-  let i : C(A,cubic) := ContinuousMap.inclusion Set.sdiff_subset
-  let j : C(B,cubic) := ContinuousMap.inclusion Set.sdiff_subset
-  let f : C(A,B) := ⟨fun z => ⟨(PlaneTransport.normalizeCubic P (i z)).val,
-    (PlaneTransport.normalizeCubic P (i z)).property,
-    fun h => z.property.2 ((PlaneTransport.normalize_mem_standard P _).mp h)⟩,
-    (continuous_subtype_val.comp ((PlaneTransport.normalizeCubic P).continuous.comp i.continuous)).subtype_mk _⟩
-  change StandardPlane.intersection (moveFourHomology _ _) = _
-  rw [← moveFourHomology_inclusion, moveFourHomology_comp]
-  change StandardPlane.intersection (moveFourHomology (j.comp f) x) = 0
-  rw [← moveFourHomology_comp, show moveFourHomology j _ = _ from moveFourHomology_inclusion _ _]
-  exact StandardPlane.intersection_disjoint Set.sdiff_subset Set.disjoint_sdiff_left _
-
 /-- Genuine geometric zeros on the two ordered cycles for every forbidden anchor phase. -/
 theorem dsOrdered_intersection_zero (b : Bool) (i : Fin 21) (h : (yangYuCoordinates i).2 0 = 0) :
     (yangYuPlane i).intersectionFunctional (dsOrderedClass b) = 0 := by
@@ -182,7 +166,7 @@ theorem dsOrdered_intersection_zero (b : Bool) (i : Fin 21) (h : (yangYuCoordina
       ⟨ordered_mem_cubic b (chamber_mem_cubic _ _),dsChamber_avoids_first_pair b i h s t⟩
     simpa [unitChain,Finsupp.smul_single] using (chainsIn A 4).smul_mem ((-1 : ℚ)^s.card) hu
   let c : fourCycles A := ⟨(dsOrderedCycle b).val,hs,(dsOrderedCycle b).property.2⟩
-  exact intersection_away _ (fourCycleClass A c)
+  exact (yangYuPlane i).intersectionFunctional_away (fourCycleClass A c)
 
 theorem ds_anchor_zero_columns (i : Fin 21) :
     (yangYuCoordinates i).2 0 = 0 ↔ i ∈ ({7,9,12,17,18,19,20} : Finset (Fin 21)) := by

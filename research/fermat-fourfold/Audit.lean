@@ -1,3 +1,4 @@
+import HodgeFermatPhamSecondIntersection
 import HodgeFermatPhamAnchorVertex
 import HodgeFermatPhamIntegralTests
 import HodgeFermatPhamSymmetricIntersection
@@ -1032,3 +1033,16 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.mem_incidenceColumnLattice_iff_residues
 #print axioms OMA.FermatFourfold.Pham.mem_rationalizedPlaneLattice_iff_residues
 #print axioms OMA.FermatFourfold.Pham.rationalizedPlaneLattice_eq_top_iff_corrected_residues
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.plane_iff
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.normalPair_carrier
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.normalize_swap
+#print axioms OMA.FermatFourfold.PlaneData.intersectionFunctional_away
+#print axioms OMA.FermatFourfold.PlaneData.intersectionFunctional_eq_standard_of_carrier
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.intersection_invariant
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.swap_bounds
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.ordered_bounds
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.ordered_neg
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.second_intersection_zero
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.second_intersections_eq_formula
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.integral_second_intersection_zero
+#print axioms OMA.FermatFourfold.Pham.SecondSwap.second_chambers_inter_plane
