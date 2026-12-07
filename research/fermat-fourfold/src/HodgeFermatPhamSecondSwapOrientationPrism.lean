@@ -45,7 +45,7 @@ theorem chamber_supported (b : Bool) (s : Finset (Fin 5)) (t : BarySimplex 4) :
 def sheets (b : Bool) {k : ℕ} (f : Fin (k+1) → Fin 5) : Chain k (HSpace 5) :=
   ∑ s : Finset (Fin 5), Finsupp.single (vertexPull (dsOrderedChamber b s) f) ((-1 : ℚ)^s.card)
 
-private theorem sheets_supported (b : Bool) {k : ℕ} (f : Fin (k+1) → Fin 5) : ChainIn cubic (sheets b f) := by
+theorem sheets_supported (b : Bool) {k : ℕ} (f : Fin (k+1) → Fin 5) : ChainIn cubic (sheets b f) := by
   apply (chainsIn cubic k).sum_mem
   intro s _
   have h : ∀ t, vertexPull (dsOrderedChamber b s) f t ∈ cubic := fun t =>
@@ -68,7 +68,7 @@ private theorem toggle_at_zero (b : Bool) (i : Fin 5) (s : Finset (Fin 5)) (t : 
       simp [chamberCoordinates,realCoordinates,numerators,bary_affine,hi]
     · by_cases hs : i ∈ s <;> simp [chamberCoordinates,ray,toggle,hs,hj]
 
-private theorem miss (b : Bool) {k : ℕ} (f : Fin (k+1) → Fin 5) (i : Fin 5) (hi : ∀ j, f j ≠ i) :
+theorem miss (b : Bool) {k : ℕ} (f : Fin (k+1) → Fin 5) (i : Fin 5) (hi : ∀ j, f j ≠ i) :
     sheets b f = 0 := by
   unfold sheets
   refine Finset.sum_involution (fun s _ => toggle i s) ?_ ?_ (fun _ _ => Finset.mem_univ _) ?_
@@ -92,7 +92,7 @@ private theorem miss (b : Bool) {k : ℕ} (f : Fin (k+1) → Fin 5) (i : Fin 5) 
   · intro s _
     by_cases hi : i ∈ s <;> simp [toggle,hi]
 
-private theorem sheets_boundary (b : Bool) (f : Fin 6 → Fin 5) :
+theorem sheets_boundary (b : Bool) (f : Fin 6 → Fin 5) :
     boundary 4 (sheets b f) = ∑ i : Fin 6, ((-1 : ℚ)^i.val) • sheets b (f ∘ i.succAbove) := by
   simp only [sheets,map_sum,boundary_single,Finset.smul_sum,Finsupp.smul_single,smul_eq_mul]
   rw [Finset.sum_comm]
