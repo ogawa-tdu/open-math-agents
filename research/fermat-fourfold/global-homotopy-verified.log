@@ -1,0 +1,1107 @@
+Isolated verification of the global Fermat top-degree Koppelman homotopy
+Audit.lean SHA-256 4068ac847e9de1d4f8a6bd91596222a25d13257fc0192869424ddeb1a2b9d21e
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+The preceding verified package contained 392 modules. The incremental verifier checked each retained source digest and its complete imported-module closure. It compiled new sources and every changed module and its reverse dependencies in the isolated build directory. The development build was outside LEAN_PATH.
+The final stage checked every axiom declaration in Audit.lean. The released verify.py rebuilds the full closure in a fresh directory.
+
+Changed and added source digests
+HodgeFermatKoppelmanFarRegular SHA-256 c6498bc8021bc106a0131dc1857b3a244872259890d2a01ef1e29cdb1769226f
+HodgeFermatKoppelmanFubini SHA-256 9a4e73bb75410beec3a871b8e85e3766e01b88a35c75745937e7fa025d49c736
+HodgeFermatKoppelmanGlobalHomotopy SHA-256 951c7a96e9ddb947ec8049e238bf7c905193d09a66aaff9086a763929150ef00
+HodgeFermatKoppelmanGlobalPrimitive SHA-256 d52311036c893783171dc5e0ad629ebed0752cd5d951fe3cd2faecdc8589ebfe
+HodgeFermatKoppelmanGlobalRegular SHA-256 ada826d09f1e99fa94f75156ef7fd1a436045cd5c5c618121a985ccac80ef1fe
+HodgeFermatKoppelmanIntegralForms SHA-256 8aa53d2ab0ec0e5ff766c397ac299639b94ec2dbc8639cee3ded2bb6dd0e67a6
+HodgeFermatKoppelmanIntrinsic SHA-256 3f3d3cd39995b2d1e9585d581fe9b126f273b98cf5ff22740e77148fbadf63a7
+HodgeFermatKoppelmanJointBound SHA-256 da84eeb73b3c7c059939defcc83be607360a8132549d5f348771703d79e271ad
+HodgeFermatKoppelmanLiftTransition SHA-256 b203b55b626bcdb6803dc8b5e495f3fbc22243f93a819c2dbcb6d4c04ed1906f
+HodgeFermatKoppelmanLinearity SHA-256 1d3a841a968e9d73db8ef8ccbae63d5d57c9a70466cfaf70512e19252c25874a
+HodgeFermatKoppelmanMixedBound SHA-256 21f6d88b533f455b1a961357cbfb7098785f833f4e04eb8494e95c42ef881213
+HodgeFermatKoppelmanMixedFubini SHA-256 85a53dacc47e1f9399c0b670ee9bcdffa03c919b51f8d113ccb0234988c10c87
+HodgeFermatKoppelmanMixedRegular SHA-256 51d99715db715adfa86e4e40578529a8f664aa6d50a6285531f64741c991cca8
+HodgeFermatKoppelmanMovingProfile SHA-256 48e9b0f5d5fd7e44d77e13042e1fd4cf449d85fed90b3c61a704ca41e7d806bb
+HodgeFermatKoppelmanOffRegular SHA-256 89da696f288cf901b6f40a447c9e526a75289da26a6fb58acae29d6efaf3eab1
+HodgeFermatKoppelmanPrimitiveRegular SHA-256 14ff9cd81f2d46751e220cce85b6834aa7d17ed6e60aadc50db2d75a3a38f2ad
+HodgeFermatKoppelmanProfileIntegral SHA-256 2b9a007978ab3094aed821aad51b666f40102894d92174646aca053ca19302ec
+HodgeFermatKoppelmanSecant SHA-256 22fe7d3d9c19e293c9252f256916a48f018913a5754851f727b3e0da338b2803
+HodgeFermatKoppelmanSingularity SHA-256 a091d98f0fd08d0fcf57424a58230ea2e048f9d1153ade35f4a240bb65c9237b
+HodgeFermatKoppelmanSourceOverlap SHA-256 8e9c1b2395fbf24bc16aeb86d73337d2ba7237fa052eb7a191b44f82c71dbeb1
+HodgeFermatKoppelmanSourceOverlapCore SHA-256 c0208e03b4105f59443c362901e5b0cb4246a651cb72a74a434e8149799a4034
+HodgeFermatKoppelmanSourceOverlapFrame SHA-256 6962a4d7f34c22672b3463634d1eb00e408028fe7f6a4e7b49cdecc1826cb7d9
+HodgeFermatKoppelmanSourcePairing SHA-256 8024cbfc0770da2ea23e7a7e93418076b3f43b163cf0804bdcc10fa04bbd66e9
+HodgeFermatKoppelmanStokes SHA-256 98b96206d513086fe9d0ae530d14bfce6a7b19f59dec8eaee4975afbf1c0192e
+HodgeFermatKoppelmanTargetOverlap SHA-256 16194ac426159ec2750f6efa182f8a65c824d332b158ba503e34898e015fde78
+HodgeFermatKoppelmanTargetOverlapAlgebra SHA-256 2edeb0c4f3da045f9a933ccef84aeee42dc387e2e7c5d232315c2d8f38daaf29
+HodgeFermatKoppelmanWeakFrame SHA-256 1f385a4c6d5b439e9824c6d765c6971520290c2f4d7e3aff00d95ee615b142fd
+HodgeFermatKoppelmanWeakRegular SHA-256 beb61b4e2ed0070e65f56d8d5dd31480105569fe067b6ed345ca59f19bf9d692
+HodgeFermatMartinelliParametrix SHA-256 5a15b6b0131d01e4b7487ebff7ff0aec86d7f0318538b9809ea313eed26449da
+
+Compilation stage dec2-global-weak
+Retained 369 previously verified, byte-identical modules with unchanged inputs.
+[370/407] HodgeFermatMartinelliParametrix
+[371/407] HodgeFermatKoppelmanLiftTransition
+[372/407] HodgeFermatKoppelmanSingularity
+[373/407] HodgeFermatKoppelmanCofactor
+[374/407] HodgeFermatKoppelmanCofactorMetric
+[375/407] HodgeFermatKoppelmanSingularityBound
+[376/407] HodgeFermatKoppelmanIntegrability
+[377/407] HodgeFermatKoppelmanSourceOverlapCore
+[378/407] HodgeFermatKoppelmanSourceOverlapFrame
+[379/407] HodgeFermatKoppelmanSourceOverlap
+[380/407] HodgeFermatKoppelmanOffRegular
+[381/407] HodgeFermatKoppelmanTargetOverlapAlgebra
+[382/407] HodgeFermatKoppelmanSeparated
+[383/407] HodgeFermatKoppelmanBlowup
+[384/407] HodgeFermatKoppelmanTargetTest
+[385/407] HodgeFermatKoppelmanTargetOverlap
+[386/407] HodgeFermatKoppelmanAnnulus
+[387/407] HodgeFermatKoppelmanJointBound
+[388/407] HodgeFermatKoppelmanLerayLimit
+[389/407] HodgeFermatKoppelmanIntegralForms
+[390/407] HodgeFermatKoppelmanGlobalPrimitive
+[391/407] HodgeFermatKoppelmanSourcePairing
+[392/407] HodgeFermatKoppelmanIntrinsic
+[393/407] HodgeFermatKoppelmanFlux
+[394/407] HodgeFermatKoppelmanFrameAlgebra
+[395/407] HodgeFermatKoppelmanDilationTest
+[396/407] HodgeFermatKoppelmanStokesDifferential
+[397/407] HodgeFermatKoppelmanCutoffError
+[398/407] HodgeFermatKoppelmanFluxFrame
+[399/407] HodgeFermatKoppelmanStokes
+[400/407] HodgeFermatKoppelmanExcision
+[401/407] HodgeFermatKoppelmanChartCurrent
+[402/407] HodgeFermatKoppelmanChartDiagonal
+[403/407] HodgeFermatKoppelmanFubini
+[404/407] HodgeFermatKoppelmanProjectiveCurrent
+[405/407] HodgeFermatKoppelmanMixedBound
+[406/407] HodgeFermatKoppelmanMixedFubini
+[407/407] HodgeFermatKoppelmanGlobalHomotopy
+
+Compilation stage dec2-global-strong
+Retained 403 previously verified, byte-identical modules with unchanged inputs.
+[404/417] HodgeFermatKoppelmanIntrinsic
+[405/417] HodgeFermatKoppelmanFarRegular
+[406/417] HodgeFermatKoppelmanMixedBound
+[407/417] HodgeFermatKoppelmanLinearity
+[408/417] HodgeFermatKoppelmanProfileIntegral
+[409/417] HodgeFermatKoppelmanSecant
+[410/417] HodgeFermatKoppelmanMixedFubini
+[411/417] HodgeFermatKoppelmanGlobalHomotopy
+[412/417] HodgeFermatKoppelmanWeakFrame
+[413/417] HodgeFermatKoppelmanWeakRegular
+[414/417] HodgeFermatKoppelmanMovingProfile
+[415/417] HodgeFermatKoppelmanPrimitiveRegular
+[416/417] HodgeFermatKoppelmanMixedRegular
+[417/417] HodgeFermatKoppelmanGlobalRegular
+
+'OMA.HodgeSurfaceTangent.eq_zero_of_offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HolomorphicSurface.rotation_on_smaller_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HolomorphicSurface.pullback_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HolomorphicSurface.hasSurfaceCharts_projectivized_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HolomorphicSurface.simplexPeriod_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HolomorphicSurface.period_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.projAlg_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.carrier_subset_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.cycle_mem_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_combination_mem_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.smallSupport_yangYu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.standardPlaneCycle_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.projectiveHomeomorph_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.planeCycle_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.planeCycle_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.range_include_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYuClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.planeGram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.linearIndependent_of_planeGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.planeGram_mulVec_hyperplaneSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_complex_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.projPt_mem_iff_restriction_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.carrier_inter_eq_projectivized_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.incidenceFromMinors_eq_kernel_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_kernel_dimension_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.rotateCubic_ne_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.rotateFourHomology_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.isSmoothChain_move_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.period_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.period_rotate_of_eigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatPeriod.two_le_finrank_range_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.period_kernel_of_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.support_of_plane_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.hodge_cycle_support_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.tableDegree_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYuDifferenceBasis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeFourCycles.homotopy_bounds_push_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeFourCycles.moveFourHomology_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.homotopyToCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.coordinateEmbedding_homotopic_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveDegreeFour.standardInclusion_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveDegreeFour.standardClass_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveDegreeFour.standardClass_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveDegreeFour.ambientDegree_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveAmbientFrames.exists_simplexFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Chern.ambientHyperplaneCochain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectivePlaneDegree.cupTwoCocycle_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectivePlaneDegree.kronecker_cup_eq_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectivePlaneDegree.cupSquareDegree_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectivePlaneDegree.chernSquareDegree_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectivePlaneDegree.hyperplaneSquareDegree_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveDegreeFour.compatible_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveDegreeFour.geometricHyperplane_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProjectiveDegreeFour.chernSquare_eq_ambientDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.cubicHyperplane_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.ambient_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.geometricDegree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.cubicClass_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.inclusion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.geometricDegree_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.ker_geometricDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.geometricDegree_yangYu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.geometricDegree_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_difference_degree_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_difference_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.tableDegree_eq_geometricDegree_on_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.treePlane_castAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.tree_constant_of_edges' depends on axioms: [propext, Quot.sound]
+'OMA.FermatFourfold.treeEdge_line_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.treeEdge_carrier_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SharedLine.lineCycle_chern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SharedLine.lineCycle_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.second_betti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.planeCap_degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.curveDegree_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.lineClass_eq_planeCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.cap_eq_of_shared_curve_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.curveDegree_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.curveDegree_yangYuLineClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYuLineClass_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.cubicCap_eq_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.treePlane_cap_eq_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.hyperplaneCap_yangYu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.treeSupport_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.treeSupport_subset_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.tree_cap_difference_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_difference_bounds_on_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.hyperplaneCap_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.hyperplaneCap_on_plane_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.hyperplaneCap_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_difference_cap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_difference_cap_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.hyperplaneCap_plane_span_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.primitiveHodge_plane_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.capped_plane_span_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.polynomialVector_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.polynomialVector_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.contDiff_projPt_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.triangle_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.triangle_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.cycle_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.cycle_chern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.cycle_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.standardLine_second_betti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.standardLine_degree_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.cycle_class_eq_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothLine.cycle_difference_bounds_on_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.SmoothPlane.cycle_isSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.SmoothPlane.smoothLine_cycle_isSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.symmetricSquare_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.smoothCycle_isSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.smoothCycle_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.smoothCycle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.smoothCycle_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.smooth_difference_bounds_on_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.cubicClass_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_plane_span_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_difference_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_primitiveHodge_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.primitive_plane_span_finrank_of_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_combination_primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.smooth_support_of_plane_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.diagonal_eq_plane_span_of_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneLocalClass.induced_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneLocalClass.include_punctured_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneLocalClass.plane_toRel_fundamental_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.PlaneData.localize_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.localize_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SingularComparison.supportedHomologyEquiv_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.IntersectionComparison.relativeClass_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.IntersectionComparison.relativeClass_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.IntersectionComparison.away_excision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.IntersectionComparison.retain_localized_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.disjoint_rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.inter_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.normalRestriction_real_det_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.normalPairMap_homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.finrank_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.lineChart_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.pointChart_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.firstChart_plane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.LinePurity.chartHomologyIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.CubicLinePurity.removedLine_degreeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.CubicLinePurity.removedLine_degreeFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.cubicPlaneRelativeIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.cubicPlaneRelative_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.residual_meets_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.normalProjection_vertex_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.projectionDomain_localClass_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.projective_linear_H4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.projectionIntersection_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.subset_projectionDomain_of_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection_disjoint_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection_rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.last_ne_rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.supportedEvaluation_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlaneNormal.supportedEvaluation_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.StandardPlane.intersection_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneTransport.normalize_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneTransport.normalize_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneTransport.normalizeHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneTransport.normalize_mem_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneTransport.normalize_cubicClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.intersectionFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.PlaneData.intersectionFunctional_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.PlaneData.intersectionFunctional_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.auxiliaryIncidence_zero_or_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliaryIncidence_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliaryIncidence_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliaryIncidence_abs_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliary_incidence_from_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliary_kernel_dimension_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliary_kernel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliary_disjoint_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliary_singleton_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliaryEvaluation_yangYu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.auxiliaryEvaluation_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_span_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_differences_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYu_primitive_span_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.yangYuPrimitiveBasis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.diagonal_eq_plane_span_of_eigenperiod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.deform_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.continuous_deform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.deform_one_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.deform_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.fibreHomotopyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.patchFourHomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.glue_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.glue_isQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.affineAmbient_fourHomology_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.geometricDegree_zero_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.lastChartEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.chamber_in_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.lastChartFourHomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.affineImage_le_degreeKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.infinity_plane_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.affineImage_eq_degreeKernel_of_infinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.normProjector_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.normProjector_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.normRelations_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.projectiveModule_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.splitDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.character_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.character_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.character_first_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.boundary_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.cycle_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.cycle_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.cycleMap_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.translatedClass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.official_betti_of_cycleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.coordinateNorm_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.coordinateNorm_translatedCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.phamClass_rotation_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.exists_homology_character_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.exists_normalized_eigencharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.affineVolumePullback_eq_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.integral_density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.integral_affineVolumePullback_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.character_factor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.simplexPeriod_affineForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.cycle_affineForm_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.cycle_affineForm_period_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.betti_upper_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.betti_lower_of_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.betti_and_diagonal_of_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.betti_and_diagonal_of_residue_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Join.mem_topCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Join.signedChamberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Join.signedChamberEquiv_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Join.topCycles_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.descends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.descend_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.project_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.exists_nonzero_eigenperiod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.rotate_offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.diagonal_le_project_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.diagonal_eq_span_of_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.characterForm_offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.characterForm_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.period_characterForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.project_descend_characterForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Eigenperiod.characterForm_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Join.simplex_face_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Join.realize_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Join.realize_signedChamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Join.realizeCycles_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.affineForm_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.rotate_cycle_affineForm_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.affine_period_pair_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hatcher.Simplex.doubleSimplexFundamentalClass_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.differenceClass_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.affineCycleMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.punctureComplement_contractible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.punctureRelativeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.affinePunctureEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.affine_four_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.affineCycleMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.projection_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.projection_isQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.branch_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.regularFibreEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.projection_eq_iff_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.deck_affineCycleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.deck_cycleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.norm_cycleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.infinityBoundary_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.boundary_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.Tube.homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.Tube.stays_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.relative_deck_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.kills_norm_of_affine_spanning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.compactification_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.projectivePhamEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.affine_image_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.compactified_span_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Infinity.compactified_span_eq_trace_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Flag.relativeFlatIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.FlagThom.flatThom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.FlagThom.flatThomBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreFour_two_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.AffineSkeleton.PuncturedJoin.fibreThree_zero_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.infinity_four_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.official_pham_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.official_betti_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.projectivePhamDegreeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.degree_kernel_eq_pham_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.degree_kernel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.doublePole_change_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.chartDoublePole_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.chartDoublePole_closed_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.radialPullback_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.radialKernel_normalized_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.radial_cubic_linking_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.boundary_tubePrism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.tubePrism_cycle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.tubePeriod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.cycle_tubePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.translated_affinePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.translated_tubePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Jacobian.ideal_eq_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Jacobian.gradedPiece_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Jacobian.middle_residue_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.doublePole_coordinate_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.allOnes_residue_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.phamClass_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.exists_homology_tube_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.exists_tube_normalized_eigenfunctional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.existsUnique_primitive_tube_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.PoleReduction.affine_pole_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.PoleReduction.chart_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.PoleReduction.real_affine_pole_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCech.overlap_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCech.homogeneous_eq_cech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.form_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.form_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.form_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.correction_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.correction_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.mixed_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.mixed_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.MovingResidue.meridian_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.MovingResidue.sweep_meridian_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.normalized_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.mixed_meridian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.AffineTransgression.coefficient_eq_radial_add_extDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.AffineTransgression.hermitian_mixed_eq_radial_add_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueChart.affineCycle_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueChart.affineCycle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueChart.period_change_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueChart.mixed_period_eq_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueChart.mixed_period_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.CorrectionDensity.integral_weightedDensity_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CorrectionDensity.chart_correction_chamber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CorrectionDensity.cycle_correction_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CorrectionDensity.cycle_correction_period_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CorrectionDensity.cycle_form_period_ne_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.PotentialRotation.extDeriv_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.PotentialRotation.extDeriv_rotation_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.SmoothStokes.stokes_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SmoothStokes.stokes_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SmoothStokes.integral_extDeriv_on_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SmoothStokes.period_add_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.mixed_closed_mapsTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.mixed_tangentially_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.period_boundary_of_tangentially_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.period_boundary_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.ClosedChart.exists_smooth_retraction_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.ClosedChart.exists_smooth_neighborhood_retraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.SmoothRelativeApprox.exists_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.exists_smooth_four_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.unique_descent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.mixed_boundary_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.period_sub_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.corrected_period_eq_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.extracted_component_period_ne_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.SmoothRelativeApprox.exists_smooth_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.cubic_smooth_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.vanishes_of_tangentially_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.test_unique_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.mixed_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.mixedHomologyPeriod_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.mixedHomologyPeriod_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.exists_mixed_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.negative_degree_on_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.exists_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.negative_coefficient_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.correctionCoefficient_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.correction_line_on_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.correctionCoefficient_line_not_holomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.exists_chart_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.corrected_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.corrected_offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.mixed_homology_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.mixed_homology_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.corrected_official_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.frame_normal_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.frame_exists_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.frame_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.coefficient_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.hol_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.lift_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.TopCoefficient.differentiableAt_of_volume_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.coefficient_holomorphic_of_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.not_form_offDiagonal_of_nonholomorphic_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.chart_correction_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.contract_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.oneForm_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.diagonal_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.cubic_kernel_degrees' does not depend on any axioms
+'OMA.FermatFourfold.Pham.GlobalResidue.extend_smooth_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.GlobalResidue.ChartPotentialOn.exists_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.official_residue_of_neighborhood_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.CanonicalVanishing.LineChart.raw_component_not_offDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.norm_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.coefficient_locallyIntegrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.wirtinger_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.sum_wirtinger_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.regularizedCoefficient_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.regularized_wirtinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.regularized_sum_wirtinger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.mass_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.mass_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.normalizedDensity_dilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.integral_normalizedDensity_dilate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.normalizedDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.normalizedDensity_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.integral_normalizedDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.tendsto_normalizedDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.tendsto_integral_wirtinger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.norm_regularizedCoefficient_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.tendsto_regularizedCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.tendsto_integral_regularizedCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.integral_mul_wirtinger_eq_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.integral_regularizedCoefficient_wirtinger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.distributional_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.chartTest_zeroExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_chartTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.tendsto_normalizedDensity_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.integrableOn_coefficient_changeCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_changeCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_changeCoordinates_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.tendsto_normalizedDensity_changeCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.exists_chart_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.exists_projectiveChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.symm_smoothOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_hol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_det_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_real_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_det_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_cocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_det_cocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.oriented_overlap_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.integral_oriented_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.tendsto_oriented_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.exists_finite_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.chartTest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.chartPairing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.chartPairing_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.chartPartition_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.ChartPartition.pairing_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.ChartPartition.integrable_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.ChartPartition.integral_eq_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.projective_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.projective_diagonal_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.projective_diagonal_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.wirtinger_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.cutoff_terms_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.distributional_divergence_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.projective_cutoff_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.projective_cutoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiTopFrame_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiTopFrame_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiTopFrame_standard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.topFrame_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.antiMultiplier_cocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.topFrame_overlap_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.gram_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.gram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.gram_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.gram_affine_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.chart_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.gram_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.tangent_gram_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.tangent_gram_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.alpha_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.alpha_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.horizontal_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.horizontal_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.horizontal_change_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_horizontal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.heferOne_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.heferOne_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_holomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.weightedHefer_dbar_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.dbar_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.alphaMixed_eq_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.alpha_weight_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.dbar_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Hefer.Projective.gamma_koszul_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.localCoefficient_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.wirtinger_localCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.localCoefficient_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.antiThreeFrame_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.dbarThree_smul_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.localTopPrimitive_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.localTopPrimitive_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.dbar_localTopPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.projective_local_top_homotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.transition_smoothAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.dbar_pullThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.localTopPrimitive_overlap_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.exists_localTopPrimitive_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.primitive_difference_cocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.applyRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.exterior_determinantKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.polarizedGram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.applyRow_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayRow_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayRow_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.polarizedForm_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.exists_tangent_gram_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.tangentFrame_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.frame_real_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.frameJacobian_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.frozen_density_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanGram.frozen_singular_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanDbar.realize_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanDbar.realization_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.chart_lift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.solvedValue_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.hefer_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.graph_normal_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.residueFactor_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.residueFactor_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.polarizedGram_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.extDeriv_polarizedKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.polarizedKernel_jointHol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.mixedWedgeCoefficient_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.polarizedWedge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.affineNumerator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.polarizedKernel_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.ordinaryKernel_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lift_smoothAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.chartForm_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_chartForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_lerayChartForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.kernel_target_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.kernel_source_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.kernel_source_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.eta_row_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.mixedWedge_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.flat_normalization_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.graph_tangent_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.hefer_graph_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.residueFactor_frozen_determinant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.ordinaryKernel_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.residueFactor_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_source_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.polarizedGram_tangentFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanLeray.frozen_determinant_jacobian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_jointSmooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.kernel_annulus_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.hasFDerivAt_compactIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbarThree_compactIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_const_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_annulus_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.normalized_lerayChartForm_annulus_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_lerayIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_lerayIntegral_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_cutoff_flux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.exists_unit_leray_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.Martinelli.exists_conjugate_wirtinger_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxTriple_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.wirtinger_in_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_signed_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxTriple_removeNth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_off_stokes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_bulk_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.fluxCutoff_wirtinger_off' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_moving_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_weighted_cutoff_flux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_test_flux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.leray_target_test_integrableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.leray_target_test_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dilatedTest_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.frameDerivative_dilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.frameDerivative_excision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.integral_translate_dilate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.boundary_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.wirtinger_frame_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.wirtinger_frame_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.standard_cutoff_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.standard_test_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.chart_current_of_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_tangent_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_chart_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartPairing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartPairing_iterated_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.leraySubordinatePairing_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_partition_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayProjectivePairing_diagonal_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.ResidueCharts.ProjectiveChart.lift_transition_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.polarizedKernel_target_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_target_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_source_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_source_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_two_point_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_uniform_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_joint_locallyIntegrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_mixed_locallyIntegrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_separated_stokes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChart_mixed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChart_mixed_pairing_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.lerayChart_mixed_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.sourceForm_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_antiSlot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.source_diagonal_substitution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.partition_source_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_partition_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.graphSecant_gram_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.graphProfile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.graphProfile_smoothAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.profileIntegral_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.sameChart_primitive_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_flux_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_of_weak_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.dbar_globalPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.projectiveTopHomotopy_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.FermatFourfold.Pham.KoppelmanOff.projective_top_homotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Verified 417 source modules and 635 axiom audits.

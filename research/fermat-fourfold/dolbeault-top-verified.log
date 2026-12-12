@@ -1,0 +1,102 @@
+Smooth top-degree Dolbeault cohomology of the Fermat cubic fourfold
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit 57e7a1e79eb78825b000bbb5f87820150e4b5abf
+Audit.lean SHA-256 55b862ecd1fd693a4e0f835c5734f7a30beca5897ce77abfca0023ace15384eb
+
+The isolated verifier compared source digests and transitive imports against the preceding verified build.
+It rebuilt new and changed modules and their reverse dependencies. The development build was outside LEAN_PATH.
+The distributed verify.py reproduces the full package from source in a fresh directory.
+
+Changed or added Lean source digests
+src/HodgeFermatDolbeaultForms.lean  a37f7fab2d015c69bedd3bf9f7f3b9ba73347f4cdef19146574233a05f9c4cd8
+src/HodgeFermatDolbeaultTop.lean  92084308948f31d0ea34abbc72ac64f3f24d371b81b9c13dec657d31d1b14be2
+src/HodgeFermatDolbeaultVanishing.lean  a290cee8e6fc9353ba0c58bfcae63b3dc9caf9dc48b206bd160d163e18e696dd
+src/HodgeFermatKoppelmanFarRegular.lean  90be138f8280411b730ab09af5bb2584cd95ebcaa412c28f5c517d5b24ce4f75
+src/HodgeFermatKoppelmanMixedRegular.lean  c1c02a7ea3597fef8af9d4d77e2c1160827b8f94d284baa3cdca14620d8c2511
+src/HodgeFermatKoppelmanOffRegular.lean  10631782c1dc45465a0b7c2e1fb4d9d60d90c6d3345137fd7a68e3855ae1d2c2
+src/HodgeFermatKoppelmanPrimitiveRegular.lean  18976aff37a9f31dc36190250e76f3af1ff238b30f1ecd2e2c6f1c332c56d1ea
+src/HodgeFermatKoppelmanProfileIntegral.lean  b084c8f346552a9e6dd55cf1686d2fe9184db3903e46306e73db81c96e439b22
+src/HodgeFermatKoppelmanSmoothFar.lean  85b1ec72d2e8a94cd1583a426bd6e507ddb8e3d3e14a98d88f0d4185af175a8a
+src/HodgeFermatKoppelmanSmoothInput.lean  c89315b45a9b8ff4164f996211b1ce6979ac7d6a3f825d18f15c14a98e35bc6d
+src/HodgeFermatKoppelmanSmoothProfileIntegral.lean  cf361583fee6476988fe5c93f9bbec44014d11f61eec388811f1b010317cd5bf
+src/HodgeFermatKoppelmanSmoothTop.lean  b806bce2b3d9839e874fc8ebc350da8a6fa7f5947cf91ae25b66ca566eb441b0
+
+dec2-global-smooth-base
+Retained 391 previously verified, byte-identical modules with unchanged inputs.
+[392/419] HodgeFermatKoppelmanSmoothProfileIntegral
+[393/419] HodgeFermatKoppelmanProfileIntegral
+[394/419] HodgeFermatKoppelmanOffRegular
+[395/419] HodgeFermatKoppelmanSeparated
+[396/419] HodgeFermatKoppelmanTargetTest
+[397/419] HodgeFermatKoppelmanStokesDifferential
+[398/419] HodgeFermatKoppelmanJointBound
+[399/419] HodgeFermatKoppelmanStokes
+[400/419] HodgeFermatKoppelmanExcision
+[401/419] HodgeFermatKoppelmanChartCurrent
+[402/419] HodgeFermatKoppelmanChartDiagonal
+[403/419] HodgeFermatKoppelmanFubini
+[404/419] HodgeFermatKoppelmanProjectiveCurrent
+[405/419] HodgeFermatKoppelmanIntegralForms
+[406/419] HodgeFermatKoppelmanGlobalPrimitive
+[407/419] HodgeFermatKoppelmanFarRegular
+[408/419] HodgeFermatKoppelmanMixedBound
+[409/419] HodgeFermatKoppelmanIntrinsic
+[410/419] HodgeFermatKoppelmanLinearity
+[411/419] HodgeFermatKoppelmanPrimitiveRegular
+[412/419] HodgeFermatKoppelmanMixedFubini
+[413/419] HodgeFermatKoppelmanSmoothInput
+[414/419] HodgeFermatKoppelmanMixedRegular
+[415/419] HodgeFermatKoppelmanSourcePairing
+[416/419] HodgeFermatKoppelmanGlobalHomotopy
+[417/419] HodgeFermatKoppelmanWeakFrame
+[418/419] HodgeFermatKoppelmanWeakRegular
+[419/419] HodgeFermatKoppelmanGlobalRegular
+Verified 419 source modules and 642 axiom audits.
+
+dec2-global-smooth-sections
+Retained 415 previously verified, byte-identical modules with unchanged inputs.
+[416/423] HodgeFermatKoppelmanSmoothFar
+[417/423] HodgeFermatKoppelmanFarRegular
+[418/423] HodgeFermatKoppelmanPrimitiveRegular
+[419/423] HodgeFermatKoppelmanMixedRegular
+[420/423] HodgeFermatKoppelmanGlobalRegular
+[421/423] HodgeFermatKoppelmanSmoothTop
+[422/423] HodgeFermatDolbeaultForms
+[423/423] HodgeFermatDolbeaultTop
+Verified 423 source modules and 654 axiom audits.
+
+dec2-global-dolbeault-final
+Retained 423 previously verified, byte-identical modules with unchanged inputs.
+[424/424] HodgeFermatDolbeaultVanishing
+Verified 424 source modules and 660 axiom audits.
+
+Added declaration audits
+OMA.FermatFourfold.Pham.KoppelmanOff.of_frameEvaluations_order  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.chartNumerator_CN  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.lerayChartForm_joint_CN  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.compactProfileIntegral_CN  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.compactProfileIntegral_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.profileIntegral_CN  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.weightedTopCoeff_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.compactIntegral_CN  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.farIntegral_CN  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_CN_of_sameChart  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.sameChart_primitive_CN  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.sourcePrimitive_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.globalPrimitive_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.KoppelmanOff.projectiveTopHomotopy_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.antiFive_zero  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.dbar_apply  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.dbarTop_unique  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.topForms_closed  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.class_eq_zero_iff  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.class_eq_iff  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.dbar_surjective  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.dbar_range_eq_top  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.h04_subsingleton  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.h04_eq_zero  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.FermatDolbeault.h04_finrank  [propext, Classical.choice, Quot.sound]
+
+Verified 424 source modules and 660 axiom audits.
