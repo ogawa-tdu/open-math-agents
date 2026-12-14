@@ -1,3 +1,8 @@
+import HodgeFermatIntegralHodge
+import HodgeFermatIntegralPrimitiveBasis
+import HodgeFermatIntegralFullBasis
+import HodgeFermatPhamRowSplitting
+import HodgeFermatDualReduction
 import HodgeFermatPhamZeroIntersections
 import HodgeFermatPhamSecondIntersection
 import HodgeFermatPhamAnchorVertex
@@ -1068,3 +1073,91 @@ import HodgeFermatKoppelmanProjectiveCurrent
 #print axioms OMA.FermatFourfold.Pham.RowSwap.intersection_zero_of_predicted_zero
 #print axioms OMA.FermatFourfold.Pham.RowSwap.integral_intersection_zero_of_predicted_zero
 #print axioms OMA.FermatFourfold.Pham.RowSwap.thirteen_point_intersections
+#print axioms OMA.FermatFourfold.Pham.AxisRotation.rotate_rep
+#print axioms OMA.FermatFourfold.Pham.AxisRotation.rotate_three
+#print axioms OMA.FermatFourfold.Pham.AxisRotation.norm_cycle
+#print axioms OMA.FermatFourfold.Pham.AxisRotation.norm_base
+#print axioms OMA.FermatFourfold.Pham.Covariance.compare
+#print axioms OMA.FermatFourfold.Pham.Covariance.compare_perm
+#print axioms OMA.FermatFourfold.Pham.RowTransport.word_data
+#print axioms OMA.FermatFourfold.Pham.RowTransport.slot_data
+#print axioms OMA.FermatFourfold.Pham.RowTransport.permute_word
+#print axioms OMA.FermatFourfold.Pham.RowTransport.transport
+#print axioms OMA.FermatFourfold.Pham.RowTransport.nonzero_case
+#print axioms OMA.FermatFourfold.Pham.dsOrdered_intersection
+#print axioms OMA.FermatFourfold.Pham.dsOrdered_integral_intersection
+#print axioms OMA.FermatFourfold.Pham.dsOrdered_intersection_formula
+#print axioms OMA.FermatFourfold.Pham.geometricMixed_eq
+#print axioms OMA.FermatFourfold.Pham.geometricMixed_det
+#print axioms OMA.FermatFourfold.Pham.dsRowCoordinates_combination
+#print axioms OMA.FermatFourfold.Pham.dsRowSplitting
+#print axioms OMA.FermatFourfold.Pham.dsRowSplitting_combination
+#print axioms OMA.FermatFourfold.Pham.dsRow_divisibility_iff
+#print axioms OMA.FermatFourfold.Pham.dsRow_primitive_of_coprime
+#print axioms OMA.FermatFourfold.Pham.CanonicalSigns.evaluation
+#print axioms OMA.FermatFourfold.Pham.ChartUndo.fromOrdered_rep
+#print axioms OMA.FermatFourfold.Pham.ChartUndo.fromOrdered_chamber
+#print axioms OMA.FermatFourfold.Pham.ChartUndo.fromOrdered_cycle
+#print axioms OMA.FermatFourfold.Pham.ChartUndo.fromOrdered_class
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.paired
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.slot_certificate
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.exp_certificate
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.column_residues
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.corrected_residues
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.transport
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.auxiliary_intersection
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.corrected_evaluation
+#print axioms OMA.FermatFourfold.Pham.AuxiliarySigns.corrected_vanish
+#print axioms OMA.FermatFourfold.Pham.rationalizedPlaneLattice_eq_top
+#print axioms OMA.FermatFourfold.Pham.integralPeriodKernel_decomposition
+#print axioms OMA.FermatFourfold.Pham.integralPeriodKernel_decomposition_symm_apply
+#print axioms OMA.FermatFourfold.Pham.integral_period_unique_mod_torsion
+#print axioms OMA.FermatFourfold.Pham.integral_plane_span_eq_iff_torsion_free
+#print axioms OMA.FermatFourfold.Pham.IntegralCoordinates.affine_coords
+#print axioms OMA.FermatFourfold.Pham.IntegralCoordinates.coords_int
+#print axioms OMA.FermatFourfold.Pham.IntegralCoordinates.coords_in_norm
+#print axioms OMA.FermatFourfold.Pham.IntegralCoordinates.reduce_to_affine
+#print axioms OMA.FermatFourfold.Pham.integral_first_trace
+#print axioms OMA.FermatFourfold.Pham.IntegralDeck.onAffine_commutes
+#print axioms OMA.FermatFourfold.Pham.IntegralDeck.norm_compactify_of_first_trace
+#print axioms OMA.FermatFourfold.Pham.IntegralDeck.integralToSupported_raw
+#print axioms OMA.FermatFourfold.Pham.IntegralDeck.norm_compactify
+#print axioms OMA.FermatFourfold.Pham.NormMinor.corner_apply
+#print axioms OMA.FermatFourfold.Pham.NormMinor.corner_inverse
+#print axioms OMA.FermatFourfold.Pham.NormMinor.corner_unimodular
+#print axioms OMA.FermatFourfold.Pham.NormMinor.column_apply
+#print axioms OMA.FermatFourfold.Pham.NormMinor.restrict_injective
+#print axioms OMA.FermatFourfold.Pham.NormMinor.integral_relations
+#print axioms OMA.FermatFourfold.Pham.NormMinor.raw_apply
+#print axioms OMA.FermatFourfold.Pham.integralNormColumn_cast
+#print axioms OMA.FermatFourfold.Pham.integral_relation_expansion
+#print axioms OMA.FermatFourfold.Pham.integralNormColumn_independent
+#print axioms OMA.FermatFourfold.Pham.integral_compactification_kernel
+#print axioms OMA.FermatFourfold.Pham.integral_compactification_kernel_eq_norm
+#print axioms OMA.FermatFourfold.Pham.integral_compactification_kernel_rank
+#print axioms OMA.FermatFourfold.Pham.integralToOfficial_injective
+#print axioms OMA.FermatFourfold.Pham.integral_H4_torsion_free
+#print axioms OMA.FermatFourfold.Pham.integral_plane_span_eq_period_kernel
+#print axioms OMA.FermatFourfold.Pham.integral_period_zero_iff_unique_planes
+#print axioms OMA.FermatFourfold.Pham.integralPeriodKernelBasis
+#print axioms OMA.FermatFourfold.Pham.integralPeriodKernelBasis_apply
+#print axioms OMA.FermatFourfold.Pham.integral_hodge_iff_unique_planes
+#print axioms OMA.FermatFourfold.Pham.integralAuxiliary_yangYu
+#print axioms OMA.FermatFourfold.Pham.integralAuxiliary_pham
+#print axioms OMA.FermatFourfold.Pham.numerator_plane_sum
+#print axioms OMA.FermatFourfold.Pham.recover_plane_sum
+#print axioms OMA.FermatFourfold.Pham.integral_hodge_reconstruction
+#print axioms OMA.FermatFourfold.Pham.integralFullBasis
+#print axioms OMA.FermatFourfold.Pham.integralFullBasis_inl
+#print axioms OMA.FermatFourfold.Pham.integralFullBasis_base
+#print axioms OMA.FermatFourfold.Pham.integralFullBasis_rotated
+#print axioms OMA.FermatFourfold.Pham.integral_full_finrank
+#print axioms OMA.FermatFourfold.Pham.integralPrimitiveHodge_iff
+#print axioms OMA.FermatFourfold.Pham.integral_primitive_difference_span
+#print axioms OMA.FermatFourfold.Pham.integralPrimitiveHodgeBasis
+#print axioms OMA.FermatFourfold.Pham.integralPrimitiveHodgeBasis_apply
+#print axioms OMA.FermatFourfold.Pham.integralPrimitiveHodge_finrank
+#print axioms OMA.FermatFourfold.Pham.DualReduction.factors_iff_plane_values
+#print axioms OMA.FermatFourfold.Pham.DualReduction.evalCocycle
+#print axioms OMA.FermatFourfold.Pham.DualReduction.single_reading
+#print axioms OMA.FermatFourfold.Pham.DualReduction.fermat_middle_H2
