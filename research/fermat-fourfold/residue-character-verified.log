@@ -1,0 +1,73 @@
+Griffiths residue character and periods on the Fermat cubic fourfold, 2026-12-03
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Base commit 2063768ea2f2f2856c981a731f7e3433107da0b7
+Audit.lean SHA-256 88eb42b8f80da8f9aa84fb90f460c883510e66905ceda3f2dc5782fe3794d390
+
+The isolated verifier compared source digests and transitive imports against the preceding verified build.
+It rebuilt new and changed modules and their reverse dependencies. The development build was outside LEAN_PATH.
+The distributed verify.py reproduces the full package from source in a fresh directory.
+The last wave replaced the provisional single-period lemmas with unconditional statements and audited the final declarations.
+
+Changed or added Lean source digests
+src/HodgeFermatGriffithsCharacter.lean  1b1b519154a48adc2e0531bbb7c19957c6a6d15e9f645aebf52c54711c3effee
+src/HodgeFermatPeriodCoordinates.lean  844721fc245d7809adbe65f0e3d9200fa57c5974d13c8d356f066a98b1aa4934
+src/HodgeFermatResidueDiagonalAction.lean  b42e7264aa3a61547f16f12f4e1b14a867181aaaa9a16797a5b6fd7ab3168aec
+src/HodgeFermatResidueTranslates.lean  4d4eb01cc8a5f62cadd2fdd2524579947717755764c2bd44152082d22a4798bd
+src/HodgeFermatSinglePeriod.lean  d48ddcba13dd7ee15508d5589b52acc7310306ca6cdef0490fcce4b410429886
+
+dec2-global-dec3-character-base
+Retained 433 previously verified, byte-identical modules with unchanged inputs.
+[434/434] HodgeFermatSinglePeriod
+Verified 434 source modules and 697 axiom audits.
+
+dec2-global-dec3-character-diagonal
+Retained 434 previously verified, byte-identical modules with unchanged inputs.
+[435/435] HodgeFermatResidueDiagonalAction
+Verified 435 source modules and 698 axiom audits.
+
+dec2-global-dec3-character-translate
+Retained 425 previously verified, byte-identical modules with unchanged inputs.
+[426/435] HodgeFermatResidueTranslates
+[427/435] HodgeFermatPhamSurvival
+[428/435] HodgeFermatResidueDescent
+[429/435] HodgeFermatResidueDescentContinuous
+[430/435] HodgeFermatResidueHomologyTest
+[431/435] HodgeFermatPureGriffiths
+[432/435] HodgeFermatResiduePlaneSpan
+[433/435] HodgeFermatResidueOrbit
+[434/435] HodgeFermatMiddleHodge
+[435/435] HodgeFermatSinglePeriod
+Verified 435 source modules and 701 axiom audits.
+
+dec2-global-dec3-character-griffiths
+Retained 435 previously verified, byte-identical modules with unchanged inputs.
+[436/436] HodgeFermatGriffithsCharacter
+Verified 436 source modules and 705 axiom audits.
+
+dec2-global-dec3-character-final
+Retained 435 previously verified, byte-identical modules with unchanged inputs.
+[436/437] HodgeFermatSinglePeriod
+[437/437] HodgeFermatPeriodCoordinates
+Verified 437 source modules and 709 axiom audits.
+
+Added declaration audits
+OMA.FermatFourfold.Pham.GlobalResidue.mixed_translate  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.translatedCycle_smooth  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.period_translate  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.period_of_character_on  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.mixed_period_translate  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.residue_translated_pham  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.griffiths_translated_tube  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.residue_rotate_pham  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.residue_eigen  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.diagonal_eq_single_period_kernel  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_hodge_iff_single_period  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.middle_support_of_single_period  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.residue_in_planePhamBasis  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.eisenstein_value_injective  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.residue_coordinate_formula  [propext, Classical.choice, Quot.sound]
+OMA.FermatFourfold.Pham.residue_range  [propext, Classical.choice, Quot.sound]
+
+Verified 437 source modules and 709 axiom audits.
