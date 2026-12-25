@@ -1,0 +1,286 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Modules 968 cached 966
+Verified HSPMain
+OMA.HodgeKodaira.Pairing.precise_atlas {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (L : HolLine Y d) {ε : ℝ} (hε : 0 < ε) :
+  ∃ p T C,
+    (∀ (i : ↥p), Centered ↑i) ∧
+      ∀ (i : ↥p),
+        ∀ u ∈ Active T.w i, |vol T.w C i u - 1| ≤ ε ∧ ∀ (r l : Fin d), ‖gram T.w C i u r l - if r = l then 1 else 0‖ ≤ ε
+OMA.HodgeKodaira.Pairing.inverse_cut (d : ℕ) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L : HolLine Y d} {p : Finset (Patch L)}
+        (P : WeightedCover p) (C : (j : ↥p) → Chart ↑j) (i : ↥p) (K : Set (OMA.S_wp_hodge_conjecture.HChartSpace d)),
+        IsCompact K →
+          K ⊆ Active P i →
+            (∀ x ∈ Active P i, ∀ (j l : Fin d), ‖gram P C i x j l - if j = l then 1 else 0‖ ≤ ε) →
+              ∃ A D,
+                (∀ (j l : Fin d) (m : ℕ), ContDiff ℝ (↑m) (A j l)) ∧
+                  (∀ (x : OMA.S_wp_hodge_conjecture.HChartSpace d), (sqMat fun j l => A j l x) ≤ 1 / 8) ∧
+                    (∀ (j l : Fin d) (x y : OMA.S_wp_hodge_conjecture.HChartSpace d),
+                        ‖A j l x - A j l y‖ ≤ D * dist x y) ∧
+                      ∀ x ∈ K, ∀ (j l : Fin d), A j l x = (1 - (gramMatrix P C i x)⁻¹) j l
+OMA.HodgeKodaira.Pairing.capture_threshold {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L : HolLine Y d}
+  {p : Finset (Patch L)} (P : WeightedCover p) (C : (i : ↥p) → Chart ↑i)
+  (S : ↥p → Set (OMA.S_wp_hodge_conjecture.HChartSpace d)) (hc : ∀ (i : ↥p), IsCompact (S i))
+  (ha : ∀ (i : ↥p), S i ⊆ Active P i) (cover : ∀ x ∈ Y, ∃ i, x ∈ (↑i).point '' S i)
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) :
+  ∃ D,
+    0 < D ∧
+      ∀ (c : (i : ↥p) → LocalEnergy.Coefficients P i),
+        (∀ (i : ↥p), ∀ x ∈ S i, D ≤ (c i).χ x) →
+          ∀ {B : HolLine Y d} (F : Frames L B) (M : HermMetric B) (s : SmoothSec B),
+            8 * ‖(dbL2 P F M) s‖ ^ 2 ≤ ∑ i, ∑ j, (c i).capture (((↑((dbL2 P F M) s)).ofLp i).ofLp j)
+OMA.HodgeKodaira.Pairing.lift_test {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L B : HolLine Y d}
+  {p : Finset (Patch L)} (P : WeightedCover p) (C : (i : ↥p) → Chart ↑i) (i : ↥p) (F : Frames L B)
+  {S : Set (OMA.S_wp_hodge_conjecture.HChartSpace d)} (hS : IsCompact S) (hsub : S ⊆ Active P i)
+  (f : OMA.S_wp_hodge_conjecture.HChartSpace d → ℂ) (sm : ∀ u ∈ Active P i, ∀ (k : ℕ), ContDiffAt ℝ (↑k) f u)
+  (zero : ∀ u ∉ S, f u = 0) :
+  ∃ t,
+    (∀ u ∈ Active P i, t.val (F.idx ↑i) ((↑i).point u) = f u) ∧
+      (∀ u ∈ Active P i, ∀ (k : Fin d), t.secDb (F.idx ↑i) (↑i).g u k = OMA.HodgeLefschetz.db k f u) ∧
+        (∀ (j : ↥p), ∀ u ∈ (↑j).K, (↑j).point u ∉ (↑i).point '' S → t.val (F.idx ↑j) ((↑j).point u) = 0) ∧
+          ∀ (j : ↥p), ∀ u ∈ (↑j).K, (↑j).point u ∉ (↑i).point '' S → ∀ (k : Fin d), t.secDb (F.idx ↑j) (↑j).g u k = 0
+OMA.HodgeKodaira.Pairing.embed_change {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L B : HolLine Y d}
+  {p : Finset (Patch L)} (P : WeightedCover p) (C : (i : ↥p) → Chart ↑i) (i : ↥p) (F : Frames L B) (M : HermMetric B)
+  (t s : SmoothSec B) {S : Set (OMA.S_wp_hodge_conjecture.HChartSpace d)} (hc : IsCompact S) (ha : S ⊆ Active P i)
+  (hz : ∀ (j : ↥p), ∀ y ∈ (↑j).K, (↑j).point y ∉ (↑i).point '' S → t.val (F.idx ↑j) ((↑j).point y) = 0) :
+  inner ℂ ((embedL2 P F M) t) ((embedL2 P F M) s) =
+    ∫ (u : OMA.S_wp_hodge_conjecture.HChartSpace d) in S,
+      ↑(vol P C i u) * ↑(M.weight (F.idx ↑i) ((↑i).point u)) * s.val (F.idx ↑i) ((↑i).point u) *
+        star (t.val (F.idx ↑i) ((↑i).point u))
+OMA.HodgeKodaira.Pairing.db_change {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L B : HolLine Y d}
+  {p : Finset (Patch L)} (P : WeightedCover p) (C : (i : ↥p) → Chart ↑i) (i : ↥p) (F : Frames L B) (M : HermMetric B)
+  (t s : SmoothSec B) {S : Set (OMA.S_wp_hodge_conjecture.HChartSpace d)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (hc : IsCompact S) (ha : S ⊆ Active P i)
+  (hz : ∀ (j : ↥p), ∀ y ∈ (↑j).K, (↑j).point y ∉ (↑i).point '' S → ∀ (k : Fin d), t.secDb (F.idx ↑j) (↑j).g y k = 0) :
+  inner ℂ ((dbL2 P F M) t) ((dbL2 P F M) s) =
+    ∫ (u : OMA.S_wp_hodge_conjecture.HChartSpace d) in S,
+      ∑ r,
+        (∑ l, gram P C i u r l * s.secDb (F.idx ↑i) (↑i).g u l) * ↑(M.weight (F.idx ↑i) ((↑i).point u)) *
+          star (t.secDb (F.idx ↑i) (↑i).g u r)
+OMA.HodgeKodaira.Pairing.smooth_pairing {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L B : HolLine Y d}
+  {p : Finset (Patch L)} {P : WeightedCover p} {i : ↥p} (c : LocalEnergy.Coefficients P i) (F : Frames L B)
+  (M : HermMetric B) (C : (j : ↥p) → Chart ↑j) {φ : OMA.S_wp_hodge_conjecture.HChartSpace d → ℝ}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (a : Realizes c C) (sm : ∀ (k : ℕ), ContDiff ℝ (↑k) φ)
+  (weight : ∀ u ∈ Active P i, Real.exp (-φ u) = M.weight (F.idx ↑i) ((↑i).point u)) : c.SmoothPairing F M φ
+OMA.HodgeKodaira.Pairing.comparison_atlas {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (L : HolLine Y d) :
+  ∃ p T C c,
+    (∀ (i : ↥p), Centered ↑i) ∧
+      (∀ (i : ↥p), Realizes (c i) C) ∧ ∀ (M : HermMetric L) (q : ℕ), T.SmoothComparison hs M c q
+OMA.HodgeKodaira.Pairing.smooth_pairing_all {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (L : HolLine Y d) :
+  ∃ p T c,
+    (∀ (i : ↥p), Centered ↑i) ∧
+      ∀ (M : HermMetric L) (q : ℕ) (i : ↥p) (φ : OMA.S_wp_hodge_conjecture.HChartSpace d → ℝ),
+        Potential hs M q (↑i) φ → (c i).SmoothPairing (twistFrames hs L q) (M.twist (fsMetric hs) q) φ
+OMA.HodgeKodaira.Pairing.rhs_localization {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (L : HolLine Y d) :
+  ∃ p T, ∀ (M : HermMetric L), ∃ K, 0 ≤ K ∧ ∀ᶠ (q : ℕ) in Filter.atTop, T.RHSLocalization hs M q K
+OMA.HodgeKodaira.kodaira_global_generation {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (L : HolLine Y d) :
+  ∃ k, ∀ (q : ℕ), k ≤ q → Generated (twist L (standard hs) q)
+def OMA.HodgeKodaira.Generated : {n d : ℕ} → {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} → HolLine Y d → Prop :=
+fun {n d} {Y} L => ∃ m s, ∀ x ∈ Y, ∃ i, (s i).NZ x
+structure OMA.HodgeKodaira.Section {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} (L : HolLine Y d) : Type
+number of parameters: 4
+fields:
+  OMA.HodgeKodaira.Section.val : L.ι → OMA.S_wp_hodge_conjecture.HSpace n → ℂ
+  OMA.HodgeKodaira.Section.hol : ∀ (i : L.ι), OMA.HodgeLefschetz.HolOn Y d (L.U i) (self.val i)
+  OMA.HodgeKodaira.Section.glue : ∀ (i j : L.ι),
+      ∀ x ∈ Y, x ∈ L.U i → x ∈ L.U j → self.val i x = L.t i j x * self.val j x
+constructor:
+  OMA.HodgeKodaira.Section.mk {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L : HolLine Y d}
+    (val : L.ι → OMA.S_wp_hodge_conjecture.HSpace n → ℂ)
+    (hol : ∀ (i : L.ι), OMA.HodgeLefschetz.HolOn Y d (L.U i) (val i))
+    (glue : ∀ (i j : L.ι), ∀ x ∈ Y, x ∈ L.U i → x ∈ L.U j → val i x = L.t i j x * val j x) : Section L
+structure OMA.HodgeKodaira.HolLine {n : ℕ} (Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)) (d : ℕ) : Type 1
+number of parameters: 3
+fields:
+  OMA.HodgeKodaira.HolLine.ι : Type
+  OMA.HodgeKodaira.HolLine.U : self.ι → Set (OMA.S_wp_hodge_conjecture.HSpace n)
+  OMA.HodgeKodaira.HolLine.t : self.ι → self.ι → OMA.S_wp_hodge_conjecture.HSpace n → ℂ
+  OMA.HodgeKodaira.HolLine.opened : ∀ (i : self.ι), IsOpen (Subtype.val ⁻¹' self.U i)
+  OMA.HodgeKodaira.HolLine.cover : ∀ x ∈ Y, ∃ i, x ∈ self.U i
+  OMA.HodgeKodaira.HolLine.hol : ∀ (i j : self.ι), OMA.HodgeLefschetz.HolOn Y d (self.U i ∩ self.U j) (self.t i j)
+  OMA.HodgeKodaira.HolLine.ne : ∀ (i j : self.ι), ∀ x ∈ Y, x ∈ self.U i → x ∈ self.U j → self.t i j x ≠ 0
+  OMA.HodgeKodaira.HolLine.comp : ∀ (i j k : self.ι),
+      ∀ x ∈ Y, x ∈ self.U i → x ∈ self.U j → x ∈ self.U k → self.t i j x * self.t j k x = self.t i k x
+constructor:
+  OMA.HodgeKodaira.HolLine.mk {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {d : ℕ} (ι : Type)
+    (U : ι → Set (OMA.S_wp_hodge_conjecture.HSpace n)) (t : ι → ι → OMA.S_wp_hodge_conjecture.HSpace n → ℂ)
+    (opened : ∀ (i : ι), IsOpen (Subtype.val ⁻¹' U i)) (cover : ∀ x ∈ Y, ∃ i, x ∈ U i)
+    (hol : ∀ (i j : ι), OMA.HodgeLefschetz.HolOn Y d (U i ∩ U j) (t i j))
+    (ne : ∀ (i j : ι), ∀ x ∈ Y, x ∈ U i → x ∈ U j → t i j x ≠ 0)
+    (comp : ∀ (i j k : ι), ∀ x ∈ Y, x ∈ U i → x ∈ U j → x ∈ U k → t i j x * t j k x = t i k x) : HolLine Y d
+def OMA.HodgeKodaira.LocalEnergy.Coefficients.SmoothPairing : {n d : ℕ} →
+  {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} →
+    {L B : HolLine Y d} →
+      {p : Finset (Patch L)} →
+        {P : WeightedCover p} →
+          {i : ↥p} →
+            LocalEnergy.Coefficients P i →
+              Frames L B → HermMetric B → (OMA.S_wp_hodge_conjecture.HChartSpace d → ℝ) → Prop :=
+fun {n d} {Y} {L B} {p} {P} {i} c F M φ =>
+  ∀ (b : OMA.S_wp_hodge_conjecture.HChartSpace d → ℝ),
+    ContDiff ℝ (↑⊤) b →
+      HasCompactSupport b →
+        ∃ t,
+          ∀ (s r : SmoothSec B),
+            c.residual F M φ b ((embedL2 P F M) s, (dbL2 P F M) r) =
+              inner ℂ ((embedL2 P F M) t) ((embedL2 P F M) s) - inner ℂ ((dbL2 P F M) t) ((dbL2 P F M) r)
+'OMA.HodgeKodaira.Pairing.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.jac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.embed_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.db_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.open_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.transport_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.coord_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.transport_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.active_in_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.back_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.scalarTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.dbTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.transDb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.pullDb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.frame_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.scalar_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.db_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.scalar_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.db_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.sum_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.change_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.supported_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.sourceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.raisedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.source_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.raised_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.lower_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.compare_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.area_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.capture_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.areaCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.area_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.moved_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.compact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.choose_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.region_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.region_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.moved_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.moved_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.weighted_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.rowCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.row_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.weightedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.weighted_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.cost_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.db_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.cost_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.matrix_det_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.matrix_inverse_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.inverse_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.inverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.inverse_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.probeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.probe_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.probe_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.probe_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.comparison_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.smooth_pairing_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.rhs_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.kodaira_global_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.row_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.forcing_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.action_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.term₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.term₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.term₀_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.term₁_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.centered_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Chart.chart_decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Chart.chart_buffered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.normal_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.NearUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.near_unitary_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Chart.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Chart.left_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.inverseRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.inverseRow_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.near_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.fine_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.fine_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.frameWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.jac_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.jac_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.overlap_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.chart_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.precise_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.columns_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.Chart.apply_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.inverse_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.back_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.dbAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.row_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.forcing_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.raw_db' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.raw_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.forcing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.row_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.forcing_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.coord_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.back_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.ratio_zero_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.ratio_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.vol_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gramMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gramMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram_det_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.coord_self_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.back_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.ratio_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.ratio_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.vol_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.coord_nonsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.jac_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.ratio_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.back_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.vol_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.gram_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.weak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.divTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.divTerm_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.divTerm_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.residual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.smooth_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.smooth_pairing_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Pairing.lift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified HSPAudit
+Passed 968 modules
