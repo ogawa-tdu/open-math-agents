@@ -1,0 +1,257 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Modules 1111 cached 1100
+Verified HRSCluster
+Verified HRSManifoldGenericBase
+Verified HRSManifoldGeneric
+Verified HRSManifoldCritical
+Verified HRSManifoldIncidence
+Verified HRSManifoldLines
+Verified HRSManifoldExceptional
+Verified HRSManifoldOpen
+Verified HRSRamified
+Verified HRSMain
+def OMA.HodgeLelong.SmoothAway : {n : ℕ} → Set (OMA.HodgeLelong.HomVec n) → ℕ → Prop :=
+fun {n} C e =>
+  ∀ z ∈ C,
+    z ≠ 0 →
+      ∃ V W f r,
+        IsOpen V ∧
+          IsOpen W ∧
+            z ∈ W ∧
+              0 ∉ W ∧
+                DifferentiableOn ℂ f V ∧
+                  (∀ t ∈ V, Function.Injective ⇑(fderiv ℂ f t)) ∧
+                    f '' V = C ∩ W ∧ ContinuousOn r (C ∩ W) ∧ Set.LeftInvOn r f V
+def OMA.HodgeLelong.IsolatedExtension : ℕ → Prop :=
+fun n =>
+  ∀ (C : Set (OMA.HodgeLelong.HomVec n)),
+    IsClosed C →
+      0 ∈ closure (C \ {0}) →
+        OMA.HodgeLelong.SmoothAway C 2 →
+          ∃ m f,
+            (∀ (i : Fin m), AnalyticAt ℂ (f i) 0) ∧
+              ∀ᶠ (z : OMA.HodgeLelong.HomVec n) in nhds 0, z ∈ C ↔ ∀ (i : Fin m), f i z = 0
+def OMA.HodgeFourReduction.Divisor11 : {n : ℕ} →
+  {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} → OMA.S_wp_hodge_conjecture.SmoothProj n 3 Y → Prop :=
+fun {n} {Y} ht =>
+  ∀ (p : Module.Dual ℚ (OMA.PeriodReduction.Ordinary Y 1)),
+    OMA.HodgePD.rationalReading p ∈ OMA.HodgeStrict.onSpan ht 1 →
+      (OMA.HodgePD.rationalDuality ht) p ∈ OMA.HodgeFourReduction.flagSpan Y
+def OMA.HodgeFourReduction.AtDegree : {n : ℕ} → Set (OMA.S_wp_hodge_conjecture.HSpace n) → ℕ → ℕ → Prop :=
+fun {n} X d k =>
+  ∀ (c : OMA.S_wp_hodge_conjecture.Chain (2 * k) (OMA.S_wp_hodge_conjecture.HSpace n)),
+    OMA.S_wp_hodge_conjecture.ChainIn X c →
+      OMA.S_wp_hodge_conjecture.IsSmoothChain c →
+        OMA.S_wp_hodge_conjecture.IsCycle c →
+          (∀ (ω : OMA.S_wp_hodge_conjecture.AmbientForm (OMA.S_wp_hodge_conjecture.HSpace n) (2 * k)),
+              OMA.S_wp_hodge_conjecture.OffDiagonalTest X d k ω → OMA.S_wp_hodge_conjecture.period ω c = 0) →
+            ∃ Y ⊆ X,
+              OMA.S_wp_hodge_conjecture.SmallSupport n k Y ∧
+                ∃ a,
+                  OMA.S_wp_hodge_conjecture.ChainIn Y a ∧
+                    OMA.S_wp_hodge_conjecture.IsCycle a ∧
+                      ∃ b,
+                        OMA.S_wp_hodge_conjecture.ChainIn X b ∧ (OMA.S_wp_hodge_conjecture.boundary (2 * k)) b = c - a
+OMA.HodgeStein.generic_open {n : ℕ} {C : Set (OMA.HodgeLelong.HomVec n)} (h : OMA.HodgeLelong.SmoothAway C 2)
+  (P : OMA.HodgeLelong.HomVec n →L[ℂ] Fin 3 → ℂ) {r : ℝ} (hk : IsCompact (C ∩ {x | OMA.FS.Projector.mass x ≤ r})) :
+  ∃ G,
+    IsOpen G ∧
+      (∀ b ∈ G,
+          b ∉ ⇑P '' (C ∩ {x | OMA.FS.Projector.mass x = r}) →
+            ∃ k g,
+              (∀ (i : Fin k), AnalyticAt ℂ (g i) b) ∧
+                ∀ᶠ (y : Fin 3 → ℂ) in nhds b,
+                  (Function.Injective fun i => g i y) ∧
+                    C ∩ {x | OMA.FS.Projector.mass x ≤ r} ∩ ⇑P ⁻¹' {y} = Set.range fun i => g i y) ∧
+        (∀ (b : Fin 3 → ℂ), ∃ d, {t | b + t • d ∉ G}.Countable) ∧
+          ∀ (d : Fin 3 → ℂ), Dense {b | {t | b + t • d ∉ G}.Countable}
+OMA.HodgeStein.regular_joint_projections {n : ℕ} {C : Set (OMA.HodgeLelong.HomVec n)} (hz : 0 ∈ closure (C \ {0}))
+  (h : OMA.HodgeLelong.SmoothAway C 2) :
+  ∃ r,
+    0 < r ∧
+      ∃ ι x P,
+        (∀ (i : ι), Good C r (P i)) ∧
+          (∀ (z : OMA.HodgeLelong.HomVec n), (∀ (i : ι), (P i) z = 0) → z = 0) ∧
+            ∀ (i : ι), C ⊆ closure {z | z ∈ C ∧ nhds ((P i) z) ≤ Filter.map (⇑(P i)) (nhdsWithin z C)}
+OMA.HodgeStein.removable_lines {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] {U G : Set E}
+  {f : E → ℂ} {M : ℝ} (ou : IsOpen U) (og : IsOpen G) (rad : ∀ b ∈ U, ∃ d, {t | b + t • d ∉ G}.Countable)
+  (par : ∀ (d : E), Dense {b | {t | b + t • d ∉ G}.Countable}) (hf : ∀ z ∈ U ∩ G, AnalyticAt ℂ f z)
+  (hb : ∀ z ∈ U ∩ G, ‖f z‖ ≤ M) : ∃ g, (∀ z ∈ U, AnalyticAt ℂ g z) ∧ Set.EqOn g f (U ∩ G)
+OMA.HodgeStein.extended_coeff {n : ℕ} {U G : Set Base} {K : Set (OMA.HodgeLelong.HomVec n)}
+  {P : OMA.HodgeLelong.HomVec n →L[ℂ] Base} {k : ℕ} {f : Base → Fin k → OMA.HodgeLelong.HomVec n}
+  (ext : ExtendsBounded U G) (op : IsOpen (U ∩ G)) (hk : IsCompact K) (sh : ∀ b ∈ U ∩ G, Sheets K P b k)
+  (hf : OMA.HodgeStein.Lists K P (U ∩ G) f) (L : OMA.HodgeLelong.HomVec n →L[ℂ] ℂ) :
+  ∃ a,
+    (∀ (i : Fin (Fintype.card (Fin k) + 1)), ∀ b ∈ U, AnalyticAt ℂ (a i) b) ∧
+      ∀ b ∈ U ∩ G, ∀ (t : ℂ), ∑ i, a i b * t ^ ↑i = ∏ j, (t - L (f b j))
+OMA.HodgeStein.ramified_fibers {n : ℕ} {U G : Set Base} {K : Set (OMA.HodgeLelong.HomVec n)}
+  {P : OMA.HodgeLelong.HomVec n →L[ℂ] Base} {k : ℕ} (hk : IsCompact K) (ou : IsOpen U) (o : 0 ∈ U) (og : IsOpen G)
+  (dg : Dense G) (ext : ExtendsBounded U G) (sh : ∀ b ∈ U ∩ G, Sheets K P b k)
+  (den : ∀ z ∈ K, P z ∈ U → z ∈ closure {x | x ∈ K ∧ P x ∈ U ∩ G}) : FiberPolynomials K P
+OMA.HodgeStein.isolated (n : ℕ) : OMA.HodgeLelong.IsolatedExtension n
+OMA.HodgeStein.surface_of_extension {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} (hc : IsCompact Y)
+  (hn : IsConnected Y) (ch : OMA.HodgeLelong.Charts Y 2) : OMA.S_wp_hodge_conjecture.ProjAlg n Y
+OMA.HodgeStein.divisor11_via_extension {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 3 Y) : OMA.HodgeFourReduction.Divisor11 hs
+OMA.HodgeStein.middle_via_extension {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 4 Y) :
+  OMA.HodgeFourReduction.AtDegree Y 4 2 ↔ OMA.HodgeFourReduction.Primitive22 hs
+OMA.HodgeStein.isolated_conical {n e : ℕ} {C : Set (OMA.HodgeLelong.HomVec n)} (hc : IsClosed C)
+  (hz : 0 ∈ closure (C \ {0})) (h : OMA.HodgeLelong.SmoothAway C e) (st : DilationStable C) :
+  ∃ m f,
+    (∀ (i : Fin m), AnalyticAt ℂ (f i) 0) ∧
+      ∀ᶠ (z : OMA.HodgeLelong.HomVec n) in nhds 0, z ∈ C ↔ ∀ (i : Fin m), f i z = 0
+OMA.HodgeStein.projective_equations {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {e : ℕ} (hc : IsCompact Y)
+  (ch : OMA.HodgeLelong.Charts Y e) :
+  ∀ᶠ (d : ℕ) in Filter.atTop,
+    ∃ m P,
+      (∀ (i : Fin m), (P i).IsHomogeneous d) ∧
+        ∀ (z : OMA.HodgeLelong.HomVec n),
+          z ∈ OMA.HodgeLelong.affineCone Y ↔ ∀ (i : Fin m), (MvPolynomial.eval z) (P i) = 0
+OMA.HodgeStein.smooth_chow {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {e : ℕ} (hc : IsCompact Y)
+  (ch : OMA.HodgeLelong.Charts Y e) : OMA.S_wp_hodge_conjecture.ProjAlg n Y
+OMA.HodgeStein.divisor11 {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 3 Y) : OMA.HodgeFourReduction.Divisor11 hs
+OMA.HodgeStein.section_flags {n : ℕ} {Y X : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 4 X) (ht : OMA.S_wp_hodge_conjecture.SmoothProj n 3 Y)
+  (l : OMA.HodgeWeak.HyperplaneForm n) (cut : Y = OMA.HodgeCut.sectionOf X l) :
+  OMA.HodgeCut.diagonal Y 3 2 = OMA.HodgeFourReduction.flagSpan Y ∧ OMA.HodgeFourReduction.AtDegree Y 3 2
+OMA.HodgeStein.fourfold_curves {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 4 Y) : OMA.HodgeFourReduction.AtDegree Y 4 1
+OMA.HodgeStein.fourfold_remaining {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 4 Y) :
+  OMA.HodgeFourReduction.Fourfold Y ↔ OMA.HodgeFourReduction.Primitive22 hs ∧ OMA.HodgeFourReduction.AtDegree Y 4 3
+'OAI.NumberTheory.Transcendence.Analytic.Chow.Cone.cuts_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.diff_discAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.analytic_of_continuous_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.hartogs_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.discAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.continuous_discAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.discAverage_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.discAverage_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.graph_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.fiber_of_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.smooth_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.isolated_conical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.projective_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.analytic_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.smooth_chow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.coneExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.surfaceChow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.divisor11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.limit_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.limit_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.limit_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.DilationStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.affine_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.compact_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.fiber_detectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.cone_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.cone_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.vanishes_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.finite_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.ExtendsBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.mass_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.trunc_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.trunc_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.link_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.equations_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.ProjectionPrinciple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.isolated_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.isolated_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Trunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.avoid_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.good_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.joint_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.surface_of_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.divisor11_via_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.middle_via_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.section_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.fourfold_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.fourfold_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.punctured_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.punctured_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.punctured_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.countable_image_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.countable_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.curve_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.exceptional_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.exceptional_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.exceptional_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.finite_of_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.generic_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.sections_of_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.generic_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.RegularBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.generic_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.countable_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.mass_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.slice_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.criticalValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.line_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.line_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.punctured_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.analytic_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.RegularBranch.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.generic_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.sphere_charts_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.sphere_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.encoded_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.encoded_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.encoded_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.probe_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.finite_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.RealFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.parameters_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.avoid_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.LinkCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.avoid_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.ramified_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.projection_at_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.local_openness_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.dense_openness_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.regular_joint_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.dense_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.linear_smooth_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.regular_linear_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.removable_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.extends_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.disc_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.good_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.disc_countable_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.countable_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.removable_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.dense_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.reindex' depends on axioms: [Classical.choice, Quot.sound]
+'OMA.HodgeStein.Sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Sheets.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Sheets.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.uniform_sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.open_punctured_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.full_of_smooth_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.isolated_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.branch_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.branchCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.branchCoefficient_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.branchCoefficient_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.branch_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.FiberPolynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.FiberPolynomials.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.exists_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.Lists.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeStein.extended_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified HRSAudit
+Passed 1111 modules
