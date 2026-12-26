@@ -1,0 +1,443 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Modules 1039 cached 1034
+Verified HPLMassUnit
+Verified HPLMassAway
+Verified HPLComplement
+Verified HPLMain
+OMA.HodgeKodaira.kodaira_global_generation {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (L : OMA.HodgeKodaira.HolLine Y d) :
+  ∃ k, ∀ (q : ℕ), k ≤ q → OMA.HodgeKodaira.Generated (OMA.HodgeKodaira.twist L (OMA.HodgeKodaira.standard hs) q)
+OMA.HodgeLelong.atlas_class {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {a : OMA.HodgePD.Co n 2}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (ha : OMA.HodgeCut.ClosedTwo Y a)
+  (M : OMA.HodgeLefschetz.AtlasModel Y d a) (s : OMA.HodgeKodaira.Section (OMA.HodgeKodaira.ofAtlas M))
+  (reg : Regular s) (x : OMA.HodgePD.H2 Y) : EqClass Y d M.U s.val x ↔ x = OMA.HodgePD.coClass ha
+OMA.HodgeLelong.zero_locus_period {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {a : OMA.HodgePD.Co n 2}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (ha : OMA.HodgeCut.ClosedTwo Y a)
+  (M : OMA.HodgeLefschetz.AtlasModel Y d a) (s : OMA.HodgeKodaira.Section (OMA.HodgeKodaira.ofAtlas M))
+  (z : OMA.S_wp_hodge_conjecture.Chain 2 (OMA.S_wp_hodge_conjecture.HSpace n))
+  (hz : OMA.S_wp_hodge_conjecture.ChainIn (Y \ s.zeros) z) (h : OMA.S_wp_hodge_conjecture.IsCycle z) :
+  (Finsupp.linearCombination ℚ a) z = 0
+OMA.HodgeLelong.analytic_bertini {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  {L : OMA.HodgeKodaira.HolLine Y d} {ι : Type} [Fintype ι] {s : ι → OMA.HodgeKodaira.Section L}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (h : OMA.HodgeKodaira.SpansJets s) {S : Set ↑Y} (hS : S.Countable) :
+  ∃ t, Transverse t ∧ Regular t ∧ ∀ x ∈ S, ↑x ∉ t.zeros
+OMA.HodgeLelong.section_connected {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  {L : OMA.HodgeKodaira.HolLine Y d} {m : ℕ} {t : Fin (m + 1) → OMA.HodgeKodaira.Section L}
+  (s : OMA.HodgeKodaira.Section L) (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (hd : 2 ≤ d)
+  (h : OMA.HodgeKodaira.SpansJets t) : IsConnected s.zeros
+OMA.HodgeLelong.smooth_hyperplane_avoid {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n (d + 1) Y) (hd : 1 ≤ d) {S : Set ↑Y} (hS : S.Countable) :
+  ∃ l,
+    l ≠ 0 ∧
+      OMA.S_wp_hodge_conjecture.SmoothProj n d (OMA.HodgeCut.sectionOf Y l) ∧ ∀ x ∈ S, ↑x ∉ OMA.HodgeCut.sectionOf Y l
+OMA.HodgeLelong.integral_lefschetz {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {a : OMA.HodgePD.Co n 2}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (ha : OMA.HodgeCut.ClosedTwo Y a)
+  (hi : OMA.HodgeLefschetz.IntegralOn Y a)
+  (hp : OMA.HodgePD.rationalReading ((OMA.HodgePD.uct Y) (OMA.HodgePD.coClass ha)) ∈ OMA.HodgeStrict.onSpan hs 1) :
+  Difference Y d ((OMA.HodgePD.uct Y) (OMA.HodgePD.coClass ha))
+OMA.HodgeLelong.rational_lefschetz {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (p : Dual Y)
+  (hp : OMA.HodgePD.rationalReading p ∈ OMA.HodgeStrict.onSpan hs 1) : ∃ m, 0 < m ∧ Difference Y d (↑m • p)
+OMA.HodgeLelong.lefschetz_divisors {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {e : ℕ}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n (e + 1) Y) (hd : 1 ≤ e) (p : Dual Y)
+  (hp : OMA.HodgePD.rationalReading p ∈ OMA.HodgeStrict.onSpan hs 1) :
+  ∃ m, 0 < m ∧ ∃ u v, AnalyticDivisor Y e u ∧ AnalyticDivisor Y e v ∧ ↑m • p = u - v
+OMA.HodgeLelong.NormalCoordinates.lelong_levi {e n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  {L : OMA.HodgeKodaira.HolLine Y (e + 1)} {s : OMA.HodgeKodaira.Section L} {x : OMA.S_wp_hodge_conjecture.HSpace n}
+  (C : NormalCoordinates s x) (M : OMA.HodgeKodaira.HermMetric L) {φ : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e → ℂ}
+  (hφ : ContDiff ℝ (↑⊤) φ) (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ C.V)
+  (u v : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e) :
+  ∫ (t : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e), logNorm M s (C.point t) * fourLevi u v φ t =
+    u.1 * (starRingEnd ℂ) v.1 * (2 * ↑Real.pi * ∫ (y : OMA.S_wp_hodge_conjecture.HChartSpace e), φ (0, y)) -
+      1 / 2 * ∫ (t : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e), fourLevi u v (C.potential M) t * φ t
+OMA.HodgeLelong.section_away {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {L : OMA.HodgeKodaira.HolLine Y d}
+  {e : ℕ} {U : Set (OMA.S_wp_hodge_conjecture.HChartSpace d)}
+  {g : OMA.S_wp_hodge_conjecture.HChartSpace d → Fin (n + 1) → ℂ}
+  {V : Set (ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e)}
+  {q : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e → OMA.S_wp_hodge_conjecture.HChartSpace d}
+  (hg : OMA.S_wp_hodge_conjecture.HolLiftInto Y U g) (ho : IsOpen V) (dq : DifferentiableOn ℂ q V)
+  (mq : Set.MapsTo q V U) (M : OMA.HodgeKodaira.HermMetric L) {i : L.ι}
+  (hi : ∀ t ∈ V, OMA.S_wp_hodge_conjecture.projPt (g (q t)) ∈ L.U i)
+  {φ : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e → ℂ} (s : OMA.HodgeKodaira.Section L) (hs : tsupport φ ⊆ V)
+  (hn : ∀ t ∈ tsupport φ, OMA.S_wp_hodge_conjecture.projPt (g (q t)) ∉ s.zeros) (hφ : ContDiff ℝ (↑⊤) φ)
+  (hc : HasCompactSupport φ) (u v : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e) :
+  ∫ (t : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e),
+      logNorm M s (OMA.S_wp_hodge_conjecture.projPt (g (q t))) * fourLevi u v φ t =
+    -(1 / 2) * ∫ (t : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e), fourLevi u v (weightChart M i g q) t * φ t
+OMA.HodgeLelong.curvature_overlap {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  {L : OMA.HodgeKodaira.HolLine Y d} {e : ℕ} {U : Set (OMA.S_wp_hodge_conjecture.HChartSpace d)}
+  {g : OMA.S_wp_hodge_conjecture.HChartSpace d → Fin (n + 1) → ℂ}
+  {V : Set (ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e)}
+  {q : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e → OMA.S_wp_hodge_conjecture.HChartSpace d}
+  (hg : OMA.S_wp_hodge_conjecture.HolLiftInto Y U g) (ho : IsOpen V) (dq : DifferentiableOn ℂ q V)
+  (mq : Set.MapsTo q V U) (M : OMA.HodgeKodaira.HermMetric L) {i j : L.ι}
+  (hi : ∀ t ∈ V, OMA.S_wp_hodge_conjecture.projPt (g (q t)) ∈ L.U i)
+  {φ : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e → ℂ}
+  (hj : ∀ t ∈ V, OMA.S_wp_hodge_conjecture.projPt (g (q t)) ∈ L.U j) (hs : tsupport φ ⊆ V) (hφ : ContDiff ℝ (↑⊤) φ)
+  (hc : HasCompactSupport φ) (u v : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e) :
+  ∫ (t : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e), fourLevi u v (weightChart M i g q) t * φ t =
+    ∫ (t : ℂ × OMA.S_wp_hodge_conjecture.HChartSpace e), fourLevi u v (weightChart M j g q) t * φ t
+OMA.HodgeLelong.Regular.lelong {n d : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  {L : OMA.HodgeKodaira.HolLine Y d} {s : OMA.HodgeKodaira.Section L} {x : OMA.S_wp_hodge_conjecture.HSpace n}
+  (hr : Regular s) (hs : OMA.S_wp_hodge_conjecture.SmoothProj n d Y) (M : OMA.HodgeKodaira.HermMetric L)
+  (hx : x ∈ s.zeros) :
+  ∃ C m,
+    C.pt 0 = x ∧
+      0 < m ∧
+        ∀ (i : L.ι),
+          C.pt 0 ∈ L.U i →
+            analyticOrderAt (C.equation s i) 0 = ↑m ∧
+              ∃ V ∈ nhds 0,
+                ∀ (ψ : ℂ → ℂ),
+                  ContDiff ℝ (↑⊤) ψ →
+                    HasCompactSupport ψ →
+                      tsupport ψ ⊆ V →
+                        ∫ (z : ℂ), logNorm M s (C.pt z) * lap ψ z =
+                          2 * ↑Real.pi * ↑m * ψ 0 - 1 / 2 * ∫ (z : ℂ), lap (C.potential M i) z * ψ z
+OMA.HodgeLelong.lefschetz_homology {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 3 Y) (p : Dual Y)
+  (hp : OMA.HodgePD.rationalReading p ∈ OMA.HodgeStrict.onSpan hs 1) :
+  ∃ m, 0 < m ∧ ∃ u v, AnalyticCarrier Y u ∧ AnalyticCarrier Y v ∧ ↑m • (OMA.HodgePD.rationalDuality hs) p = u - v
+OMA.HodgeLelong.section_diagonal {n : ℕ} {Y X : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 4 X) (hy : OMA.S_wp_hodge_conjecture.SmoothProj n 3 Y) (sub : Y ⊆ X)
+  (l : OMA.HodgeWeak.HyperplaneForm n) (cut : Y = OMA.HodgeCut.sectionOf X l) (z : OMA.PeriodReduction.Ordinary Y 2)
+  (hz : z ∈ OMA.HodgeCut.diagonal Y 3 2) :
+  ∃ m, 0 < m ∧ ∃ u v, AnalyticCarrier Y u ∧ AnalyticCarrier Y v ∧ ↑m • z = u - v
+OMA.HodgeLelong.chow_of_isolated {n : ℕ} (ext : IsolatedExtension n) {Z : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hc : IsCompact Z) (hn : IsConnected Z) (ch : Charts Z 2) : OMA.S_wp_hodge_conjecture.ProjAlg n Z
+OMA.HodgeLelong.divisor11_of_isolated {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 3 Y) (ext : IsolatedExtension n) : OMA.HodgeFourReduction.Divisor11 hs
+OMA.HodgeLelong.fourfold_of_isolated {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)}
+  (hs : OMA.S_wp_hodge_conjecture.SmoothProj n 4 Y) (ext : IsolatedExtension n) :
+  OMA.HodgeFourReduction.AtDegree Y 4 2 ↔ OMA.HodgeFourReduction.Primitive22 hs
+structure OMA.HodgeLelong.Effective {n : ℕ} (Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)) (d : ℕ) : Type 1
+number of parameters: 3
+fields:
+  OMA.HodgeLelong.Effective.line : OMA.HodgeKodaira.HolLine Y d
+  OMA.HodgeLelong.Effective.eqn : OMA.HodgeKodaira.Section self.line
+  OMA.HodgeLelong.Effective.regular : Regular self.eqn
+constructor:
+  OMA.HodgeLelong.Effective.mk {n : ℕ} {Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)} {d : ℕ}
+    (line : OMA.HodgeKodaira.HolLine Y d) (eqn : OMA.HodgeKodaira.Section line) (regular : Regular eqn) : Effective Y d
+def OMA.HodgeLelong.EqClass : {n : ℕ} →
+  {ι : Type} →
+    (Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)) →
+      ℕ →
+        (ι → Set (OMA.S_wp_hodge_conjecture.HSpace n)) →
+          (ι → OMA.S_wp_hodge_conjecture.HSpace n → ℂ) → OMA.HodgePD.H2 Y → Prop :=
+fun {n} {ι} Y d U f x =>
+  ∃ a,
+    ∃ (ha : OMA.HodgeCut.ClosedTwo Y a),
+      OMA.HodgePD.coClass ha = x ∧
+        ∃ c g,
+          OMA.HodgeLefschetz.ModelOn Y U a c ∧
+            (OMA.HodgeLefschetz.LogData Y d U g fun i j k x => -c i j k) ∧
+              ∀ (i j : ι), ∀ y ∈ Y, y ∈ U i → y ∈ U j → f i y = OMA.HodgeLefschetz.expZ (g i j y) * f j y
+def OMA.HodgeLelong.Movable : {n : ℕ} → (Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)) → ℕ → Dual Y → Prop :=
+fun {n} Y d p =>
+  ∀ (S : Set ↑Y), S.Countable → ∃ D, D.HasClass p ∧ Transverse D.eqn ∧ JetGenerated D.line ∧ ∀ x ∈ S, ↑x ∉ D.support
+def OMA.HodgeLelong.AnalyticDivisor : {n : ℕ} → (Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)) → ℕ → Dual Y → Prop :=
+fun {n} Y e p => ∃ D, D.HasClass p ∧ Transverse D.eqn ∧ IsCompact D.support ∧ IsConnected D.support ∧ Charts D.support e
+def OMA.HodgeLelong.AnalyticCarrier : {n : ℕ} →
+  (Y : Set (OMA.S_wp_hodge_conjecture.HSpace n)) → OMA.PeriodReduction.Ordinary Y 2 → Prop :=
+fun {n} Y z => ∃ Z, ∃ (i : Z ⊆ Y), IsCompact Z ∧ IsConnected Z ∧ Charts Z 2 ∧ z ∈ (OMA.HodgeCut.push i 2).range
+def OMA.HodgeLelong.IsolatedExtension : ℕ → Prop :=
+fun n =>
+  ∀ (C : Set (HomVec n)),
+    IsClosed C →
+      0 ∈ closure (C \ {0}) →
+        SmoothAway C 2 →
+          ∃ m f, (∀ (i : Fin m), AnalyticAt ℂ (f i) 0) ∧ ∀ᶠ (z : HomVec n) in nhds 0, z ∈ C ↔ ∀ (i : Fin m), f i z = 0
+'OMA.HodgeLelong.volume_exists_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.incidence_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Section.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Section.zeros_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.good_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.transverse_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.analytic_bertini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.chart_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.chart_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.chart_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.analytic_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.nz_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.zeros_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cancel_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.unit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Effective.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Effective.support_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Effective.no_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.open_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.transverse_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.transverse_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.EqClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.eqClass_iff_chern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.atlas_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.frame_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.supported_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.zero_locus_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.AnalyticCone.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.ConeExtension.chow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.divisor11_of_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.middle_of_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.weightChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.weightChart_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.section_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.curvature_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cone_imm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cone_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.connected_of_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cut_connected_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cut_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.JoinedIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.JoinedIn.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.JoinedIn.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.JoinedIn.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.JoinedIn.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.near_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.joined_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.smooth_hyperplane_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.smooth_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.section_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.section_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jet_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.AnalyticDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Movable.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lefschetz_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.SurfaceChow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.SurfaceChow.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.AnalyticDivisor.carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.divisor11_of_surface_chow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.middle_of_surface_chow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Section.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Section.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Section.mix_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.generated_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.generated_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.localHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.height_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.sectionHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.height_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.height_denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.sectionHeight_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.sectionHeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.height_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.AnalyticCarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.AnalyticDivisor.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lefschetz_homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.section_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.linearForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.linear_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.transverse_hyperplane_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.transverse_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.incidence_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.ratio_lift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.standard_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.restrictTwist_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jet_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jets_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jets_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.evalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.evalAt_ker_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.countable_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.JetSpanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.jet_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.localEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jetMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jetMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jetMatrix_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jetMatrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jetMatrix_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.SpansJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.standard_spans_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.JetSpanning.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.jet_mul_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.Section.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.twist_spans_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cone_smooth_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.chow_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.divisor11_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.fourfold_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.log_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.fourLevi_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lelong_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.den_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.den_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_dd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_ibp_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.normalLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.normalLap_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.normalLap_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.normalLap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.compact_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.compact_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.normal_log_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.prod_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.normal_log_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.tangent_log_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.flat_lelong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.flat_lelong_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.lelong_levi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.flat_lelong_levi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.fourLevi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.fourLevi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logHess_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.integral_fourLevi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.log_mul_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_eq_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.directional_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logHess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logHess_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logHess_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logHess_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logHess_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lap_softLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.softLog_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.regularMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.regularMass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.log_norm_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.regularMass_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.regularMass_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.regularMass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.smooth_log_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.fourLevi_log_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.hDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Effective.HasClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.JetGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Movable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.movable_of_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.moving_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.moving_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.atlas_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.integral_lefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.rational_lefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.normal_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.zeros_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.imm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.LocalParameter.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.LocalParameter.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.LocalParameter.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.LocalParameter.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.LocalParameter.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.potential_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.lap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.logNorm_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.logNorm_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.lelong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.NormalCoordinates.lelong_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.dimH_image_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.volume_image_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.relative_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.local_lelong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.local_lelong_of_log_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.homogeneous_multilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.affineCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cone_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.cone_accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.SmoothAway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.IsolatedExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.jet_quotient_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.quotient_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.JetGenerated.exists_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logNorm_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.logNorm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.lap_potential_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.lelong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.lelong_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.equation_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.transition_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.potential_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Regular.finite_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Regular.lelong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Slice.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.TransverseAt.exists_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Transverse.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Transverse.lelong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.standard_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.potential₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.exp_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.max_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.unique_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.delta_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeKodaira.StandardLog.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.TransverseAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.Transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.expZ_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.CoordinateAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.restrictTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.restrictTwist_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.restrictTwist_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.generated_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.regular_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lap_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lap_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lap_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.mul_lap_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lap_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.lap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.unit_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.HomVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.AnalyticCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.ray_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.chart_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.HodgeLelong.ConeExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified HPLAudit
+Passed 1039 modules
